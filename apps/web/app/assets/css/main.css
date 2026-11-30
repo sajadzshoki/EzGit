@@ -1,0 +1,154 @@
+/* Font bundles (offline-safe via @fontsource; no external requests). */
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/vazirmatn/400.css';
+@import '@fontsource/vazirmatn/500.css';
+@import '@fontsource/vazirmatn/700.css';
+
+@import 'tailwindcss';
+
+/* Semantic design tokens (@ezgit/ui — source of truth: packages/ui/src/tokens.ts). */
+@import '@ezgit/ui/styles/tokens.css';
+
+/*
+ * Tailwind theme mapping. `@theme inline` binds utilities to the runtime token
+ * variables without re-declaring them, so light/dark switching works through
+ * [data-theme] alone. Utilities are semantic aliases of tokens — arbitrary
+ * values (bg-[#fff]) are prohibited in product code (docs/DESIGN-SYSTEM.md).
+ *
+ * Spacing: Tailwind's 4px spacing grid matches the --space-* token grid
+ * exactly (p-4 === var(--space-4) === 1rem).
+ */
+@theme inline {
+  /* Color */
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-surface-sunken: var(--color-surface-sunken);
+  --color-foreground: var(--color-text);
+  --color-foreground-muted: var(--color-text-muted);
+  --color-foreground-subtle: var(--color-text-subtle);
+  --color-on-accent: var(--color-text-on-accent);
+  --color-border: var(--color-border);
+  --color-border-muted: var(--color-border-muted);
+  --color-border-strong: var(--color-border-strong);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-active: var(--color-accent-active);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-accent-text: var(--color-accent-text);
+  --color-success: var(--color-success);
+  --color-success-soft: var(--color-success-soft);
+  --color-success-text: var(--color-success-text);
+  --color-warning: var(--color-warning);
+  --color-warning-soft: var(--color-warning-soft);
+  --color-warning-text: var(--color-warning-text);
+  --color-danger: var(--color-danger);
+  --color-danger-soft: var(--color-danger-soft);
+  --color-danger-text: var(--color-danger-text);
+  --color-info: var(--color-info);
+  --color-info-soft: var(--color-info-soft);
+  --color-info-text: var(--color-info-text);
+  --color-focus-ring: var(--color-focus-ring);
+  --color-selection: var(--color-selection);
+  --color-overlay: var(--color-overlay);
+  --color-sidebar: var(--color-sidebar-background);
+  --color-sidebar-fg: var(--color-sidebar-foreground);
+  --color-sidebar-muted: var(--color-sidebar-muted);
+  --color-sidebar-border: var(--color-sidebar-border);
+  --color-terminal: var(--color-terminal-background);
+  --color-terminal-fg: var(--color-terminal-foreground);
+  --color-terminal-muted: var(--color-terminal-muted);
+  --color-terminal-prompt: var(--color-terminal-prompt);
+  --color-terminal-error: var(--color-terminal-error);
+  --color-terminal-selection: var(--color-terminal-selection);
+  --color-terminal-cursor: var(--color-terminal-cursor);
+  --color-terminal-border: var(--color-terminal-border);
+
+  /* Typography */
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+  --text-xs: var(--font-size-xs);
+  --text-sm: var(--font-size-sm);
+  --text-base: var(--font-size-md);
+  --text-lg: var(--font-size-lg);
+  --text-xl: var(--font-size-xl);
+  --text-2xl: var(--font-size-xxl);
+  --text-3xl: var(--font-size-xxxl);
+  --text-4xl: var(--font-size-display);
+  --text-xs--line-height: var(--font-line-height-normal);
+  --text-sm--line-height: var(--font-line-height-normal);
+  --text-base--line-height: var(--font-line-height-normal);
+  --text-lg--line-height: var(--font-line-height-normal);
+  --text-xl--line-height: var(--font-line-height-snug);
+  --text-2xl--line-height: var(--font-line-height-snug);
+  --text-3xl--line-height: var(--font-line-height-tight);
+  --text-4xl--line-height: var(--font-line-height-tight);
+  --font-weight-normal: var(--font-weight-regular);
+  --font-weight-medium: var(--font-weight-medium);
+  --font-weight-semibold: var(--font-weight-semibold);
+  --font-weight-bold: var(--font-weight-bold);
+
+  /* Radius + shadows */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-full: var(--radius-full);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+}
+
+/* Base element styling on semantic tokens. */
+html {
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-md);
+  line-height: var(--font-line-height-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-selection);
+}
+
+/* Keyboard focus uses the focus-ring token everywhere. */
+:focus-visible {
+  outline: var(--state-focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--state-focus-ring-offset);
+}
+
+/* Code, commands, and terminal content are always LTR (docs/LOCALIZATION.md). */
+.terminal-ltr,
+code,
+kbd,
+pre {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Persian prose breathes (docs/LOCALIZATION.md §Persian typography). */
+[data-locale='fa'] .prose-fa {
+  line-height: var(--font-line-height-relaxed);
+}
+
+/* Thin, theme-aware scrollbars for panels. */
+.scroll-panel {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}

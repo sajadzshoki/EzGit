@@ -44,7 +44,7 @@ installation, business features, real execution.
 
 ---
 
-## Phase 1 — UI & Design System (next; awaiting approval)
+## Phase 1 — UI & Design System ✅ complete
 
 Scope (handoff §8): Reference-B dashboard, Reference-A lesson workspace,
 collapsible sidebar, toggleable docs panel, bottom terminal UI (mock output),
@@ -53,9 +53,19 @@ connection UI (mock), level badge + progress, Learn/Visualize/Details tabs,
 command categories/search/detail, responsive behavior, reusable components +
 UI tests.
 
-**Mandatory:** both original UI reference images must be attached to the
-Phase 1 prompt and inspected before coding; no IDE/VS Code substitution; no
-real GitHub/execution connections unless separately approved.
+**Delivered:** Nuxt 4 app in `apps/web` (Tailwind 4, VueUse, xterm.js,
+@nuxtjs/i18n en/fa + RTL); token values calibrated to the reference images
+(names unchanged, TS+CSS parity tests green); full mock layer (2 seeded
+projects, 5 lessons/3 paths, 25 commands/8 categories, MockGitEngine with
+explicit "nothing was sent to GitHub" network stubs); all listed interactions
+working; 54 web tests + 8 token tests, `pnpm check` green; screenshots in
+`docs/screenshots/phase-1/`. Details: [FRONTEND.md](FRONTEND.md).
+
+**Mandatory (satisfied):** both original UI reference images preserved as
+`docs/references/ui/ezgit-dashboard-reference.png` +
+`ezgit-learning-workspace-reference.png` and used as the primary visual
+source of truth; no IDE/VS Code substitution; no real GitHub/execution
+connections (mock-only seams documented for Phase 2/3).
 
 ## Phase 2 — Authentication & GitHub
 

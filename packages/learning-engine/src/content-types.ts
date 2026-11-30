@@ -83,6 +83,16 @@ export interface LessonStep {
   expectedOutcome?: LocalizedText;
 }
 
+/**
+ * Lesson-level concept content shown in the Learn tab (e.g. "What is a
+ * Commit?" + "When to use it?") — see the learning-workspace UI reference.
+ */
+export interface LessonConcept {
+  question: LocalizedText;
+  answer: LocalizedText;
+  whenToUse?: LocalizedText;
+}
+
 export type VisualizationKind = 'commit-graph' | 'branch-timeline' | 'working-tree' | 'remote-sync';
 
 /**
@@ -107,6 +117,7 @@ export interface LessonDefinition {
   title: LocalizedText;
   summary: LocalizedText;
   estimatedMinutes: number;
+  concept?: LessonConcept;
   steps: LessonStep[];
   commandIds: string[];
   visualization?: VisualizationSpec;

@@ -3,10 +3,39 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "EZgit web application (Nuxt 4 / Vue 3 / TypeScript / Tailwind CSS). Bootstrapped in Phase 1.",
+  "description": "EZgit web application (Nuxt 4 / Vue 3 / TypeScript / Tailwind CSS).",
   "license": "UNLICENSED",
   "scripts": {
-    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "dev": "nuxt dev --host 0.0.0.0",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "typecheck": "nuxt typecheck",
     "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@ezgit/git-core": "workspace:*",
+    "@ezgit/learning-engine": "workspace:*",
+    "@ezgit/shared-types": "workspace:*",
+    "@ezgit/ui": "workspace:*",
+    "@fontsource/inter": "^5.0.0",
+    "@fontsource/jetbrains-mono": "^5.0.0",
+    "@fontsource/vazirmatn": "^5.0.0",
+    "@nuxtjs/i18n": "^10.0.0",
+    "@vueuse/core": "^12.0.0",
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/xterm": "^5.5.0",
+    "nuxt": "^4.0.0",
+    "tailwindcss": "^4.0.0",
+    "vue": "^3.5.0",
+    "vue-i18n": "^11.0.0",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "@vue/test-utils": "^2.4.0",
+    "happy-dom": "^18.0.0",
+    "vue-tsc": "^3.0.0"
   }
 }

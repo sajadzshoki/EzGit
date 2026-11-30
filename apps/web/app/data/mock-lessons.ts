@@ -1,0 +1,261 @@
+/**
+ * Mock learning content (Phase 1 demonstration).
+ *
+ * Content follows the `@ezgit/learning-engine` schema and is NEVER hardcoded
+ * in Vue components (docs/LEARNING-SYSTEM.md). Lesson 1 mirrors the official
+ * learning-workspace UI reference (docs/references/ui/).
+ */
+
+import type { ContentCatalog, LessonDefinition, LocalizedText } from '@ezgit/learning-engine';
+
+const t = (en: string, fa: string): LocalizedText => ({ en, fa });
+
+export const MOCK_LESSONS: LessonDefinition[] = [
+  {
+    id: 'first-commit',
+    slug: 'first-commit',
+    level: 'beginner',
+    pathId: 'beginner-path',
+    order: 1,
+    title: t('Your First Commit', 'اولین کامیت شما'),
+    summary: t(
+      "Let's make your first change and commit it to Git. This is the most basic and important step in Git.",
+      'بیایید اولین تغییرتان را ایجاد و در Git کامیت کنیم. این ابتدایی‌ترین و مهم‌ترین قدم در Git است.',
+    ),
+    estimatedMinutes: 10,
+    steps: [
+      {
+        id: 'step-1',
+        title: t('Check the status', 'بررسی وضعیت'),
+        body: t(
+          'Run git status to see the current state of your repository. It is always safe to run.',
+          'دستور git status را اجرا کنید تا وضعیت فعلی مخزن را ببینید. اجرای این دستور همیشه امن است.',
+        ),
+        commandSuggestions: ['git status'],
+        expectedOutcome: t(
+          'Git lists untracked files (index.html, styles.css).',
+          'Git فایل‌های untracked را فهرست می‌کند (index.html، styles.css).',
+        ),
+      },
+      {
+        id: 'step-2',
+        title: t('Add your file', 'افزودن فایل'),
+        body: t(
+          'Stage index.html so Git knows you want it in the next commit.',
+          'فایل index.html را staged کنید تا Git بداند آن را برای کامیت بعدی می‌خواهید.',
+        ),
+        commandSuggestions: ['git add index.html'],
+        expectedOutcome: t(
+          'index.html moves to "Changes to be committed".',
+          'index.html به بخش Changes to be committed منتقل می‌شود.',
+        ),
+      },
+      {
+        id: 'step-3',
+        title: t('Commit your changes', 'کامیت تغییرات'),
+        body: t(
+          'Save the staged change as a snapshot with a clear message.',
+          'تغییر staged را با یک پیام واضح به‌عنوان یک snapshot ذخیره کنید.',
+        ),
+        commandSuggestions: ['git commit -m "Initial commit"'],
+        expectedOutcome: t(
+          'Git records a new commit on branch main.',
+          'Git یک کامیت جدید روی شاخه main ثبت می‌کند.',
+        ),
+      },
+      {
+        id: 'step-4',
+        title: t('View history', 'مشاهده تاریخچه'),
+        body: t(
+          'Read the commit history to confirm your snapshot was recorded.',
+          'تاریخچه کامیت‌ها را بخوانید تا مطمئن شوید snapshot شما ثبت شده است.',
+        ),
+        commandSuggestions: ['git log'],
+        expectedOutcome: t(
+          'Your commit appears at the top of the log.',
+          'کامیت شما در بالای فهرست log ظاهر می‌شود.',
+        ),
+      },
+    ],
+    commandIds: ['git-status', 'git-add', 'git-commit', 'git-log'],
+    visualization: {
+      kind: 'commit-graph',
+      commandIds: ['git-commit', 'git-log'],
+    },
+  },
+  {
+    id: 'checking-status',
+    slug: 'checking-status',
+    level: 'beginner',
+    pathId: 'beginner-path',
+    order: 2,
+    title: t('Checking Repository Status', 'بررسی وضعیت مخزن'),
+    summary: t(
+      'Learn to read git status output and understand staged, modified, and untracked files.',
+      'خواندن خروجی git status را یاد بگیرید و فایل‌های staged، تغییرکرده و untracked را بشناسید.',
+    ),
+    estimatedMinutes: 8,
+    steps: [
+      {
+        id: 'step-1',
+        title: t('Read the status', 'خواندن وضعیت'),
+        body: t(
+          'Run git status and read each section.',
+          'دستور git status را اجرا و هر بخش را بخوانید.',
+        ),
+        commandSuggestions: ['git status'],
+      },
+      {
+        id: 'step-2',
+        title: t('Compare with diff', 'مقایسه با diff'),
+        body: t(
+          'See what changed inside modified files.',
+          'ببینید داخل فایل‌های تغییرکرده چه چیزی عوض شده است.',
+        ),
+        commandSuggestions: ['git diff'],
+      },
+      {
+        id: 'step-3',
+        title: t('Stage everything', 'staging همه‌چیز'),
+        body: t('Stage all pending changes at once.', 'همه تغییرات معلق را یکجا staged کنید.'),
+        commandSuggestions: ['git add .'],
+      },
+    ],
+    commandIds: ['git-status', 'git-diff', 'git-add'],
+  },
+  {
+    id: 'branches-intro',
+    slug: 'branches-intro',
+    level: 'beginner',
+    pathId: 'beginner-path',
+    order: 3,
+    title: t('Your First Branch', 'اولین شاخه شما'),
+    summary: t(
+      'Create a branch, switch between branches, and keep your work organized.',
+      'یک شاخه بسازید، بین شاخه‌ها جابه‌جا شوید و کارتان را منظم نگه دارید.',
+    ),
+    estimatedMinutes: 12,
+    steps: [
+      {
+        id: 'step-1',
+        title: t('List branches', 'فهرست شاخه‌ها'),
+        body: t('See which branches exist.', 'ببینید چه شاخه‌هایی وجود دارند.'),
+        commandSuggestions: ['git branch'],
+      },
+      {
+        id: 'step-2',
+        title: t('Create a branch', 'ساخت شاخه'),
+        body: t('Create a branch for a new feature.', 'برای یک قابلیت جدید شاخه بسازید.'),
+        commandSuggestions: ['git branch feature-login'],
+      },
+      {
+        id: 'step-3',
+        title: t('Switch branches', 'جابه‌جایی بین شاخه‌ها'),
+        body: t('Move between your branches safely.', 'با خیال راحت بین شاخه‌ها جابه‌جا شوید.'),
+        commandSuggestions: ['git switch feature-login'],
+      },
+    ],
+    commandIds: ['git-branch', 'git-switch', 'git-checkout'],
+  },
+  {
+    id: 'remote-basics',
+    slug: 'remote-basics',
+    level: 'intermediate',
+    pathId: 'intermediate-path',
+    order: 1,
+    title: t('Working with Remotes', 'کار با remotes'),
+    summary: t(
+      'Connect local history to GitHub with fetch, pull, and push.',
+      'تاریخچه محلی را با fetch، pull و push به GitHub متصل کنید.',
+    ),
+    estimatedMinutes: 15,
+    steps: [
+      {
+        id: 'step-1',
+        title: t('Inspect remotes', 'بررسی remotes'),
+        body: t(
+          'List the remote connections of your repository.',
+          'اتصال‌های remote مخزن را فهرست کنید.',
+        ),
+        commandSuggestions: ['git remote -v'],
+      },
+      {
+        id: 'step-2',
+        title: t('Fetch updates', 'دریافت به‌روزرسانی‌ها'),
+        body: t(
+          'Download remote history without merging.',
+          'تاریخچه remote را بدون merge دانلود کنید.',
+        ),
+        commandSuggestions: ['git fetch'],
+      },
+    ],
+    commandIds: ['git-remote', 'git-fetch', 'git-pull', 'git-push'],
+  },
+  {
+    id: 'undoing-mistakes',
+    slug: 'undoing-mistakes',
+    level: 'advanced',
+    pathId: 'advanced-path',
+    order: 1,
+    title: t('Undoing Mistakes Safely', 'جبران اشتباه‌ها به‌شکل امن'),
+    summary: t(
+      'Use restore, revert, and reset — and know which one is destructive.',
+      'با restore، revert و reset کار کنید — و بدانید کدام‌یک مخرب است.',
+    ),
+    estimatedMinutes: 18,
+    steps: [
+      {
+        id: 'step-1',
+        title: t('Restore a file', 'بازیابی فایل'),
+        body: t(
+          'Discard unstaged changes to one file.',
+          'تغییرات unstaged یک فایل را کنار بگذارید.',
+        ),
+        commandSuggestions: ['git restore index.html'],
+      },
+      {
+        id: 'step-2',
+        title: t('Revert a commit', 'برگرداندن کامیت'),
+        body: t(
+          'Create a new commit that undoes an old one safely.',
+          'یک کامیت جدید بسازید که یک کامیت قدیمی را امن برگرداند.',
+        ),
+        commandSuggestions: ['git revert HEAD'],
+      },
+    ],
+    commandIds: ['git-restore', 'git-revert', 'git-reset'],
+  },
+];
+
+export const MOCK_PATHS: ContentCatalog['paths'] = [
+  {
+    id: 'beginner-path',
+    level: 'beginner',
+    title: t('Beginner Path', 'مسیر مبتدی'),
+    description: t(
+      'From your first commit to confident branching.',
+      'از اولین کامیت تا شاخه‌بندی مطمئن.',
+    ),
+    lessonIds: ['first-commit', 'checking-status', 'branches-intro'],
+  },
+  {
+    id: 'intermediate-path',
+    level: 'intermediate',
+    title: t('Intermediate Path', 'مسیر متوسط'),
+    description: t(
+      'Remotes, merging, and daily workflows.',
+      'remotes، merge و گردش‌کارهای روزمره.',
+    ),
+    lessonIds: ['remote-basics'],
+  },
+  {
+    id: 'advanced-path',
+    level: 'advanced',
+    title: t('Advanced Path', 'مسیر پیشرفته'),
+    description: t(
+      'History rewriting, recovery, and precision tools.',
+      'بازنویسی تاریخچه، بازیابی و ابزارهای دقیق.',
+    ),
+    lessonIds: ['undoing-mistakes'],
+  },
+];

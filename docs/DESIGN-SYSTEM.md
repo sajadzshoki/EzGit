@@ -1,8 +1,12 @@
 # EZgit — Design System
 
-**Status:** Phase 0 delivers the **token foundation** (`@ezgit/ui`). Component
-library lands in Phase 1 on top of these tokens, driven by the two
-authoritative UI reference images (handoff §3).
+**Status:** Phase 1 implemented. The token foundation (`@ezgit/ui`) has been
+**calibrated against the two authoritative UI reference images** (handoff §3;
+`docs/references/ui/`) and the full component layer now consumes it (see
+[FRONTEND.md](FRONTEND.md)). Token **names are unchanged** from Phase 0; only
+**values** were tuned (green accent, warm-neutral surfaces, flat dark
+terminal). TS (`tokens.ts`) and CSS (`tokens.css`) are updated together and
+parity tests must stay green.
 
 ---
 
@@ -52,21 +56,22 @@ test run. Never edit one file without the other.
 
 **Typography** (`--font-*`, theme-independent):
 `family-sans` (Inter + Vazirmatn fallback), `family-mono` (JetBrains Mono
-stack), sizes `xs|sm|md|lg|xl|xxl|xxxl|display` (12px→30px), line heights
-`tight|snug|normal|relaxed`, weights `regular|medium|semibold|bold`.
-Default body: `--font-size-md` (14px) — balanced density per the references.
+stack), sizes `xs|sm|md|lg|xl|xxl|xxxl|display` (0.75rem→2.25rem), line
+heights `tight|snug|normal|relaxed`, weights `regular|medium|semibold|bold`.
+Default body: `--font-size-md` (1rem) — balanced density per the references.
 
 **Spacing** (`--space-*`): 4px grid — `1`(4px) `2` `3` `4` `5` `6` `8` `10`
 `12` `16`(64px). Prefer these over arbitrary values.
 
-**Radius** (`--radius-*`): `sm` 6px · `md` 8px · `lg` 12px · `xl` 16px · `full`.
+**Radius** (`--radius-*`): `sm` 8px · `md` 10px · `lg` 14px · `xl` 20px · `full` 9999px
+(calibrated to the reference cards/buttons: 14px cards, 10px inputs/chips).
 
 **Shadows** (`--shadow-*`, themed): `xs|sm|md|lg` — soft, low-spread elevation
 (light) / deeper, darker (dark theme).
 
 **Layout** (`--layout-*`):
-`sidebar-width` 16rem · `sidebar-collapsed-width` 4rem · `docs-panel-width`
-20rem · `terminal-height` 15rem · `terminal-min-height` 10rem ·
+`sidebar-width` 16rem · `sidebar-collapsed-width` 4.5rem · `docs-panel-width`
+22rem · `terminal-height` 15.5rem · `terminal-min-height` 10rem ·
 `header-height` 3.5rem · `content-max-width` 90rem · `content-padding` 1.5rem.
 
 **Component states** (`--state-*`, themed): `hover`, `active`, `selected`
@@ -112,12 +117,18 @@ overlay tints; `disabled-opacity` 0.5; `focus-ring-width` 2px;
 - Accessibility: WCAG 2.1 AA contrast for text/status tokens; keyboard focus
   always visible; RTL mirrored layout verified per component.
 
-## 7. Tailwind mapping (Phase 1)
+## 7. Tailwind mapping (implemented)
 
-Tailwind theme extension maps utilities to tokens (e.g. `bg-surface`,
-`text-muted`, `rounded-lg` → `var(--color-surface)` …). Utilities must be
-semantic aliases of tokens — arbitrary values (`bg-[#fff]`) are prohibited in
-product code.
+Tailwind CSS 4 maps utilities to tokens via `@theme inline` in
+`apps/web/app/assets/css/main.css`: every CSS custom property becomes a
+same-named utility (`bg-accent`, `bg-surface-elevated`, `text-foreground-muted`,
+`border-border`, `font-mono`, `rounded-card`, `shadow-card`, `w-sidebar`,
+`h-terminal`, `font-size-md`, …). Product code uses these semantic utilities
+plus a small set of component classes defined on tokens (`btn-primary`,
+`card-surface`, `input-base`, `chip`, `tab-underline`, `prose-fa`,
+`terminal-ltr`). Arbitrary values (`bg-[#fff]`) are prohibited in product
+code. Theme switching re-maps only the CSS variable values — utility names
+are identical in both themes.
 
 ## 8. Adding or changing tokens
 

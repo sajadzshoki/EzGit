@@ -1,0 +1,137 @@
+{
+  "nav": {
+    "learning": "Learning",
+    "documentation": "Documentation",
+    "playground": "Playground"
+  },
+  "sidebar": {
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar",
+    "open": "Open menu"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "dismiss": "Dismiss"
+  },
+  "level": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
+  },
+  "github": {
+    "connected": "Connected with GitHub",
+    "manage": "Manage",
+    "manageNotice": "GitHub account management arrives with real GitHub integration in Phase 2. This build shows mock connection data only.",
+    "viewOnGithub": "View on GitHub"
+  },
+  "user": {
+    "account": "Account",
+    "language": "Language",
+    "theme": "Theme",
+    "signOut": "Sign Out",
+    "signOutNotice": "Real authentication arrives in Phase 2 — accounts are mocked in this build."
+  },
+  "projects": {
+    "title": "Projects",
+    "new": "New Project",
+    "newTitle": "New Project",
+    "newBody": "Create the next practice project. In Phase 2 this provisions a real public GitHub repository.",
+    "name": "Name",
+    "create": "Create Project",
+    "created": "Created",
+    "createdToast": "Project {name} created",
+    "createdAgo": "Created {when}",
+    "commitCount": "{count} commit | {count} commits",
+    "active": "Active",
+    "public": "Public",
+    "commits": "Commits",
+    "repoUrl": "Repository URL",
+    "yourRepository": "Your Repository",
+    "detailsTitle": "Project details: {name}",
+    "deleteTitle": "Delete {name}?",
+    "resetTitle": "Reset {name}?",
+    "deleteBody": "Deleting a project removes it permanently. In Phase 2 the GitHub repository is deleted too when permissions allow. This cannot be undone.",
+    "resetBody": "Resetting restores the practice project to its initial state. Local changes in the sandbox will be discarded.",
+    "delete": "Delete Project",
+    "reset": "Reset Project",
+    "deleted": "Project {name} deleted",
+    "resetDone": "Project reset to its initial state",
+    "setActive": "Set Active",
+    "mockNotice": "Mock repository — no real GitHub repository exists yet. Real provisioning arrives in Phase 2."
+  },
+  "hero": {
+    "welcome": "Welcome to",
+    "subtitle": "Learn Git by doing. Run commands, see the results, and understand what's happening.",
+    "startLearning": "Start Learning",
+    "percentComplete": "{percent}% Complete"
+  },
+  "lesson": {
+    "tabLearn": "Learn",
+    "tabVisualize": "Visualize",
+    "tabDetails": "Details",
+    "tip": "Tip:",
+    "tipBody": "Don't worry if you make a mistake — you can always reset your project.",
+    "vizLabel": "Example: how commits build history over time.",
+    "whenToUse": "When to use it?",
+    "nowTry": "Now try",
+    "run": "Run",
+    "markComplete": "Mark step complete",
+    "noCommands": "No documentation entries are linked to this lesson yet."
+  },
+  "visualize": {
+    "mockState": "Mock repository state",
+    "commits": "commits",
+    "timelineLabel": "Your current sandbox history (updates as you commit).",
+    "head": "HEAD",
+    "headDesc": "HEAD points at the latest commit:",
+    "branch": "Branch",
+    "branchDesc": "Your work is recorded on:",
+    "note": "This visualization reads the mock sandbox state directly — it never invents history. Real repository state arrives with the execution engine in Phase 3."
+  },
+  "docs": {
+    "tabCommands": "Git Commands",
+    "tabCourse": "Course",
+    "tabProgress": "Progress",
+    "searchPlaceholder": "Search commands...",
+    "searchResults": "{count} matching commands",
+    "commandCount": "{count} commands",
+    "catGettingStarted": "Getting Started",
+    "catBasic": "Basic Commands",
+    "catHistory": "History",
+    "catBranching": "Branching",
+    "catMerging": "Merging",
+    "catRemote": "Remote",
+    "catUndoing": "Undoing Changes",
+    "catAdvanced": "Advanced",
+    "whatItDoes": "What it does",
+    "whenToUse": "When to use it?",
+    "example": "Example",
+    "effect": "Expected effect",
+    "risks": "Risks",
+    "related": "Related commands",
+    "steps": "steps",
+    "lessons": "lessons",
+    "progressNote": "Progress is stored locally in this build; server-side progress arrives in Phase 4.",
+    "hidePanel": "Hide documentation panel",
+    "showPanel": "Show documentation panel"
+  },
+  "terminal": {
+    "title": "Terminal",
+    "ready": "Ready",
+    "projectFiles": "Project Files",
+    "resetProject": "Reset Project",
+    "clear": "Clear",
+    "expand": "Expand terminal",
+    "collapse": "Collapse terminal",
+    "currentProject": "current project",
+    "filesNote": "Read-only preview of the mock sandbox files. Real project files arrive with the execution engine in Phase 3."
+  },
+  "playground": {
+    "title": "Playground",
+    "subtitle": "Experiment freely with the mock terminal — same sandbox, less guidance.",
+    "mockBadge": "Mock mode",
+    "quickCommands": "Quick commands (click to run)",
+    "note": "Commands run in the simulated sandbox below. Nothing touches GitHub: real execution arrives in Phase 3."
+  }
+}

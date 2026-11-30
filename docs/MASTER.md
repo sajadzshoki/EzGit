@@ -1,7 +1,7 @@
 # EZgit — Master Document
 
 **Product:** EZgit (Easy Git) — learn Git by doing.
-**Status:** Phase 0 (Product Foundation) complete — awaiting approval before Phase 1.
+**Status:** Phase 1 (UI & Design System) complete — awaiting approval before Phase 2.
 **Audience of this doc:** developers and AI agents working on the codebase.
 
 `MASTER.md` is the entry point of the documentation set. Read it before
@@ -47,7 +47,7 @@ Planning source of truth (product decisions, confirmed vs. open):
 ```text
 ezgit/
 ├── apps/
-│   ├── web/                  # Nuxt 4 web app (Phase 1 bootstrap)
+│   ├── web/                  # Nuxt 4 web app (Phase 1 — see docs/FRONTEND.md)
 │   ├── api/                  # NestJS API + GitHub integration (Phase 2 bootstrap)
 │   └── execution-worker/     # Isolated Git execution service (Phase 3 bootstrap)
 ├── packages/

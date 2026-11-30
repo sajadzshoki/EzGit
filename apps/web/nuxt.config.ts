@@ -1,0 +1,51 @@
+import tailwindcss from '@tailwindcss/vite';
+
+export default defineNuxtConfig({
+  compatibilityDate: '2026-11-30',
+  modules: ['@nuxtjs/i18n'],
+  css: ['~/assets/css/main.css'],
+  // Dev-only: accept any preview host (Arena live preview proxy). Production
+  // hosting is unaffected — this configures the dev server only.
+  devServer: {
+    allowedHosts: true,
+  },
+  vite: {
+    plugins: [tailwindcss()],
+  },
+  app: {
+    head: {
+      title: 'EZgit — Learn Git by doing',
+      meta: [
+        {
+          name: 'description',
+          content: 'EZgit: learn Git by doing — lessons, docs, and a real terminal.',
+        },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      ],
+      // Set theme + locale before first paint to avoid flashing (docs/DESIGN-SYSTEM.md §Theming).
+      script: [
+        {
+          innerHTML:
+            "try{var t=localStorage.getItem('ezgit-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}else{document.documentElement.setAttribute('data-theme',window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}var m=document.cookie.match(/(?:^|;\\s*)ezgit-locale=(en|fa)/);var l=m?m[1]:localStorage.getItem('ezgit-locale');if(l==='en'||l==='fa'){document.documentElement.setAttribute('data-locale',l);document.documentElement.setAttribute('dir',l==='fa'?'rtl':'ltr');}}catch(e){}",
+        },
+      ],
+    },
+  },
+  i18n: {
+    locales: [
+      { code: 'en', language: 'en-US', name: 'English', file: 'en.json', dir: 'ltr' },
+      { code: 'fa', language: 'fa-IR', name: 'فارسی', file: 'fa.json', dir: 'rtl' },
+    ],
+    defaultLocale: 'en',
+    strategy: 'no_prefix',
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'ezgit-locale',
+      redirectOn: 'root',
+    },
+  },
+  typescript: {
+    strict: true,
+  },
+  devtools: { enabled: false },
+});
