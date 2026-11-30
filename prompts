@@ -1,0 +1,1471 @@
+
+# EZgit — Phase 1: UI & Design System
+
+You are working on EZgit, an interactive Git learning platform.
+
+Phase 0 is complete. Before writing any code, read:
+
+- docs/MASTER.md
+- docs/PRD.md
+- docs/ARCHITECTURE.md
+- docs/DESIGN-SYSTEM.md
+- docs/LOCALIZATION.md
+- docs/DEVELOPMENT-GUIDELINES.md
+- apps/web/README.md
+- packages/ui/README.md
+
+Also inspect the existing repository structure and all relevant configurations.
+
+## 1. Mandatory UI References
+
+I am uploading two UI reference images with this prompt.
+
+These images are the primary visual source of truth for EZgit.
+
+You MUST:
+
+1. Inspect both uploaded images carefully.
+2. Preserve the original image files.
+3. Add them to:
+   docs/references/ui/
+4. Use descriptive filenames:
+   - ezgit-dashboard-reference.png
+   - ezgit-learning-workspace-reference.png
+5. Update documentation to explain that these images are the official UI references.
+6. Use them throughout implementation as the primary design reference.
+
+Do not replace them with generated alternatives.
+
+IMPORTANT:
+The desired interface is NOT VS Code, NOT a conventional IDE, and NOT an online code editor.
+
+The uploaded GitLearn-style screenshots define the intended visual direction.
+
+## 2. Technology
+
+Use the approved Phase 0 stack:
+
+- Nuxt 4
+- Vue 3
+- TypeScript
+- Tailwind CSS
+- VueUse where useful
+- xterm.js only for the terminal UI integration preparation
+
+Install and configure the required frontend dependencies.
+
+Do not install or implement the backend stack in this phase.
+
+## 3. Product Layout
+
+Implement the following main application structure.
+
+### Sidebar
+
+A minimal, collapsible sidebar containing:
+
+- EZgit logo and product name
+- Learning
+- Documentation
+- Playground
+- Projects
+- Project list
+- New Project action
+- GitHub connection status
+- User account section
+
+Requirements:
+
+- Support expanded and collapsed modes.
+- Display the active project clearly.
+- Keep navigation minimal.
+- Do not add unnecessary navigation items.
+- Use responsive drawer behavior on smaller screens.
+
+### Main Learning Dashboard
+
+Follow the first dashboard reference image.
+
+Include:
+
+- Welcome section
+- User learning level
+- Learning progress
+- Start Learning action
+- Active repository summary
+- New Project action
+- Repository visibility badge
+- Repository activity information
+
+Use realistic mock data.
+
+### Learning Workspace
+
+Follow the second reference image.
+
+Include:
+
+- Lesson title and description
+- User level
+- Lesson progress
+- Numbered learning steps
+- Command examples
+- Learn / Visualize / Details tabs
+- Contextual explanations
+- Git history visualization
+
+The workspace must remain simple and focused.
+
+### Documentation Panel
+
+Implement a toggleable right-side panel.
+
+Include:
+
+- Git command search
+- Command categories
+- Command count
+- Expandable categories
+- Command details
+
+Initial categories:
+
+- Getting Started
+- Basic Commands
+- History
+- Branching
+- Merging
+- Remote
+- Undoing Changes
+- Advanced
+
+### Terminal
+
+Implement the bottom terminal panel.
+
+Requirements:
+
+- Dark terminal appearance.
+- Clear visual distinction from the learning area.
+- Expand and collapse functionality.
+- Terminal and Project Files tabs.
+- Clear action.
+- Reset Project action.
+- Mock terminal output for now.
+- Terminal input UI.
+
+IMPORTANT:
+Do not execute real Git commands yet.
+
+Do not pretend that mock commands have modified GitHub repositories.
+
+Keep terminal presentation and execution logic completely separated so Phase 3 can replace the mock execution layer.
+
+## 4. Projects
+
+Initially provide one project:
+
+tutorial-1
+
+Implement mock interactions for:
+
+- Switching projects
+- Creating a new project
+- Sequential naming: tutorial-2, tutorial-3, etc.
+- Opening project details
+- Deleting a project with confirmation
+- Resetting a project with confirmation
+
+The sequence and interactions are frontend demonstrations only.
+
+Do not create actual GitHub repositories in this phase.
+
+## 5. Design System
+
+Implement a complete token-based design system.
+
+All UI styling must use semantic tokens.
+
+Define:
+
+- Color tokens
+- Typography tokens
+- Spacing tokens
+- Border radius tokens
+- Shadow tokens
+- Layout dimensions
+- Component states
+- Light theme
+- Dark theme
+
+Do not scatter hardcoded colors throughout components.
+
+Use the existing token package as the foundation.
+
+Calibrate token values against the uploaded reference images.
+
+Preserve token names wherever possible.
+
+Update both TypeScript and CSS token definitions together.
+
+Maintain token parity tests.
+
+## 6. Localization
+
+Implement English and Persian UI support.
+
+Requirements:
+
+- LTR and RTL layouts.
+- Language switching.
+- Persian-friendly typography.
+- Commands and terminal content must always remain LTR.
+- Do not mix RTL text direction into code blocks.
+
+## 7. Architecture
+
+Use a maintainable feature-based component structure.
+
+Separate:
+
+- Layout components
+- Sidebar components
+- Learning components
+- Documentation components
+- Terminal components
+- Project components
+- Shared UI components
+
+Keep business logic outside presentation components.
+
+Use typed mock repositories and mock learning data.
+
+Do not hardcode lesson content inside Vue components.
+
+Prepare interfaces that can later connect to the API.
+
+## 8. Required Interactions
+
+The following must actually work in the frontend:
+
+- Sidebar collapse/expand
+- Theme switching
+- Language switching
+- Documentation panel toggle
+- Command search
+- Category expansion
+- Lesson tab switching
+- Project switching
+- New project creation
+- Project deletion confirmation
+- Terminal expand/collapse
+- Terminal clear
+- Responsive navigation
+
+Do not create decorative controls that do nothing.
+
+## 9. Testing
+
+Add tests for meaningful UI behavior.
+
+Verify:
+
+- Token consistency
+- Theme switching
+- RTL/LTR behavior
+- Project interactions
+- Command filtering
+- Navigation
+- Component behavior
+
+Run pnpm check.
+
+## 10. Documentation
+
+Update:
+
+- docs/DESIGN-SYSTEM.md
+- docs/MASTER.md
+- docs/ROADMAP.md
+
+Create additional documentation if necessary.
+
+Document:
+
+- Implemented components
+- Component responsibilities
+- Token usage
+- Layout structure
+- Mock data structure
+- Frontend architecture
+- How Phase 2 and Phase 3 will integrate
+
+## 11. Restrictions
+
+- No real GitHub integration.
+- No real authentication.
+- No real Git execution.
+- No Docker execution.
+- No AI features.
+- No unnecessary dashboards.
+- No VS Code-like interface.
+- No redesign that contradicts the uploaded references.
+- No unrelated architectural rewrites.
+
+## 12. Completion Criteria
+
+Phase 1 is complete when:
+
+- Both main views are implemented.
+- Both themes work.
+- Both languages work.
+- Sidebar and documentation panel work.
+- Terminal UI is implemented.
+- Project interactions work with mock data.
+- The interface follows the uploaded references.
+- Design tokens are consistently applied.
+- Tests pass.
+- pnpm check is fully green.
+- Documentation is updated.
+
+At the end, provide:
+
+1. Implemented features.
+2. Final folder structure.
+3. Screenshots of the implemented UI.
+4. Components created.
+5. Dependencies added.
+6. Tests and validation results.
+7. Known limitations.
+8. Remaining decisions.
+
+STOP after Phase 1.
+
+Do not start Phase 2 without explicit approval.
+
+
+
+
+# EZgit — Phase 2: Authentication & GitHub Integration
+
+Phase 1 is complete.
+
+Your task is to implement real user authentication and GitHub integration.
+
+Before implementation, read:
+
+- docs/MASTER.md
+- docs/PRD.md
+- docs/ARCHITECTURE.md
+- docs/DATABASE.md
+- docs/GITHUB-INTEGRATION.md
+- docs/SECURITY.md
+- docs/DEVELOPMENT-GUIDELINES.md
+- docs/ROADMAP.md
+
+Inspect the existing frontend implementation and preserve its UI.
+
+## 1. Authentication
+
+Implement a secure authentication flow.
+
+Preferred direction:
+
+- GitHub OAuth / GitHub App authorization.
+- Secure server-side session management.
+- Clear separation between EZgit user identity and GitHub authorization.
+- No access tokens exposed to the frontend.
+
+Before choosing the final OAuth/App flow, compare the available GitHub authorization models and document the recommended approach.
+
+Use the least-privilege permission model.
+
+If a decision materially changes the permission or ownership model, document it and request approval before proceeding.
+
+## 2. GitHub Onboarding
+
+Implement:
+
+- Connect GitHub
+- GitHub authorization callback
+- Connected account information
+- Disconnect GitHub
+- Reconnect when authorization expires
+- Permission error handling
+
+For users without GitHub:
+
+- Explain what GitHub is.
+- Provide a link to create an account.
+- Explain the connection process.
+- Allow users to return and continue onboarding.
+
+## 3. Database
+
+Use:
+
+- PostgreSQL
+- Prisma
+- NestJS API
+
+Implement the necessary initial database models.
+
+At minimum consider:
+
+- User
+- AuthSession
+- GitHubConnection
+- LearningProject
+- UserPreferences
+
+Keep the schema extensible for:
+
+- Learning progress
+- Achievements
+- Multiple workspaces
+- Execution sessions
+
+Do not introduce unnecessary tables.
+
+Create migrations and document the relationships.
+
+## 4. Repository Management
+
+Every user starts with one learning repository:
+
+tutorial-1
+
+Implement:
+
+- Create repository
+- List repositories
+- Select active repository
+- Switch between repositories
+- Create next sequential repository
+- Delete repository
+- Check repository status
+
+New repositories must:
+
+- Be public.
+- Be created under the authenticated user's GitHub account.
+- Follow the tutorial-N naming convention.
+- Include the initial tutorial project files.
+- Be independent repositories.
+
+The backend must own repository sequence generation.
+
+Handle:
+
+- Existing repository name collisions
+- Deleted repository names
+- GitHub API errors
+- Rate limits
+- Permission failures
+- Network failures
+
+Do not renumber existing repositories.
+
+## 5. Repository Deletion
+
+Implement deletion only when the granted GitHub permissions allow it.
+
+Requirements:
+
+- Explicit confirmation.
+- Explain that deletion is permanent.
+- Never silently delete a repository.
+- Handle insufficient permissions gracefully.
+
+If deletion cannot be performed through EZgit, provide a direct GitHub link and clear instructions.
+
+## 6. Backend Architecture
+
+Use the existing NestJS architecture.
+
+Separate modules for:
+
+- Authentication
+- Users
+- GitHub integration
+- Projects
+- Repository management
+
+Keep GitHub API calls inside the integration layer.
+
+Do not put GitHub API logic in Vue components.
+
+Use typed API contracts from shared-types.
+
+## 7. Frontend Integration
+
+Replace Phase 1 mock GitHub and project data with real API data.
+
+Preserve the existing UI and design tokens.
+
+Implement:
+
+- Loading states
+- Empty states
+- Error states
+- Authorization states
+- Project creation feedback
+- Repository deletion feedback
+
+Do not redesign the application.
+
+## 8. Security
+
+- Never expose access tokens.
+- Store secrets securely.
+- Validate OAuth state.
+- Use secure cookies.
+- Enforce authorization on every protected API.
+- Validate GitHub callback data.
+- Never trust user-provided repository ownership.
+- Avoid excessive GitHub permissions.
+
+## 9. Testing
+
+Add:
+
+- Authentication tests
+- GitHub integration tests
+- Repository creation tests
+- Repository deletion tests
+- Permission tests
+- API integration tests
+
+Mock external GitHub API responses in automated tests.
+
+Do not require real GitHub credentials for the test suite.
+
+Run pnpm check.
+
+## 10. Documentation
+
+Update:
+
+- docs/GITHUB-INTEGRATION.md
+- docs/DATABASE.md
+- docs/ARCHITECTURE.md
+- docs/SECURITY.md
+- docs/MASTER.md
+- docs/ROADMAP.md
+
+Document environment variables and provide an updated .env.example.
+
+## 11. Completion Criteria
+
+- Users can authenticate.
+- Users can connect GitHub.
+- Users can create public repositories.
+- Repository sequence works.
+- Users can switch repositories.
+- Repository deletion works when authorized.
+- Permission failures are handled correctly.
+- Existing UI remains functional.
+- Tests pass.
+- pnpm check is green.
+
+STOP after Phase 2.
+
+Do not implement the Git execution engine yet.
+
+
+
+# EZgit — Phase 3: Real Git Execution Engine
+
+Phase 2 is complete.
+
+Implement the real Git execution infrastructure.
+
+Read:
+
+- docs/MASTER.md
+- docs/ARCHITECTURE.md
+- docs/GIT-ENGINE.md
+- docs/GITHUB-INTEGRATION.md
+- docs/SECURITY.md
+- docs/DATABASE.md
+- docs/DEVELOPMENT-GUIDELINES.md
+- docs/ROADMAP.md
+
+Inspect the existing API, shared contracts, Git core package, and execution-worker skeleton.
+
+Do not redesign existing architecture without a documented reason.
+
+## 1. Objective
+
+Replace the Phase 1 mock terminal with a real Git execution environment.
+
+Users must be able to:
+
+- Open their selected tutorial repository.
+- Execute real Git commands.
+- See actual command output.
+- Understand the effects of commands.
+- Inspect project files.
+- Continue working with their repository state.
+
+The execution environment must be isolated per user/project session.
+
+## 2. Execution Architecture
+
+Use:
+
+- Docker
+- Git CLI
+- Existing execution-worker application
+- Existing git-core contracts
+- NestJS API
+- WebSocket communication
+- xterm.js frontend
+
+Responsibilities:
+
+Web:
+- Terminal presentation.
+- User input.
+- Streaming output.
+- Session status.
+
+API:
+- Authentication.
+- Authorization.
+- Session creation.
+- Project ownership validation.
+- Worker coordination.
+
+Execution Worker:
+- Container lifecycle.
+- Repository preparation.
+- Git command execution.
+- Output streaming.
+- Resource enforcement.
+
+Docker:
+- Isolated execution environment.
+
+Never execute learner commands directly on the application host.
+
+## 3. Sandbox Management
+
+Implement isolated containers.
+
+Each execution session must have:
+
+- Dedicated working directory.
+- Dedicated repository checkout.
+- Controlled filesystem access.
+- CPU limits.
+- Memory limits.
+- Process limits.
+- Execution timeout.
+- Idle timeout.
+- Controlled network access.
+- Container lifecycle management.
+
+Never mount the Docker socket inside learner containers.
+
+Never expose host secrets or application environment variables.
+
+Do not run privileged containers.
+
+Use a non-root user inside execution containers.
+
+## 4. Command Execution
+
+Support real Git CLI execution.
+
+Initial command scope should include:
+
+- git status
+- git init
+- git add
+- git commit
+- git log
+- git diff
+- git branch
+- git switch
+- git checkout
+- git merge
+- git remote
+- git fetch
+- git pull
+- git push
+- git stash
+
+The command execution layer must be extensible.
+
+IMPORTANT:
+
+- Do not use shell execution.
+- Do not concatenate user input into shell strings.
+- Parse and validate command arguments.
+- Execute Git through argv-based process spawning.
+- Implement command policies.
+- Validate working directories.
+- Prevent path traversal.
+- Restrict unsupported commands and dangerous options.
+- Define explicit policies for destructive commands.
+
+Do not assume that a frontend allowlist is sufficient security.
+
+All enforcement must happen server-side.
+
+## 5. GitHub Repository Synchronization
+
+Connect execution sessions to the user's selected GitHub repository.
+
+Implement:
+
+- Clone repository.
+- Initialize repository when appropriate.
+- Configure remote.
+- Fetch.
+- Push.
+- Pull.
+- Track branch information.
+- Handle authentication securely.
+
+GitHub credentials must never be written into tutorial files or exposed in terminal output.
+
+Use short-lived credentials or another secure credential injection strategy.
+
+Do not persist GitHub access tokens inside execution containers.
+
+## 6. Terminal Communication
+
+Implement WebSocket communication.
+
+Support:
+
+- Session creation.
+- Session ready events.
+- Command submission.
+- Standard output.
+- Standard error.
+- Command completion.
+- Execution errors.
+- Session termination.
+- Reconnection where possible.
+
+Use typed event contracts.
+
+Implement proper error handling and session ownership validation.
+
+## 7. Frontend Terminal Integration
+
+Replace the mock terminal with xterm.js connected to the backend.
+
+Implement:
+
+- Command input.
+- Output streaming.
+- Terminal history.
+- Clear terminal.
+- Connection status.
+- Session status.
+- Reconnect handling.
+- Terminal resize.
+- Expand/collapse.
+
+Preserve the existing bottom-terminal design.
+
+Do not change the overall UI layout.
+
+## 8. Project Files
+
+Implement the Project Files tab.
+
+Allow users to inspect their tutorial repository files.
+
+Initial requirements:
+
+- File tree.
+- File selection.
+- File content preview.
+- File refresh after command execution.
+
+Keep the interface minimal.
+
+Do not turn this into a full code editor.
+
+## 9. Reset Project
+
+Implement a safe reset mechanism.
+
+The reset operation must restore the tutorial project to a known clean state.
+
+Before implementation, compare:
+
+- Restoring a clean snapshot.
+- Recreating the local execution environment.
+- Resetting the remote GitHub repository.
+
+Document the trade-offs.
+
+Never force-reset or delete remote history without explicit user confirmation.
+
+The default reset behavior should prioritize safe local recovery.
+
+## 10. Resource and Session Management
+
+Implement:
+
+- Session expiration.
+- Idle cleanup.
+- Container cleanup.
+- Resource limits.
+- Concurrent session limits.
+- Session ownership validation.
+- Graceful worker shutdown.
+
+Do not leave abandoned containers running.
+
+## 11. Testing
+
+Add:
+
+- Git command execution tests.
+- Command policy tests.
+- Sandbox isolation tests.
+- Session lifecycle tests.
+- WebSocket tests.
+- Repository synchronization tests.
+- Permission tests.
+- Reset tests.
+- Resource cleanup tests.
+
+Test dangerous inputs and path traversal attempts.
+
+Run pnpm check.
+
+## 12. Documentation
+
+Update:
+
+- docs/GIT-ENGINE.md
+- docs/SECURITY.md
+- docs/ARCHITECTURE.md
+- docs/GITHUB-INTEGRATION.md
+- docs/MASTER.md
+- docs/ROADMAP.md
+
+Document container configuration and environment variables.
+
+Update Docker development instructions.
+
+## 13. Completion Criteria
+
+- Real Git commands execute successfully.
+- Execution occurs inside isolated containers.
+- Output streams to the browser.
+- GitHub repositories can be synchronized.
+- Session lifecycle works.
+- Project Files displays actual repository contents.
+- Reset behavior is safe and documented.
+- Security tests pass.
+- No execution happens on the host.
+- pnpm check is green.
+
+STOP after Phase 3.
+
+Do not implement the complete learning engine yet.
+
+
+
+# EZgit — Phase 4: Git Learning System
+
+Phase 3 is complete.
+
+Implement the complete initial Git learning system.
+
+Read:
+
+- docs/MASTER.md
+- docs/PRD.md
+- docs/LEARNING-SYSTEM.md
+- docs/GIT-ENGINE.md
+- docs/ARCHITECTURE.md
+- docs/DATABASE.md
+- docs/DESIGN-SYSTEM.md
+- docs/LOCALIZATION.md
+- docs/DEVELOPMENT-GUIDELINES.md
+- docs/ROADMAP.md
+
+Inspect the existing terminal, execution engine, API, database models, and frontend.
+
+## 1. Objective
+
+Build a structured educational system that teaches Git through real practice.
+
+The learning experience must connect:
+
+- Educational content.
+- Git command documentation.
+- Real terminal execution.
+- Git repository state.
+- Visual explanations.
+- User progress.
+
+Do not build a static documentation website disconnected from the terminal.
+
+## 2. User Level Selection
+
+Implement initial onboarding.
+
+Ask the user to select their Git experience level:
+
+Beginner:
+- Little or no Git experience.
+
+Intermediate:
+- Understands basic Git commands.
+- Has worked with repositories.
+- Needs to understand branching and collaboration.
+
+Advanced:
+- Understands branches, merges, and remote workflows.
+- Wants to learn advanced Git operations.
+
+Persist the selected level.
+
+Allow changing the level later.
+
+The selected level determines the recommended learning path.
+
+It must not restrict access to other lessons or documentation.
+
+## 3. Learning Paths
+
+Create structured learning paths.
+
+### Beginner
+
+Topics:
+
+- What is Git?
+- What is a repository?
+- git --version
+- git config
+- git init
+- git status
+- git add
+- git commit
+- git log
+- git diff
+
+### Intermediate
+
+Topics:
+
+- Branch concepts
+- git branch
+- git switch
+- git checkout
+- git merge
+- Merge conflicts
+- git remote
+- git fetch
+- git pull
+- git push
+- git stash
+
+### Advanced
+
+Topics:
+
+- Git internals
+- HEAD
+- Detached HEAD
+- git rebase
+- git cherry-pick
+- git reset
+- git revert
+- git reflog
+- git bisect
+- git tag
+- git worktree
+
+Organize lessons in a meaningful sequence.
+
+Avoid presenting all commands as an unstructured list.
+
+## 4. Lesson Structure
+
+Every lesson should support:
+
+- Lesson title.
+- Short introduction.
+- Learning objectives.
+- Explanation.
+- When to use it.
+- Command syntax.
+- Practical examples.
+- Expected output.
+- Guided steps.
+- Exercises.
+- Validation criteria.
+- Related commands.
+- Common mistakes.
+- Visual explanations where appropriate.
+
+Support both Persian and English content.
+
+Keep lesson content independent of Vue components.
+
+Use the existing learning-engine package as the content foundation.
+
+## 5. Command Documentation
+
+Implement the complete command reference interface.
+
+Each command entry must include:
+
+- Command name.
+- Syntax.
+- Description.
+- What it does.
+- When to use it.
+- Practical examples.
+- Expected results.
+- Related commands.
+- Common errors.
+- Risk warnings.
+- Related lessons.
+
+Implement:
+
+- Search.
+- Categories.
+- Command details.
+- Navigation between related commands.
+- Copy command action.
+- Run command action.
+
+The Run action must send commands through the real execution engine.
+
+Never execute commands directly from the frontend.
+
+## 6. Learning and Terminal Integration
+
+This is a core product feature.
+
+When a user opens a lesson:
+
+- Display the lesson content.
+- Display relevant commands.
+- Allow commands to be run in the bottom terminal.
+- Show expected results and explanations.
+- Keep the lesson context available while working.
+
+The terminal must execute against the currently selected repository.
+
+If a command fails, show the actual output.
+
+Do not automatically hide errors.
+
+## 7. Exercise Validation
+
+Implement an exercise validation system.
+
+Each exercise should define:
+
+- Required initial state.
+- User task.
+- Expected repository state.
+- Validation rules.
+- Completion criteria.
+- Hints where applicable.
+
+Validation must inspect actual repository state.
+
+Do not mark an exercise completed just because the user executed a particular command.
+
+For example, a commit exercise should validate the existence and properties of the expected commit, not merely check whether the user typed "git commit".
+
+## 8. Git Visualization
+
+Implement the Visualize tab.
+
+Initial visualizations:
+
+- Repository structure.
+- Working directory.
+- Staging area.
+- Commit history.
+- HEAD.
+- Branches.
+- Merge operations.
+
+Visualizations should be based on actual repository state when possible.
+
+Keep visual rendering separate from Git state parsing.
+
+Do not invent repository state.
+
+## 9. Progress Tracking
+
+Implement:
+
+- Completed lessons.
+- Completed exercises.
+- Current learning path.
+- Current lesson.
+- Learning progress percentage.
+- Last activity.
+
+Persist progress in the database.
+
+Support resuming where the user left off.
+
+Keep progress independent from terminal session state.
+
+## 10. Learning Experience
+
+Maintain the approved EZgit interface.
+
+The learning workspace should remain simple.
+
+Do not add unnecessary dashboard widgets.
+
+The user should always understand:
+
+1. What they are learning.
+2. What they need to do.
+3. Which command they should run.
+4. What happened after execution.
+5. What they should do next.
+
+## 11. Gamification Preparation
+
+Do not implement a full gamification system yet.
+
+However, prepare clean extension points for:
+
+- Points.
+- Achievements.
+- Badges.
+- Challenges.
+- Leaderboards.
+
+Do not introduce speculative complexity.
+
+## 12. Testing
+
+Add tests for:
+
+- Learning content validation.
+- Learning path selection.
+- Lesson navigation.
+- Command search.
+- Exercise validation.
+- Progress persistence.
+- Repository state parsing.
+- Visualization data.
+- Persian and English content.
+- Terminal integration.
+
+Run pnpm check.
+
+## 13. Documentation
+
+Update:
+
+- docs/LEARNING-SYSTEM.md
+- docs/DATABASE.md
+- docs/ARCHITECTURE.md
+- docs/LOCALIZATION.md
+- docs/MASTER.md
+- docs/ROADMAP.md
+
+Document content schemas and how new lessons and commands can be added.
+
+## 14. Completion Criteria
+
+- Level onboarding works.
+- Learning paths work.
+- Lessons are data-driven.
+- Command documentation is searchable.
+- Commands execute through the real terminal.
+- Exercises validate actual repository state.
+- Git visualizations work.
+- Learning progress persists.
+- Both languages work.
+- Tests pass.
+- pnpm check is green.
+
+STOP after Phase 4.
+
+Do not implement AI features.
+Do not implement the full gamification system.
+
+
+
+# EZgit — Phase 5: Stabilization & MVP Release
+
+Phases 0 through 4 are complete.
+
+Your task is to prepare EZgit for its first stable MVP release.
+
+Read all relevant documentation, especially:
+
+- docs/MASTER.md
+- docs/PRD.md
+- docs/ARCHITECTURE.md
+- docs/DATABASE.md
+- docs/GIT-ENGINE.md
+- docs/GITHUB-INTEGRATION.md
+- docs/LEARNING-SYSTEM.md
+- docs/SECURITY.md
+- docs/DEVELOPMENT-GUIDELINES.md
+- docs/ROADMAP.md
+
+Inspect the complete application before making changes.
+
+## 1. Overall Application Audit
+
+Review the complete application.
+
+Check:
+
+- Frontend architecture.
+- Backend architecture.
+- Database schema.
+- GitHub integration.
+- Execution worker.
+- Docker configuration.
+- Terminal communication.
+- Learning engine.
+- Localization.
+- Design system.
+
+Identify:
+
+- Bugs.
+- Inconsistent implementations.
+- Duplicate logic.
+- Missing validations.
+- Architectural problems.
+- Security vulnerabilities.
+- Performance issues.
+
+Prepare an audit report before making major changes.
+
+## 2. End-to-End Testing
+
+Test complete user journeys.
+
+### Journey 1: New User
+
+- Open EZgit.
+- Complete onboarding.
+- Select learning level.
+- Connect GitHub.
+- Create tutorial-1.
+- Enter the learning workspace.
+
+### Journey 2: Learning
+
+- Open a lesson.
+- Read its explanation.
+- Run a Git command.
+- See terminal output.
+- Inspect the repository state.
+- Complete an exercise.
+- Verify learning progress.
+
+### Journey 3: Repository Management
+
+- Create tutorial-2.
+- Switch between projects.
+- Verify repository isolation.
+- Delete a project.
+- Handle insufficient GitHub permissions.
+
+### Journey 4: Terminal
+
+- Start execution session.
+- Execute commands.
+- Handle invalid commands.
+- Handle connection interruption.
+- Reconnect where supported.
+- Reset the project.
+- Verify cleanup.
+
+### Journey 5: Localization
+
+- Switch English/Persian.
+- Verify RTL/LTR.
+- Verify terminal direction.
+- Verify documentation rendering.
+
+## 3. Security Audit
+
+Pay special attention to:
+
+- Container isolation.
+- Command execution restrictions.
+- Path traversal.
+- Unauthorized repository access.
+- Session hijacking.
+- Token exposure.
+- GitHub permission scopes.
+- WebSocket authentication.
+- Resource exhaustion.
+- Container escape risks.
+- Cross-user data access.
+
+Test malicious command inputs.
+
+Verify that one user's execution environment cannot access another user's files or session.
+
+Never expose internal infrastructure or secrets.
+
+Fix critical and high-severity issues before release.
+
+## 4. Performance
+
+Review:
+
+- Initial page load.
+- Frontend bundle size.
+- API response times.
+- WebSocket performance.
+- Container startup time.
+- Git operation performance.
+- Database queries.
+- Repository switching.
+
+Avoid premature optimization.
+
+Fix measurable bottlenecks.
+
+## 5. Reliability
+
+Implement or improve:
+
+- Consistent API errors.
+- Structured logging.
+- Worker failure recovery.
+- Session cleanup.
+- GitHub rate-limit handling.
+- Database connection handling.
+- WebSocket disconnection handling.
+- Graceful application shutdown.
+
+Avoid silently losing user progress.
+
+## 6. UX and Accessibility
+
+Review the entire application.
+
+Ensure:
+
+- Consistent spacing and typography.
+- Light and Dark theme consistency.
+- Proper RTL/LTR behavior.
+- Keyboard navigation.
+- Focus states.
+- Accessible labels.
+- Loading states.
+- Empty states.
+- Error states.
+- Confirmation dialogs for destructive actions.
+
+Do not redesign the application.
+
+Preserve the approved UI references.
+
+## 7. Deployment
+
+Prepare production deployment documentation.
+
+Include:
+
+- Frontend deployment.
+- API deployment.
+- Execution worker deployment.
+- PostgreSQL configuration.
+- Docker configuration.
+- Environment variables.
+- GitHub App configuration.
+- TLS and HTTPS.
+- Secrets management.
+- Database migrations.
+- Backup strategy.
+- Logging and monitoring.
+
+Provide a production-ready environment template without actual secrets.
+
+## 8. CI and Quality Gates
+
+Implement CI using GitHub Actions.
+
+Run:
+
+- Formatting checks.
+- ESLint.
+- TypeScript checks.
+- Unit tests.
+- Integration tests.
+- Build checks.
+
+Ensure pnpm check is green.
+
+Do not allow broken builds to pass CI.
+
+## 9. Documentation
+
+Update:
+
+- docs/MASTER.md
+- docs/ARCHITECTURE.md
+- docs/SECURITY.md
+- docs/ROADMAP.md
+- README.md
+
+Create deployment and troubleshooting documentation.
+
+Document all known limitations.
+
+## 10. MVP Acceptance Criteria
+
+EZgit must allow a new user to:
+
+1. Enter the application.
+2. Connect GitHub.
+3. Select their learning level.
+4. Create and manage tutorial repositories.
+5. Learn Git through structured lessons.
+6. Read command documentation.
+7. Execute real Git commands.
+8. See actual repository changes.
+9. Complete exercises.
+10. Track learning progress.
+11. Switch between Persian and English.
+12. Use Light and Dark themes.
+
+The application must be tested for multi-user isolation and basic production security.
+
+## 11. Final Report
+
+Provide:
+
+- Complete audit findings.
+- Fixed issues.
+- Security findings.
+- Test results.
+- CI results.
+- Build results.
+- Deployment instructions.
+- Remaining limitations.
+- Production readiness assessment.
+
+Do not claim production readiness if critical issues remain.
+
+STOP after Phase 5.
+
+Do not add AI or advanced gamification without separate approval.
