@@ -1,0 +1,15 @@
+{
+  "name": "@ezgit/execution-worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Isolated Git execution worker for EZgit: containerized Git CLI sessions, streamed to the browser terminal. Bootstrapped in Phase 3.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@ezgit/git-core": "workspace:*"
+  }
+}

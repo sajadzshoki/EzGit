@@ -1,0 +1,12 @@
+{
+  "name": "@ezgit/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "EZgit web application (Nuxt 4 / Vue 3 / TypeScript / Tailwind CSS). Bootstrapped in Phase 1.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  }
+}

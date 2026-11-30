@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.output/
+.nuxt/
+pnpm-lock.yaml
+*.tsbuildinfo
+# Pandoc-exported planning document; its grid tables must stay untouched.
+EZgit_Project_Handoff.md

@@ -1,0 +1,12 @@
+{
+  "name": "@ezgit/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "EZgit backend API (NestJS / TypeScript / PostgreSQL / Prisma / WebSocket). Bootstrapped in Phase 2.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  }
+}

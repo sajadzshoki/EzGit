@@ -1,0 +1,32 @@
+{
+  "id": "git-status",
+  "name": "git status",
+  "category": "getting-started",
+  "syntax": "git status",
+  "summary": {
+    "en": "Show which files are staged, modified, or untracked.",
+    "fa": "نمایش اینکه کدام فایل‌ها staged، تغییرکرده یا untracked هستند."
+  },
+  "explanation": {
+    "en": "git status compares the working directory and the staging area against the latest commit. It never changes anything — it is the safest command to run whenever you are unsure of your repository state."
+  },
+  "whenToUse": {
+    "en": "Run it before and after git add or git commit to see exactly what will be included, and whenever you feel lost in a repository."
+  },
+  "examples": [
+    {
+      "command": "git status",
+      "explanation": {
+        "en": "Print the current state of the working tree and staging area."
+      },
+      "expected": {
+        "en": "Lists modified files, staged changes, and untracked files, plus a hint line suggesting the next commands."
+      }
+    }
+  ],
+  "expectedEffect": {
+    "en": "Read-only: no files, history, or remote state change."
+  },
+  "relatedCommandIds": ["git-add", "git-diff", "git-log"],
+  "relatedLessonIds": ["checking-status"]
+}
