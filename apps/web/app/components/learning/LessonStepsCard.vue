@@ -21,7 +21,7 @@ const progress = () => learning.lessonProgress(props.lesson.id);
 </script>
 
 <template>
-  <div class="rounded-xl border border-border bg-surface p-6 shadow-sm">
+  <div class="rounded-xl border border-border bg-surface p-5 shadow-xs">
     <LevelBadge :level="lesson.level" />
 
     <h1 class="mt-3 text-3xl font-bold tracking-tight text-foreground prose-fa">

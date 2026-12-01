@@ -3,7 +3,12 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-30',
   modules: ['@nuxtjs/i18n'],
-  css: ['~/assets/css/main.css'],
+  css: [
+    // xterm's stylesheet is bundled at build time — a runtime dynamic import of
+    // this CSS fails behind preview proxies (kills the terminal entirely).
+    '@xterm/xterm/css/xterm.css',
+    '~/assets/css/main.css',
+  ],
   // Dev-only: accept any preview host (Arena live preview proxy). Production
   // hosting is unaffected — this configures the dev server only.
   devServer: {

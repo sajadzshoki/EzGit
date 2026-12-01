@@ -22,26 +22,26 @@ const percent = Math.round((completedSteps / totalSteps) * 100);
 
 <template>
   <section
-    class="relative overflow-hidden rounded-xl border border-border bg-surface p-8 shadow-sm"
+    class="relative overflow-hidden rounded-xl border border-border bg-surface p-6 shadow-xs lg:p-7"
   >
-    <div class="relative z-10 max-w-xl">
-      <div class="flex items-center gap-3">
+    <div class="relative z-10 max-w-md">
+      <div class="flex items-center gap-2.5">
         <LevelBadge level="beginner" with-icon />
-        <span class="text-sm font-medium text-foreground-muted">
+        <span class="text-xs font-medium text-foreground-muted">
           • {{ t('hero.percentComplete', { percent }) }}
         </span>
       </div>
 
-      <h1 class="mt-4 text-4xl font-bold tracking-tight text-foreground">
+      <h1 class="mt-3 text-4xl font-bold tracking-tight text-foreground">
         {{ t('hero.welcome') }} <span class="text-accent-text">EZgit!</span>
       </h1>
-      <p class="mt-3 text-lg text-foreground-muted prose-fa">{{ t('hero.subtitle') }}</p>
+      <p class="mt-2.5 text-base text-foreground-muted prose-fa">{{ t('hero.subtitle') }}</p>
 
-      <div class="mt-4 max-w-sm">
+      <div class="mt-3.5 max-w-52">
         <ProgressBar :value="completedSteps" :max="totalSteps" />
       </div>
 
-      <BaseButton class="mt-6" variant="primary" size="md" @click="$emit('start')">
+      <BaseButton class="mt-5" variant="primary" size="md" @click="$emit('start')">
         {{ t('hero.startLearning') }}
         <IconBase name="arrow-right" :size="18" class="rtl:rotate-180" />
       </BaseButton>
@@ -49,22 +49,22 @@ const percent = Math.round((completedSteps / totalSteps) * 100);
 
     <!-- Decorative illustration (token colors only) -->
     <div
-      class="pointer-events-none absolute inset-y-0 end-0 hidden w-[42%] items-center justify-center lg:flex"
+      class="pointer-events-none absolute inset-y-0 end-0 hidden w-[38%] items-center justify-center lg:flex"
     >
-      <div class="absolute h-64 w-64 rounded-full bg-accent-soft" />
-      <div class="relative rounded-2xl bg-terminal p-5 shadow-lg terminal-ltr">
-        <div class="mb-3 flex gap-1.5">
+      <div class="absolute h-52 w-52 rounded-full bg-accent-soft" />
+      <div class="relative rounded-xl bg-terminal p-4 shadow-md terminal-ltr">
+        <div class="mb-2.5 flex gap-1.5">
           <span class="size-2.5 rounded-full bg-danger" />
           <span class="size-2.5 rounded-full bg-warning" />
           <span class="size-2.5 rounded-full bg-success" />
         </div>
-        <div class="font-mono text-sm text-terminal-fg">
+        <div class="font-mono text-xs text-terminal-fg">
           <span class="text-terminal-prompt">&gt;_</span> git commit -m "learn"
         </div>
         <div
-          class="absolute -bottom-5 -end-5 flex size-16 items-center justify-center rounded-2xl bg-accent text-on-accent shadow-md"
+          class="absolute -bottom-4 -end-4 flex size-14 items-center justify-center rounded-xl bg-accent text-on-accent shadow-md"
         >
-          <IconBase name="branch" :size="30" />
+          <IconBase name="branch" :size="26" />
         </div>
       </div>
     </div>

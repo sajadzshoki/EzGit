@@ -10,9 +10,13 @@ import type { ResolvedTheme } from '@ezgit/shared-types';
 const STORAGE_KEY = 'ezgit-theme';
 
 function readStoredTheme(): ResolvedTheme | null {
-  if (typeof localStorage === 'undefined') return null;
-  const raw = localStorage.getItem(STORAGE_KEY);
-  return raw === 'dark' || raw === 'light' ? raw : null;
+  // Storage access can throw in sandboxed/iframed contexts — never crash boot.
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw === 'dark' || raw === 'light' ? raw : null;
+  } catch {
+    return null;
+  }
 }
 
 function systemTheme(): ResolvedTheme {
@@ -32,7 +36,11 @@ watch(
   theme,
   (value) => {
     applyTheme(value);
-    if (typeof localStorage !== 'undefined') localStorage.setItem(STORAGE_KEY, value);
+    try {
+      localStorage.setItem(STORAGE_KEY, value);
+    } catch {
+      /* storage unavailable — theme still applies for this session */
+    }
   },
   { flush: 'sync' },
 );

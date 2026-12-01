@@ -6,7 +6,7 @@ defineEmits<{ 'update:modelValue': [value: string] }>();
 
 <template>
   <div
-    class="flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2 transition-colors focus-within:border-accent"
+    class="flex items-center gap-2 rounded-md border border-border bg-surface px-2.5 py-1.5 transition-colors focus-within:border-accent"
   >
     <span v-if="$slots.icon" class="text-foreground-subtle"><slot name="icon" /></span>
     <input
@@ -14,7 +14,7 @@ defineEmits<{ 'update:modelValue': [value: string] }>();
       :placeholder="placeholder"
       :aria-label="ariaLabel ?? placeholder"
       dir="auto"
-      class="w-full bg-transparent text-base text-foreground outline-none placeholder:text-foreground-subtle"
+      class="w-full bg-transparent text-sm text-foreground outline-none placeholder:text-foreground-subtle"
       @input="$emit('update:modelValue', ($event.target as HTMLInputElement).value)"
     />
     <button

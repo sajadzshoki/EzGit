@@ -201,11 +201,11 @@ export const typographyTokens: Record<TypographyToken, string> = {
   'size-xs': '0.75rem',
   'size-sm': '0.875rem',
   'size-md': '1rem',
-  'size-lg': '1.125rem',
-  'size-xl': '1.25rem',
-  'size-xxl': '1.5rem',
-  'size-xxxl': '1.875rem',
-  'size-display': '2.25rem',
+  'size-lg': '1.0625rem',
+  'size-xl': '1.125rem',
+  'size-xxl': '1.375rem',
+  'size-xxxl': '1.75rem',
+  'size-display': '2rem',
   'line-height-tight': '1.25',
   'line-height-snug': '1.375',
   'line-height-normal': '1.5',
@@ -242,10 +242,10 @@ export const spacingTokens: Record<SpacingToken, string> = {
 export type RadiusToken = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 
 export const radiusTokens: Record<RadiusToken, string> = {
-  sm: '8px',
-  md: '10px',
-  lg: '14px',
-  xl: '20px',
+  sm: '6px',
+  md: '8px',
+  lg: '10px',
+  xl: '12px',
   full: '9999px',
 };
 
@@ -256,17 +256,17 @@ export const radiusTokens: Record<RadiusToken, string> = {
 export type ShadowToken = 'xs' | 'sm' | 'md' | 'lg';
 
 const lightShadows: Record<ShadowToken, string> = {
-  xs: '0 1px 2px rgba(16, 24, 40, 0.05)',
-  sm: '0 1px 3px rgba(16, 24, 40, 0.07), 0 1px 2px rgba(16, 24, 40, 0.04)',
-  md: '0 4px 14px rgba(16, 24, 40, 0.08)',
-  lg: '0 16px 40px rgba(16, 24, 40, 0.12)',
+  xs: '0 1px 2px rgba(16, 24, 40, 0.04)',
+  sm: '0 1px 2px rgba(16, 24, 40, 0.06)',
+  md: '0 2px 8px rgba(16, 24, 40, 0.06)',
+  lg: '0 8px 24px rgba(16, 24, 40, 0.1)',
 };
 
 const darkShadows: Record<ShadowToken, string> = {
-  xs: '0 1px 2px rgba(0, 0, 0, 0.4)',
-  sm: '0 1px 3px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3)',
-  md: '0 4px 12px rgba(0, 0, 0, 0.5)',
-  lg: '0 12px 32px rgba(0, 0, 0, 0.55)',
+  xs: '0 1px 2px rgba(0, 0, 0, 0.35)',
+  sm: '0 1px 2px rgba(0, 0, 0, 0.4)',
+  md: '0 2px 8px rgba(0, 0, 0, 0.45)',
+  lg: '0 8px 24px rgba(0, 0, 0, 0.5)',
 };
 
 export const shadowTokens: Record<ThemeName, Record<ShadowToken, string>> = {
@@ -289,12 +289,12 @@ export type LayoutToken =
   | 'content-padding';
 
 export const layoutTokens: Record<LayoutToken, string> = {
-  'sidebar-width': '16rem',
-  'sidebar-collapsed-width': '4.5rem',
+  'sidebar-width': '15rem',
+  'sidebar-collapsed-width': '4.25rem',
   'docs-panel-width': '22rem',
-  'terminal-height': '15.5rem',
-  'terminal-min-height': '10rem',
-  'header-height': '3.5rem',
+  'terminal-height': '12rem',
+  'terminal-min-height': '8rem',
+  'header-height': '3.25rem',
   'content-max-width': '90rem',
   'content-padding': '1.5rem',
 };

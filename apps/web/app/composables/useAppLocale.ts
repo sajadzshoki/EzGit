@@ -6,7 +6,7 @@
  */
 
 import { useI18n } from 'vue-i18n';
-import { watch } from 'vue';
+import { onMounted, watch } from 'vue';
 
 import { LOCALE_DIRECTION } from '@ezgit/shared-types';
 import type { Locale } from '@ezgit/shared-types';
@@ -27,26 +27,29 @@ export function applyLocaleAttributes(locale: Locale): void {
  * stamped by @nuxtjs/i18n's browser-language detection. */
 export function storedLocale(): Locale | null {
   const isStored = (raw: string | null | undefined): raw is Locale => raw === 'en' || raw === 'fa';
-  if (typeof localStorage !== 'undefined') {
+  // Storage/cookie access can throw in sandboxed contexts — degrade gracefully.
+  try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (isStored(raw)) return raw;
-  }
-  if (typeof document !== 'undefined') {
     const cookie = document.cookie
       .split('; ')
       .find((entry) => entry.startsWith(`${STORAGE_KEY}=`))
       ?.split('=')[1];
     if (isStored(cookie)) return cookie;
+  } catch {
+    /* storage unavailable */
   }
   return null;
 }
 
 function persistLocale(code: Locale): void {
-  if (typeof document !== 'undefined') {
+  try {
     // Cookie lets @nuxtjs/i18n render the right locale during SSR (no flash).
     document.cookie = `${STORAGE_KEY}=${code}; path=/; max-age=31536000; samesite=lax`;
+    localStorage.setItem(STORAGE_KEY, code);
+  } catch {
+    /* storage unavailable — locale still applies for this session */
   }
-  if (typeof localStorage !== 'undefined') localStorage.setItem(STORAGE_KEY, code);
 }
 
 export function useAppLocale() {
@@ -68,18 +71,21 @@ export function useAppLocale() {
   };
 }
 
-/** Call once from app.vue: restores the persisted locale and keeps
- * <html> attrs + storage in sync with vue-i18n. */
+/** Call once from app.vue: keeps <html> attrs + storage in sync with vue-i18n
+ * and reconciles the persisted locale. */
 export function initLocaleSync(): void {
   const i18n = useI18n();
-  const stored = storedLocale();
-  const current = i18n.locale.value as Locale;
-  const target = stored ?? current;
-  applyLocaleAttributes(target);
-  if (stored !== null && stored !== current) {
-    // Route through the module's setter so lazy messages load too.
-    void i18n.setLocale(stored).then(() => applyLocaleAttributes(stored));
-  }
+  applyLocaleAttributes(i18n.locale.value as Locale);
+  // Restore AFTER hydration: switching during setup would make the client
+  // render differ from SSR output (Vue hydration-mismatch console errors).
+  onMounted(() => {
+    const stored = storedLocale();
+    const current = i18n.locale.value as Locale;
+    if (stored !== null && stored !== current) {
+      // Route through the module's setter so lazy messages load too.
+      void i18n.setLocale(stored).then(() => applyLocaleAttributes(stored));
+    }
+  });
   watch(i18n.locale, (value) => {
     const code = value as Locale;
     applyLocaleAttributes(code);

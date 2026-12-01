@@ -11,9 +11,9 @@ const percent = computed(() =>
 </script>
 
 <template>
-  <div class="flex items-center gap-3">
+  <div class="flex items-center gap-2.5">
     <div
-      class="h-2 flex-1 overflow-hidden rounded-full bg-surface-sunken"
+      class="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-sunken"
       role="progressbar"
       :aria-valuenow="value"
       :aria-valuemax="max"
@@ -21,7 +21,7 @@ const percent = computed(() =>
       <div class="h-full rounded-full bg-accent transition-all" :style="{ width: `${percent}%` }" />
     </div>
     <!-- dir="ltr": numeric fractions must never bidi-reorder in RTL locales. -->
-    <span v-if="showLabel" dir="ltr" class="text-sm font-medium text-foreground-muted tabular-nums">
+    <span v-if="showLabel" dir="ltr" class="text-xs font-medium text-foreground-muted tabular-nums">
       {{ value }} / {{ max }}
     </span>
   </div>

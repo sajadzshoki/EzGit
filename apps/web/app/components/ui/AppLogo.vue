@@ -11,7 +11,7 @@ withDefaults(defineProps<{ compact?: boolean }>(), { compact: false });
     >
       <IconBase name="branch" :size="20" />
     </span>
-    <span v-if="!compact" class="text-lg font-bold tracking-tight text-foreground">
+    <span v-if="!compact" class="text-xl font-bold tracking-tight text-foreground">
       EZ<span class="text-accent-text">git</span>
     </span>
   </div>

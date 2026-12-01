@@ -78,6 +78,17 @@ export const MOCK_LESSONS: LessonDefinition[] = [
       },
     ],
     commandIds: ['git-status', 'git-add', 'git-commit', 'git-log'],
+    concept: {
+      question: t('What is a Commit?', 'کامیت چیست؟'),
+      answer: t(
+        'A commit is a snapshot of your project at a point in time. Git records who made the change, when, and why — so you can always return to that exact state.',
+        'کامیت یک snapshot از پروژه شما در یک لحظه مشخص است. Git ثبت می‌کند چه کسی تغییر را انجام داده، چه زمانی و چرا — تا همیشه بتوانید به همان وضعیت برگردید.',
+      ),
+      whenToUse: t(
+        'Commit whenever your project reaches a working state you might want to return to — small, focused commits are easier to understand than one giant one.',
+        'هر زمان پروژه به وضعیتی کارآمد رسید که ممکن است بخواهید به آن برگردید، کامیت کنید — کامیت‌های کوچک و متمرکز از یک کامیت بزرگ قابل‌فهم‌ترند.',
+      ),
+    },
     visualization: {
       kind: 'commit-graph',
       commandIds: ['git-commit', 'git-log'],
@@ -122,6 +133,17 @@ export const MOCK_LESSONS: LessonDefinition[] = [
       },
     ],
     commandIds: ['git-status', 'git-diff', 'git-add'],
+    concept: {
+      question: t('Why check before you change?', 'چرا قبل از تغییر بررسی کنیم؟'),
+      answer: t(
+        'git status and git diff show what Git currently sees: which files changed, what is staged, and what is not tracked yet. They never modify anything.',
+        'دستورات git status و git diff نشان می‌دهند Git در حال حاضر چه می‌بیند: کدام فایل‌ها تغییر کرده‌اند، چه چیزی staged است و چه چیزی هنوز track نشده. این دستورات هیچ چیزی را تغییر نمی‌دهند.',
+      ),
+      whenToUse: t(
+        'Run them before staging or committing — they are always safe and keep you oriented.',
+        'قبل از staging یا کامیت اجراشان کنید — همیشه امن‌اند و به شما دید روشنی می‌دهند.',
+      ),
+    },
   },
   {
     id: 'branches-intro',
@@ -156,6 +178,17 @@ export const MOCK_LESSONS: LessonDefinition[] = [
       },
     ],
     commandIds: ['git-branch', 'git-switch', 'git-checkout'],
+    concept: {
+      question: t('What is a Branch?', 'شاخه چیست؟'),
+      answer: t(
+        'A branch is an independent line of work. It lets you build a feature or try an idea without touching the stable history — then merge it back when it is ready.',
+        'شاخه یک خط کاری مستقل است. با آن می‌توانید یک قابلیت بسازید یا ایده‌ای را امتحان کنید، بدون اینکه تاریخچه اصلی را تغییر دهید — و وقتی آماده شد آن را ادغام کنید.',
+      ),
+      whenToUse: t(
+        'Start a branch for every new feature or fix; keep the main branch always working.',
+        'برای هر قابلیت یا اصلاح جدید یک شاخه بسازید؛ شاخه main را همیشه سالم نگه دارید.',
+      ),
+    },
   },
   {
     id: 'remote-basics',
@@ -190,6 +223,17 @@ export const MOCK_LESSONS: LessonDefinition[] = [
       },
     ],
     commandIds: ['git-remote', 'git-fetch', 'git-pull', 'git-push'],
+    concept: {
+      question: t('How does Git share work?', 'Git چگونه کارها را به اشتراک می‌گذارد؟'),
+      answer: t(
+        'A remote is a shared copy of the repository, usually on GitHub. push sends your commits there, fetch downloads new ones, and pull does both — keeping everyone in sync.',
+        'remote یک کپی مشترک از مخزن است، معمولاً روی GitHub. دستور push کامیت‌های شما را می‌فرستد، fetch کامیت‌های جدید را می‌گیرد و pull هر دو را انجام می‌دهد — تا همه هماهنگ بمانند.',
+      ),
+      whenToUse: t(
+        'Fetch or pull before you start working, and push when your commits are ready to share.',
+        'قبل از شروع کار pull یا fetch کنید، و وقتی کامیت‌هایتان آماده اشتراک‌گذاری بود push کنید.',
+      ),
+    },
   },
   {
     id: 'undoing-mistakes',
@@ -224,6 +268,17 @@ export const MOCK_LESSONS: LessonDefinition[] = [
       },
     ],
     commandIds: ['git-restore', 'git-revert', 'git-reset'],
+    concept: {
+      question: t('How do you undo mistakes?', 'چگونه اشتباهات را برگردانیم؟'),
+      answer: t(
+        'Git offers several undo tools: restore discards local edits, revert records a new commit that cancels an old one, and reset moves the branch pointer. Each fits a different situation.',
+        'Git ابزارهای مختلفی برای بازگرداندن دارد: restore تغییرات محلی را حذف می‌کند، revert یک کامیت جدید ثبت می‌کند که کامیت قبلی را خنثی می‌کند، و reset اشاره‌گر شاخه را جابه‌جا می‌کند. هر کدام برای موقعیتی خاص مناسب است.',
+      ),
+      whenToUse: t(
+        'Revert shared commits (history stays honest); reset only local ones that nobody has seen yet.',
+        'کامیت‌های به‌اشتراک‌گذاشته‌شده را revert کنید (تاریخچه سالم می‌ماند)؛ reset فقط برای کامیت‌های محلی که هنوز کسی ندیده است.',
+      ),
+    },
   },
 ];
 

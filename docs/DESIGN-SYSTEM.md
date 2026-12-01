@@ -56,23 +56,25 @@ test run. Never edit one file without the other.
 
 **Typography** (`--font-*`, theme-independent):
 `family-sans` (Inter + Vazirmatn fallback), `family-mono` (JetBrains Mono
-stack), sizes `xs|sm|md|lg|xl|xxl|xxxl|display` (0.75rem→2.25rem), line
+stack), sizes `xs|sm|md|lg|xl|xxl|xxxl|display` (0.75rem→2rem), line
 heights `tight|snug|normal|relaxed`, weights `regular|medium|semibold|bold`.
 Default body: `--font-size-md` (1rem) — balanced density per the references.
 
 **Spacing** (`--space-*`): 4px grid — `1`(4px) `2` `3` `4` `5` `6` `8` `10`
 `12` `16`(64px). Prefer these over arbitrary values.
 
-**Radius** (`--radius-*`): `sm` 8px · `md` 10px · `lg` 14px · `xl` 20px · `full` 9999px
-(calibrated to the reference cards/buttons: 14px cards, 10px inputs/chips).
+**Radius** (`--radius-*`): `sm` 6px · `md` 8px · `lg` 10px · `xl` 12px · `full` 9999px
+(refined against the reference: 12px cards/modals, 8–10px inputs/buttons,
+pills via `full` for CTAs and badges).
 
-**Shadows** (`--shadow-*`, themed): `xs|sm|md|lg` — soft, low-spread elevation
-(light) / deeper, darker (dark theme).
+**Shadows** (`--shadow-*`, themed): `xs|sm|md|lg` — intentionally subtle,
+low-spread elevation (light) / flatter, darker (dark theme). Prefer `shadow-xs`
+on cards; reserve `shadow-md`/`shadow-lg` for modals, menus, and the terminal.
 
 **Layout** (`--layout-*`):
-`sidebar-width` 16rem · `sidebar-collapsed-width` 4.5rem · `docs-panel-width`
-22rem · `terminal-height` 15.5rem · `terminal-min-height` 10rem ·
-`header-height` 3.5rem · `content-max-width` 90rem · `content-padding` 1.5rem.
+`sidebar-width` 15rem · `sidebar-collapsed-width` 4.25rem · `docs-panel-width`
+22rem · `terminal-height` 12rem · `terminal-min-height` 8rem ·
+`header-height` 3.25rem · `content-max-width` 90rem · `content-padding` 1.5rem.
 
 **Component states** (`--state-*`, themed): `hover`, `active`, `selected`
 overlay tints; `disabled-opacity` 0.5; `focus-ring-width` 2px;

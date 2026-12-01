@@ -37,16 +37,16 @@ const query = computed({
 
 <template>
   <section
-    class="flex h-full min-h-0 flex-col rounded-xl border border-border bg-surface shadow-sm"
+    class="flex h-full min-h-0 flex-col rounded-xl border border-border bg-surface shadow-xs"
   >
     <!-- Header + tabs -->
-    <div class="flex items-center justify-between border-b border-border px-4 pt-4">
+    <div class="flex items-center justify-between border-b border-border px-3.5 pt-3.5">
       <div class="flex gap-1">
         <button
           v-for="item in tabs"
           :key="item.key"
           type="button"
-          class="border-b-2 px-3 pb-3 text-sm font-semibold transition-colors"
+          class="border-b-2 px-2.5 pb-2.5 text-sm font-medium transition-colors"
           :class="
             tab === item.key
               ? 'border-accent text-accent-text'
@@ -72,14 +72,14 @@ const query = computed({
     </div>
 
     <!-- Body -->
-    <div class="min-h-0 flex-1 overflow-y-auto scroll-panel p-4">
+    <div class="min-h-0 flex-1 overflow-y-auto scroll-panel p-3">
       <template v-if="tab === 'commands'">
         <CommandSearch v-model="query" />
-        <p v-if="docs.isSearching()" class="mt-2 text-sm text-foreground-muted">
+        <p v-if="docs.isSearching()" class="mt-1.5 text-xs text-foreground-muted">
           {{ t('docs.searchResults', { count: docs.matchCount() }) }}
         </p>
         <CommandCategoryList
-          class="mt-3"
+          class="mt-1.5"
           :groups="docs.visibleGroups.value"
           :expanded="(category) => docs.isExpanded(category)"
           :selected-command-id="docs.state.selectedCommandId"

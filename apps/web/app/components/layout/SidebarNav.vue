@@ -40,14 +40,14 @@ const activeKey = computed(() => {
       v-for="item in items"
       :key="item.key"
       :to="item.to"
-      class="flex items-center gap-3 rounded-lg px-3 py-2 text-base font-medium transition-colors"
+      class="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm font-medium transition-colors"
       :class="
         activeKey === item.key
           ? 'bg-accent-soft text-accent-text'
           : 'text-foreground-muted hover:bg-state-hover hover:text-foreground'
       "
     >
-      <IconBase :name="item.icon" :size="20" />
+      <IconBase :name="item.icon" :size="18" />
       <span>{{ t(item.labelKey) }}</span>
     </RouterLink>
   </nav>

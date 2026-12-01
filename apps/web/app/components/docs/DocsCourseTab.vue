@@ -43,7 +43,7 @@ const levelLabelKey: Record<string, string> = {
           v-for="lesson in path.lessons"
           :key="lesson.id"
           type="button"
-          class="flex items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2.5 text-start transition-colors hover:border-accent hover:bg-state-hover"
+          class="flex items-center gap-3 rounded-md border border-border bg-surface px-3 py-2 text-start transition-colors hover:bg-state-hover"
           @click="emit('openLesson', lesson.id)"
         >
           <span class="flex-1">

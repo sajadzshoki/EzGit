@@ -65,11 +65,11 @@
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
   --font-size-md: 1rem;
-  --font-size-lg: 1.125rem;
-  --font-size-xl: 1.25rem;
-  --font-size-xxl: 1.5rem;
-  --font-size-xxxl: 1.875rem;
-  --font-size-display: 2.25rem;
+  --font-size-lg: 1.0625rem;
+  --font-size-xl: 1.125rem;
+  --font-size-xxl: 1.375rem;
+  --font-size-xxxl: 1.75rem;
+  --font-size-display: 2rem;
   --font-line-height-tight: 1.25;
   --font-line-height-snug: 1.375;
   --font-line-height-normal: 1.5;
@@ -92,25 +92,25 @@
   --space-16: 4rem;
 
   /* Border radius */
-  --radius-sm: 8px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
   --radius-full: 9999px;
 
   /* Shadows — light theme */
-  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
-  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.07), 0 1px 2px rgba(16, 24, 40, 0.04);
-  --shadow-md: 0 4px 14px rgba(16, 24, 40, 0.08);
-  --shadow-lg: 0 16px 40px rgba(16, 24, 40, 0.12);
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 2px 8px rgba(16, 24, 40, 0.06);
+  --shadow-lg: 0 8px 24px rgba(16, 24, 40, 0.1);
 
   /* Layout dimensions */
-  --layout-sidebar-width: 16rem;
-  --layout-sidebar-collapsed-width: 4.5rem;
+  --layout-sidebar-width: 15rem;
+  --layout-sidebar-collapsed-width: 4.25rem;
   --layout-docs-panel-width: 22rem;
-  --layout-terminal-height: 15.5rem;
-  --layout-terminal-min-height: 10rem;
-  --layout-header-height: 3.5rem;
+  --layout-terminal-height: 12rem;
+  --layout-terminal-min-height: 8rem;
+  --layout-header-height: 3.25rem;
   --layout-content-max-width: 90rem;
   --layout-content-padding: 1.5rem;
 
@@ -170,10 +170,10 @@
   --color-terminal-border: #242c37;
 
   /* Shadows — dark theme */
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
 
   /* Component states — dark theme */
   --state-hover: rgba(230, 236, 243, 0.06);

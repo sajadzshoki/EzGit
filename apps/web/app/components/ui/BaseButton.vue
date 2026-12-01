@@ -21,7 +21,7 @@ const classes = computed(() => {
     'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors select-none';
   const size = props.size === 'sm' ? 'px-3.5 py-1.5 text-sm' : 'px-5 py-2.5 text-base';
   const variant = {
-    primary: 'bg-accent text-on-accent hover:bg-accent-hover active:bg-accent-active shadow-sm',
+    primary: 'bg-accent text-on-accent hover:bg-accent-hover active:bg-accent-active shadow-xs',
     secondary:
       'bg-surface text-foreground border border-border hover:bg-state-hover active:bg-state-active',
     ghost: 'text-foreground-muted hover:bg-state-hover active:bg-state-active',

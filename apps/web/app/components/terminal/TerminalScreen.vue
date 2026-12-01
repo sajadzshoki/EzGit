@@ -9,13 +9,12 @@
  */
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
-import { useTheme } from '~/composables/useTheme';
 import { useTerminalStore } from '~/stores/terminal.store';
 import type { TerminalLine } from '~/types';
 
 const host = ref<HTMLElement | null>(null);
+const failed = ref(false);
 const store = useTerminalStore();
-const { theme } = useTheme();
 
 const PROMPT = 'user@ezgit:~$ ';
 const GREEN = '\x1b[38;5;78m';
@@ -28,30 +27,18 @@ let fit: import('@xterm/addon-fit').FitAddon | null = null;
 let buffer = '';
 let lastWrittenId = 0;
 
-function terminalTheme() {
-  // Values mirror the terminal-* tokens (packages/ui/src/tokens.ts).
-  return theme.value === 'dark' || true
-    ? {
-        background: '#0f1319',
-        foreground: '#d7dde5',
-        cursor: '#d7dde5',
-        selectionBackground: '#263140',
-        black: '#0f1319',
-        green: '#22c55e',
-        red: '#f87171',
-        brightGreen: '#4ade80',
-      }
-    : {
-        background: '#0f1319',
-        foreground: '#d7dde5',
-        cursor: '#d7dde5',
-        selectionBackground: '#263140',
-        black: '#0f1319',
-        green: '#22c55e',
-        red: '#f87171',
-        brightGreen: '#4ade80',
-      };
-}
+// The terminal keeps one look in both themes (terminal-* tokens are
+// theme-invariant by design — docs/DESIGN-SYSTEM.md §Theming).
+const TERMINAL_THEME = {
+  background: '#0f1319',
+  foreground: '#d7dde5',
+  cursor: '#d7dde5',
+  selectionBackground: '#263140',
+  black: '#0f1319',
+  green: '#22c55e',
+  red: '#f87171',
+  brightGreen: '#4ade80',
+} as const;
 
 function writeLine(line: TerminalLine) {
   if (term === null) return;
@@ -115,29 +102,35 @@ function handleData(data: string) {
 
 onMounted(async () => {
   if (host.value === null) return;
-  const [{ Terminal }, { FitAddon }] = await Promise.all([
-    import('@xterm/xterm'),
-    import('@xterm/addon-fit'),
-  ]);
-  await import('@xterm/xterm/css/xterm.css');
+  try {
+    const [{ Terminal }, { FitAddon }] = await Promise.all([
+      import('@xterm/xterm'),
+      import('@xterm/addon-fit'),
+    ]);
 
-  term = new Terminal({
-    fontFamily: "'JetBrains Mono', 'Fira Code', ui-monospace, Consolas, monospace",
-    fontSize: 13,
-    lineHeight: 1.35,
-    cursorBlink: true,
-    convertEol: true,
-    theme: terminalTheme(),
-  });
-  fit = new FitAddon();
-  term.loadAddon(fit);
-  term.open(host.value);
-  fit.fit();
+    term = new Terminal({
+      fontFamily: "'JetBrains Mono', 'Fira Code', ui-monospace, Consolas, monospace",
+      fontSize: 13,
+      lineHeight: 1.35,
+      cursorBlink: true,
+      convertEol: true,
+      theme: TERMINAL_THEME,
+    });
+    fit = new FitAddon();
+    term.loadAddon(fit);
+    term.open(host.value);
+    fit.fit();
 
-  // Replay the session log (survives navigation — PRD §UI rules).
-  flushNewLines();
-  writePrompt();
-  term.onData(handleData);
+    // Replay the session log (survives navigation — PRD §UI rules).
+    flushNewLines();
+    writePrompt();
+    term.onData(handleData);
+  } catch (error) {
+    // Never let a terminal init failure take the app down (template falls
+    // back to plain lines below).
+    console.error('xterm failed to initialize:', error);
+    failed.value = true;
+  }
 });
 
 onBeforeUnmount(() => {
@@ -157,5 +150,12 @@ watch(
 </script>
 
 <template>
-  <div ref="host" class="terminal-ltr h-full w-full px-3 py-2" />
+  <div v-if="!failed" ref="host" class="terminal-ltr h-full w-full px-3 py-2" />
+  <!-- Plain fallback if xterm cannot initialize — keeps the session visible. -->
+  <div v-else class="terminal-ltr h-full w-full overflow-y-auto px-3 py-2 font-mono text-xs">
+    <p v-for="line in store.state.lines" :key="line.id" class="whitespace-pre-wrap">
+      {{ line.kind === 'command' ? `${PROMPT}${line.text}` : line.text }}
+    </p>
+    <p>{{ PROMPT }}</p>
+  </div>
 </template>

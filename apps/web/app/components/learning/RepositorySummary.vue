@@ -26,10 +26,10 @@ function confirmDeleteActive() {
 </script>
 
 <template>
-  <section class="mt-6">
-    <div class="mb-3 flex items-center justify-between">
-      <h2 class="flex items-center gap-2.5 text-xl font-bold text-foreground">
-        <IconBase name="branch" :size="22" class="text-accent-text" />
+  <section class="mt-5">
+    <div class="mb-2.5 flex items-center justify-between">
+      <h2 class="flex items-center gap-2 text-xl font-semibold text-foreground">
+        <IconBase name="branch" :size="19" class="text-accent-text" />
         {{ t('projects.yourRepository') }}
       </h2>
       <div class="flex items-center gap-2">
@@ -39,7 +39,7 @@ function confirmDeleteActive() {
         </BaseButton>
         <button
           type="button"
-          class="rounded-lg border border-border bg-surface p-2 text-foreground-muted transition-colors hover:border-danger hover:text-danger-text"
+          class="rounded-md border border-border bg-surface p-1.5 text-foreground-muted transition-colors hover:border-danger hover:text-danger-text"
           :aria-label="t('projects.delete')"
           :title="t('projects.delete')"
           @click="confirmDeleteActive"
@@ -52,26 +52,26 @@ function confirmDeleteActive() {
     <button
       v-if="active !== null"
       type="button"
-      class="flex w-full items-center gap-4 rounded-xl border border-border bg-surface p-5 text-start shadow-sm transition-colors hover:border-accent hover:bg-state-hover"
+      class="flex w-full items-center gap-3.5 rounded-xl border border-border bg-surface p-4 text-start shadow-xs transition-colors hover:bg-state-hover"
       @click="modals.openDetails(active.id)"
     >
       <span
-        class="flex size-11 items-center justify-center rounded-full bg-surface-sunken text-foreground"
+        class="flex size-10 items-center justify-center rounded-full bg-surface-sunken text-foreground"
       >
-        <IconBase name="github" :size="22" />
+        <IconBase name="github" :size="20" />
       </span>
       <span class="flex-1">
         <span class="flex items-center gap-2">
-          <span class="text-lg font-bold text-foreground">{{ active.name }}</span>
+          <span class="text-base font-semibold text-foreground">{{ active.name }}</span>
           <BaseBadge variant="accent">{{ t('projects.public') }}</BaseBadge>
         </span>
-        <span class="mt-0.5 block text-sm text-foreground-muted">
+        <span class="mt-0.5 block text-xs text-foreground-muted">
           {{ t('projects.createdAgo', { when: formatRelativeTime(active.createdAt) }) }}
           • {{ t('projects.commitCount', active.commitCount) }}
         </span>
       </span>
       <BaseBadge variant="success" dot>{{ t('projects.active') }}</BaseBadge>
-      <IconBase name="chevron-right" :size="18" class="text-foreground-subtle rtl:rotate-180" />
+      <IconBase name="chevron-right" :size="16" class="text-foreground-subtle rtl:rotate-180" />
     </button>
   </section>
 </template>

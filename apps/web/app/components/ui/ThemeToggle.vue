@@ -12,7 +12,7 @@ const icon = computed(() => (theme.value === 'dark' ? 'moon' : 'sun'));
 <template>
   <button
     type="button"
-    class="rounded-full border border-border bg-surface p-2 text-foreground-muted shadow-sm transition-colors hover:bg-state-hover hover:text-foreground"
+    class="rounded-full border border-border bg-surface p-2 text-foreground-muted shadow-xs transition-colors hover:bg-state-hover hover:text-foreground"
     :aria-label="theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
     @click="toggleTheme"
   >

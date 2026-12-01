@@ -37,7 +37,7 @@ function completeAndNext() {
 <template>
   <div>
     <template v-if="lesson.concept">
-      <h2 class="text-xl font-bold text-foreground prose-fa">
+      <h2 class="text-xl font-semibold text-foreground prose-fa">
         {{ pick(lesson.concept.question) }}
       </h2>
       <p class="mt-2 text-base leading-relaxed text-foreground-muted prose-fa">
@@ -45,12 +45,15 @@ function completeAndNext() {
       </p>
 
       <CommitTimelineViz
-        class="mt-5"
+        class="mt-4"
         :commits="terminal.repoState().commits"
         :label="t('lesson.vizLabel')"
       />
 
-      <h2 v-if="lesson.concept.whenToUse" class="mt-6 text-xl font-bold text-foreground prose-fa">
+      <h2
+        v-if="lesson.concept.whenToUse"
+        class="mt-5 text-xl font-semibold text-foreground prose-fa"
+      >
         {{ t('lesson.whenToUse') }}
       </h2>
       <p
@@ -62,7 +65,7 @@ function completeAndNext() {
     </template>
 
     <!-- Active step guidance -->
-    <div v-if="activeStep" class="mt-6 rounded-lg border border-border bg-surface-sunken p-4">
+    <div v-if="activeStep" class="mt-5 rounded-md border border-border bg-surface-sunken p-4">
       <h3 class="text-sm font-semibold text-foreground prose-fa">
         {{ t('lesson.nowTry') }} — {{ pick(activeStep.title) }}
       </h3>

@@ -28,13 +28,13 @@ const tabs: { key: Tab; labelKey: string; icon: IconName }[] = [
 </script>
 
 <template>
-  <div class="flex h-full flex-col rounded-xl border border-border bg-surface shadow-sm">
-    <div class="flex border-b border-border px-6">
+  <div class="flex h-full flex-col rounded-xl border border-border bg-surface shadow-xs">
+    <div class="flex border-b border-border px-5">
       <button
         v-for="item in tabs"
         :key="item.key"
         type="button"
-        class="flex items-center gap-2 border-b-2 px-5 pb-4 pt-5 text-base font-semibold transition-colors"
+        class="flex items-center gap-2 border-b-2 px-4 pb-3 pt-4 text-sm font-medium transition-colors"
         :class="
           tab === item.key
             ? 'border-accent text-accent-text'
@@ -47,7 +47,7 @@ const tabs: { key: Tab; labelKey: string; icon: IconName }[] = [
       </button>
     </div>
 
-    <div class="min-h-0 flex-1 overflow-y-auto scroll-panel p-6">
+    <div class="min-h-0 flex-1 overflow-y-auto scroll-panel p-5">
       <LessonLearnTab
         v-if="tab === 'learn'"
         @run-command="(command) => $emit('runCommand', command)"

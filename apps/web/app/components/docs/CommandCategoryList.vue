@@ -65,20 +65,20 @@ function toggleRow(command: CommandDefinition) {
       <!-- Category row -->
       <button
         type="button"
-        class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-start transition-colors hover:bg-state-hover"
+        class="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-start transition-colors hover:bg-state-hover"
         :aria-expanded="searching || expanded(group.category)"
         @click="emit('toggleCategory', group.category)"
       >
-        <IconBase :name="CATEGORY_ICONS[group.category]" :size="18" class="text-foreground-muted" />
-        <span class="flex-1 text-base font-medium text-foreground">{{
+        <IconBase :name="CATEGORY_ICONS[group.category]" :size="17" class="text-foreground-muted" />
+        <span class="flex-1 text-sm font-medium text-foreground">{{
           categoryLabel(group.category)
         }}</span>
-        <span class="text-sm text-foreground-subtle">{{
+        <span class="text-xs text-foreground-subtle">{{
           commandCountLabel(group.commands.length)
         }}</span>
         <IconBase
           name="chevron-right"
-          :size="15"
+          :size="14"
           class="text-foreground-subtle transition-transform rtl:rotate-180"
           :class="searching || expanded(group.category) ? 'rotate-90 rtl:-rotate-90' : ''"
         />
@@ -92,22 +92,22 @@ function toggleRow(command: CommandDefinition) {
         <div v-for="command in group.commands" :key="command.id">
           <button
             type="button"
-            class="flex w-full items-center gap-2 rounded-md px-3 py-2 text-start transition-colors"
+            class="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-start transition-colors"
             :class="selectedCommandId === command.id ? 'bg-accent-soft' : 'hover:bg-state-hover'"
             @click="toggleRow(command)"
           >
             <code
               dir="ltr"
-              class="font-mono text-sm"
+              class="font-mono text-xs"
               :class="selectedCommandId === command.id ? 'text-accent-text' : 'text-foreground'"
             >
               {{ command.name }}
             </code>
-            <span class="flex-1 truncate text-sm text-foreground-subtle">{{
+            <span class="flex-1 truncate text-xs text-foreground-subtle">{{
               pick(command.summary)
             }}</span>
           </button>
-          <div v-if="selectedCommandId === command.id" class="px-2 pb-3">
+          <div v-if="selectedCommandId === command.id" class="px-1.5 pb-2.5">
             <CommandDetails
               :command="command"
               @select-related="(id) => emit('selectCommand', id)"

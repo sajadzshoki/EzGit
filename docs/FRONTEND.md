@@ -179,12 +179,14 @@ is test-enforced).
   (parity tests). Phase 1 **recalibrated values** to match the reference
   images (green accent `#16a34a`/`#22c55e`, warm-neutral surfaces, flat dark
   terminal `#0f1319` in both themes); token **names are unchanged** from Phase 0.
-- Tailwind 4 mapping (`app/assets/css/main.css`, `@theme inline`): every token
-  name maps to a same-named utility — `bg-accent`, `text-foreground-muted`,
-  `border-border`, `font-mono`, `rounded-card`, `shadow-card`,
-  `w-sidebar`/`h-terminal`, … Components use **only** these semantic
-  utilities + component classes (`btn-primary`, `card-surface`, `input-base`,
-  `chip`, `tab-underline`, `prose-fa`). No hardcoded hex/px colors.
+- Tailwind 4 mapping (`app/assets/css/main.css`, `@theme inline`): color,
+  typography, radius, and shadow tokens map to same-named utilities —
+  `bg-accent`, `text-foreground-muted`, `border-border`, `font-mono`,
+  `rounded-xl`, `shadow-xs`, … Layout dimensions are consumed as
+  `var(--layout-*)` values (`w-[var(--layout-sidebar-width)]` etc.).
+  Components use **only** these semantic utilities + a few token-based helper
+  classes (`.terminal-ltr`, `.prose-fa`, `.scroll-panel`). No hardcoded
+  hex/px colors.
 - Theming: `<html data-theme="light|dark">` + CSS-variable overrides; the
   token names are identical across themes (only values change), so no
   component branches on theme.

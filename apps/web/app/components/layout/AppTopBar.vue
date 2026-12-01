@@ -47,7 +47,7 @@ function viewOnGithub() {
     </BaseButton>
     <button
       type="button"
-      class="rounded-full border border-border bg-surface p-2 text-foreground-muted shadow-sm transition-colors hover:bg-state-hover hover:text-foreground"
+      class="rounded-full border border-border bg-surface p-2 text-foreground-muted shadow-xs transition-colors hover:bg-state-hover hover:text-foreground"
       :aria-label="docs.open.value ? t('docs.hidePanel') : t('docs.showPanel')"
       :title="docs.open.value ? t('docs.hidePanel') : t('docs.showPanel')"
       @click="docs.toggle()"

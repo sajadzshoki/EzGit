@@ -7,8 +7,8 @@ withDefaults(defineProps<{ padded?: boolean; elevated?: boolean }>(), {
 
 <template>
   <div
-    class="rounded-xl border border-border bg-surface shadow-sm"
-    :class="[padded ? 'p-6' : '', elevated ? 'shadow-md' : '']"
+    class="rounded-xl border border-border bg-surface shadow-xs"
+    :class="[padded ? 'p-5' : '', elevated ? 'shadow-sm' : '']"
   >
     <slot />
   </div>

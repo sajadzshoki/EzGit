@@ -91,7 +91,7 @@ const githubNotice = ref(false);
     </div>
 
     <!-- Projects -->
-    <div class="mt-6 flex min-h-0 flex-1 flex-col px-3">
+    <div class="mt-5 flex min-h-0 flex-1 flex-col px-2.5">
       <div class="flex items-center justify-between px-1">
         <button
           type="button"
@@ -118,11 +118,11 @@ const githubNotice = ref(false);
         </button>
       </div>
 
-      <div v-if="projectsOpen" class="mt-2 flex flex-col gap-1 overflow-y-auto scroll-panel">
+      <div v-if="projectsOpen" class="mt-1.5 flex flex-col gap-0.5 overflow-y-auto scroll-panel">
         <div
           v-for="project in projects.state.projects"
           :key="project.id"
-          class="group flex items-center gap-2 rounded-lg px-2 py-2 transition-colors"
+          class="group flex items-center gap-2 rounded-md px-2 py-1.5 transition-colors"
           :class="
             projects.state.activeProjectId === project.id
               ? 'bg-accent-soft'
@@ -171,7 +171,7 @@ const githubNotice = ref(false);
         <button
           v-if="!sidebar.collapsed.value"
           type="button"
-          class="mt-2 flex items-center justify-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-semibold text-foreground-muted transition-colors hover:bg-state-hover hover:text-foreground"
+          class="mt-2 flex items-center justify-center gap-2 rounded-full border border-border px-3 py-1.5 text-sm font-medium text-foreground-muted transition-colors hover:bg-state-hover hover:text-foreground"
           @click="modals.openNewProject()"
         >
           <IconBase name="plus" :size="16" />
@@ -181,7 +181,7 @@ const githubNotice = ref(false);
     </div>
 
     <!-- GitHub + account -->
-    <div class="mt-4 flex flex-col gap-3 p-3">
+    <div class="mt-3 flex flex-col gap-2.5 p-2.5">
       <GitHubCard v-if="!sidebar.collapsed.value" @manage="githubNotice = true" />
       <button
         v-else
@@ -215,7 +215,7 @@ const githubNotice = ref(false);
     >
       <div class="absolute inset-0 bg-overlay" @click="githubNotice = false" />
       <div
-        class="relative w-full max-w-md rounded-xl border border-border bg-surface-elevated p-6 shadow-lg"
+        class="relative w-full max-w-md rounded-xl border border-border bg-surface-elevated p-5 shadow-lg"
       >
         <h2 class="mb-3 text-xl font-bold text-foreground">{{ t('github.manage') }}</h2>
         <p class="mb-6 text-base text-foreground-muted">{{ t('github.manageNotice') }}</p>

@@ -28,11 +28,11 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
     >
       <div class="absolute inset-0 bg-overlay" @click="emit('close')" />
       <div
-        class="relative w-full rounded-xl border border-border bg-surface-elevated p-6 shadow-lg"
+        class="relative w-full rounded-xl border border-border bg-surface-elevated p-5 shadow-lg"
         :class="wide ? 'max-w-xl' : 'max-w-md'"
       >
         <div class="mb-4 flex items-start justify-between gap-4">
-          <h2 class="text-xl font-bold text-foreground">{{ title }}</h2>
+          <h2 class="text-xl font-semibold text-foreground">{{ title }}</h2>
           <button
             type="button"
             class="rounded-md p-1 text-foreground-muted hover:bg-state-hover hover:text-foreground"

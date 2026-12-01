@@ -10,7 +10,7 @@ defineProps<{ commits: MockCommit[]; label: string }>();
 </script>
 
 <template>
-  <figure class="rounded-lg bg-surface-sunken px-6 py-6">
+  <figure class="rounded-md bg-surface-sunken px-5 py-5">
     <div class="mx-auto flex max-w-xl items-end justify-between gap-2">
       <div
         v-for="(commit, index) in commits"
@@ -21,7 +21,7 @@ defineProps<{ commits: MockCommit[]; label: string }>();
         <div class="mb-1 flex h-12 flex-col items-center justify-end">
           <template v-if="index === commits.length - 1">
             <span
-              class="rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold text-on-accent shadow-sm"
+              class="rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold text-on-accent shadow-xs"
             >
               HEAD
             </span>
@@ -59,6 +59,6 @@ defineProps<{ commits: MockCommit[]; label: string }>();
         <code dir="ltr" class="mt-1 text-[10px] text-foreground-subtle">{{ commit.hash }}</code>
       </div>
     </div>
-    <figcaption class="mt-5 text-center text-xs text-foreground-subtle">{{ label }}</figcaption>
+    <figcaption class="mt-4 text-center text-xs text-foreground-subtle">{{ label }}</figcaption>
   </figure>
 </template>

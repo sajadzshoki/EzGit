@@ -39,19 +39,18 @@ function runReset() {
 <template>
   <section
     class="mx-4 mb-4 flex shrink-0 flex-col overflow-hidden rounded-xl border border-terminal-border bg-terminal shadow-md"
-    :class="ui.collapsed.value ? '' : ''"
     :style="ui.collapsed.value ? { height: 'auto' } : heightStyle"
     aria-label="Terminal"
   >
     <!-- Chrome -->
     <div
-      class="flex items-center justify-between border-b border-terminal-border px-4"
-      :class="ui.collapsed.value ? '' : 'py-2.5'"
+      class="flex items-center justify-between border-b border-terminal-border px-3.5"
+      :class="ui.collapsed.value ? '' : 'py-2'"
     >
       <div class="flex items-center gap-1">
         <button
           type="button"
-          class="flex items-center gap-2 border-b-2 px-2 pb-2 pt-1 text-sm font-semibold"
+          class="flex items-center gap-2 border-b-2 px-2 pb-1.5 pt-0.5 text-sm font-medium"
           :class="
             tab === 'terminal'
               ? 'border-terminal-prompt text-terminal-prompt'
@@ -74,7 +73,7 @@ function runReset() {
         </button>
         <button
           type="button"
-          class="flex items-center gap-2 border-b-2 px-2 pb-2 pt-1 text-sm font-semibold"
+          class="flex items-center gap-2 border-b-2 px-2 pb-1.5 pt-0.5 text-sm font-medium"
           :class="
             tab === 'files'
               ? 'border-terminal-prompt text-terminal-prompt'
@@ -93,7 +92,7 @@ function runReset() {
       <div class="flex items-center gap-2">
         <button
           type="button"
-          class="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm text-terminal-muted transition-colors hover:bg-white/5 hover:text-terminal-fg"
+          class="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-terminal-muted transition-colors hover:bg-white/5 hover:text-terminal-fg"
           @click="confirmReset = true"
         >
           <IconBase name="refresh" :size="15" />
@@ -102,7 +101,7 @@ function runReset() {
         <span class="text-terminal-border">|</span>
         <button
           type="button"
-          class="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm text-terminal-muted transition-colors hover:bg-white/5 hover:text-terminal-fg"
+          class="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-terminal-muted transition-colors hover:bg-white/5 hover:text-terminal-fg"
           @click="store.clear()"
         >
           <IconBase name="trash" :size="15" />
