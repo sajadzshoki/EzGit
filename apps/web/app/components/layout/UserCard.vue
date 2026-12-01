@@ -1,20 +1,37 @@
 <script setup lang="ts">
 /**
- * UserCard — sidebar account section with a small working menu:
- * theme switch, language switch, and a mock sign-out notice.
+ * UserCard — sidebar account section backed by the auth store: real display
+ * name/avatar, sign-out (session), theme and language switches.
  */
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
-import BaseBadge from '~/components/ui/BaseBadge.vue';
 import BaseModal from '~/components/ui/BaseModal.vue';
 import IconBase from '~/components/ui/IconBase.vue';
 import LocaleToggle from '~/components/ui/LocaleToggle.vue';
 import ThemeToggle from '~/components/ui/ThemeToggle.vue';
 import { useAppLocale } from '~/composables/useAppLocale';
+import { useAuthStore } from '~/stores/auth.store';
 
 const { t } = useAppLocale();
+const auth = useAuthStore();
 const menuOpen = ref(false);
 const signOutNotice = ref(false);
+
+const displayName = computed(() => auth.state.user?.displayName ?? t('user.guest'));
+const initials = computed(() =>
+  displayName.value
+    .split(/\s+/)
+    .map((part) => part.charAt(0))
+    .join('')
+    .slice(0, 2)
+    .toUpperCase(),
+);
+
+async function signOut() {
+  menuOpen.value = false;
+  await auth.signOut();
+  signOutNotice.value = true;
+}
 </script>
 
 <template>
@@ -25,12 +42,19 @@ const signOutNotice = ref(false);
       :aria-expanded="menuOpen"
       @click="menuOpen = !menuOpen"
     >
+      <img
+        v-if="auth.state.user?.avatarUrl"
+        :src="auth.state.user.avatarUrl"
+        alt=""
+        class="size-8 rounded-full object-cover"
+      />
       <span
+        v-else
         class="flex size-8 items-center justify-center rounded-full bg-accent-soft text-xs font-bold text-accent-text"
       >
-        SA
+        {{ initials }}
       </span>
-      <span class="flex-1 truncate text-sm font-semibold text-foreground">Sajad</span>
+      <span class="flex-1 truncate text-sm font-semibold text-foreground">{{ displayName }}</span>
       <IconBase name="chevron-down" :size="15" class="text-foreground-muted" />
     </button>
 
@@ -47,20 +71,34 @@ const signOutNotice = ref(false);
         <ThemeToggle />
       </div>
       <button
+        v-if="auth.state.signedIn"
         type="button"
-        class="flex w-full items-center gap-2 rounded-md px-2 py-2 text-sm font-medium text-danger-text hover:bg-danger-soft"
-        @click="
-          menuOpen = false;
-          signOutNotice = true;
-        "
+        class="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm font-medium text-state-danger hover:bg-state-hover"
+        @click="signOut"
       >
-        <IconBase name="sign-out" :size="16" />
+        <IconBase name="sign-out" :size="15" />
         {{ t('user.signOut') }}
+      </button>
+      <button
+        v-else
+        type="button"
+        class="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm font-medium text-accent-text hover:bg-state-hover"
+        @click="((menuOpen = false), auth.connect())"
+      >
+        <IconBase name="github" :size="15" />
+        {{ t('github.signIn') }}
       </button>
     </div>
 
     <BaseModal :title="t('user.signOut')" :open="signOutNotice" @close="signOutNotice = false">
       <p class="mb-4 text-sm text-foreground-muted">{{ t('user.signOutNotice') }}</p>
+      <button
+        type="button"
+        class="rounded-lg border border-border px-4 py-2 text-sm font-semibold text-foreground hover:bg-state-hover"
+        @click="signOutNotice = false"
+      >
+        {{ t('common.close') }}
+      </button>
     </BaseModal>
   </div>
 </template>

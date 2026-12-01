@@ -1,27 +1,87 @@
 /**
- * Project repository — data access seam for projects.
+ * Project repository — data access seam for learning projects/repositories.
  *
- * Phase 1: `MockProjectRepository` serves seeded mock data.
- * Phase 2: a `ApiProjectRepository` implements the same interface against the
- * REST API (docs/ARCHITECTURE.md §4.1); stores and components do not change.
+ * `ApiProjectRepository` implements the contract against the REST API
+ * (docs/ARCHITECTURE.md §4.1); `MockProjectRepository` serves seeded demo
+ * data for offline tests. Stores and components depend on the interface only —
+ * GitHub API calls stay backend-side (docs/GITHUB-INTEGRATION.md §1).
  */
 
+import type { Project, ProjectCreateResult, ProjectRepositoryStatus } from '@ezgit/shared-types';
+
+import { ApiClient, useApiClient } from '~/composables/useApi';
 import type { ProjectViewModel } from '~/types';
 import { MOCK_PROJECTS } from '~/data/mock-projects';
 
-export interface CreateProjectResult {
+export interface CreateProjectOutcome {
   project: ProjectViewModel;
-  /** True when the requested name was taken and the next sequence was used. */
+  /** True when a name collision forced the backend to skip a number. */
   nameAdjusted: boolean;
 }
 
 export interface ProjectRepository {
-  list(): ProjectViewModel[];
-  /** Next project name without creating anything (`tutorial-N`). */
-  nextName(): string;
-  create(): CreateProjectResult;
-  remove(id: string): ProjectViewModel[];
+  list(): Promise<ProjectViewModel[]>;
+  create(): Promise<CreateProjectOutcome>;
+  activate(id: string): Promise<ProjectViewModel>;
+  remove(id: string): Promise<void>;
+  status(id: string): Promise<ProjectRepositoryStatus>;
+  /** Local demo affordance (mock state reset) — a no-op against the API. */
   reset(id: string): void;
+}
+
+export function toProjectViewModel(project: Project): ProjectViewModel {
+  return {
+    id: project.id,
+    name: project.name,
+    sequenceNo: project.sequenceNo,
+    repoFullName: project.repoFullName,
+    repoUrl: project.repoUrl,
+    visibility: 'public',
+    status: project.status,
+    createdAt: project.createdAt,
+    commitCount: 0,
+  };
+}
+
+export class ApiProjectRepository implements ProjectRepository {
+  readonly #api: ApiClient;
+
+  constructor(api: ApiClient = useApiClient()) {
+    this.#api = api;
+  }
+
+  async list(): Promise<ProjectViewModel[]> {
+    const { projects } = await this.#api.get<{
+      projects: Project[];
+      activeProjectId: string | null;
+    }>('/projects');
+    return projects.map(toProjectViewModel);
+  }
+
+  async create(): Promise<CreateProjectOutcome> {
+    const result = await this.#api.post<ProjectCreateResult>('/projects');
+    return {
+      project: toProjectViewModel(result.project),
+      nameAdjusted: result.notice === 'name_skipped',
+    };
+  }
+
+  async activate(id: string): Promise<ProjectViewModel> {
+    const project = await this.#api.post<Project>(`/projects/${encodeURIComponent(id)}/activate`);
+    return toProjectViewModel(project);
+  }
+
+  async remove(id: string): Promise<void> {
+    await this.#api.delete<{ projectId: string }>(`/projects/${encodeURIComponent(id)}`);
+  }
+
+  status(id: string): Promise<ProjectRepositoryStatus> {
+    return this.#api.get<ProjectRepositoryStatus>(`/projects/${encodeURIComponent(id)}/status`);
+  }
+
+  reset(_id: string): void {
+    // Local demo affordance only — nothing to reset against the API.
+  }
 }
 
 export class MockProjectRepository implements ProjectRepository {
@@ -33,15 +93,11 @@ export class MockProjectRepository implements ProjectRepository {
     this.counter = seed.reduce((max, p) => Math.max(max, p.sequenceNo), 0);
   }
 
-  list(): ProjectViewModel[] {
-    return this.projects.map((p) => ({ ...p }));
+  list(): Promise<ProjectViewModel[]> {
+    return Promise.resolve(this.projects.map((p) => ({ ...p })));
   }
 
-  nextName(): string {
-    return `tutorial-${this.counter + 1}`;
-  }
-
-  create(): CreateProjectResult {
+  create(): Promise<CreateProjectOutcome> {
     // Sequence allocation is backend-owned semantics (docs/DATABASE.md §4):
     // monotonic per workspace, never reused after deletion.
     this.counter += 1;
@@ -59,16 +115,36 @@ export class MockProjectRepository implements ProjectRepository {
       commitCount: 0,
     };
     this.projects.push(project);
-    return { project, nameAdjusted };
+    return Promise.resolve({ project: { ...project }, nameAdjusted });
   }
 
-  remove(id: string): ProjectViewModel[] {
-    // Mock performs a hard remove; the API soft-deletes (docs/DATABASE.md §3).
+  activate(id: string): Promise<ProjectViewModel> {
+    const project = this.projects.find((p) => p.id === id);
+    return Promise.resolve({ ...(project ?? this.projects[0]!) });
+  }
+
+  remove(id: string): Promise<void> {
     this.projects = this.projects.filter((p) => p.id !== id);
-    return this.list();
+    return Promise.resolve();
   }
 
-  reset(_id: string): void {
-    // Mock reset only signals success; state restoration is Phase 3 scope.
+  status(id: string): Promise<ProjectRepositoryStatus> {
+    const project = this.projects.find((p) => p.id === id);
+    return Promise.resolve({
+      projectId: id,
+      repoExists: project !== undefined,
+      repoFullName: project?.repoFullName ?? '',
+      canDelete: true,
+      canPush: true,
+      githubUrl: project?.repoUrl ?? '',
+    });
+  }
+
+  reset(id: string): void {
+    const project = this.projects.find((p) => p.id === id);
+    if (project !== undefined) {
+      project.commitCount = 0;
+      project.status = 'active';
+    }
   }
 }

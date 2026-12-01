@@ -1,3 +1,6 @@
+# Generated code (Prisma client — `pnpm --filter @ezgit/api generate`)
+apps/api/src/generated/
+
 # Dependencies
 node_modules/
 

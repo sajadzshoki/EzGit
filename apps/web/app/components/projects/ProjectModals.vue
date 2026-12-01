@@ -2,9 +2,14 @@
 /**
  * ProjectModals — single mount point for all project dialogs (new / details /
  * confirm-delete / confirm-reset). Mounted once by the default layout.
+ *
+ * Phase 2: deletion runs against the API. Permission failures surface a
+ * GitHub fallback panel (link + instructions) — never a silent delete
+ * (requirement §5).
  */
 import { computed, ref } from 'vue';
 
+import BaseButton from '~/components/ui/BaseButton.vue';
 import ConfirmModal from '~/components/ui/ConfirmModal.vue';
 import { useAppLocale } from '~/composables/useAppLocale';
 import { useProjectModals } from '~/composables/useProjectModals';
@@ -17,6 +22,8 @@ const { t } = useAppLocale();
 const modals = useProjectModals();
 const projects = useProjectsStore();
 const notice = ref('');
+const deleteError = ref<Record<string, unknown> | null>(null);
+const busy = ref(false);
 
 const detailsProject = computed(() =>
   modals.state.detailsProjectId === null
@@ -30,19 +37,40 @@ const confirmProject = computed(() =>
     : (projects.projectById(modals.state.confirm.projectId) ?? null),
 );
 
-function runConfirm() {
+const fallbackUrl = computed(() =>
+  typeof deleteError.value?.['githubSettingsUrl'] === 'string'
+    ? (deleteError.value['githubSettingsUrl'] as string)
+    : '',
+);
+
+async function runConfirm() {
   const action = modals.state.confirm;
   if (action === null) return;
-  if (action.kind === 'delete') {
-    const name = projects.projectById(action.projectId)?.name ?? '';
-    projects.deleteProject(action.projectId);
-    notice.value = t('projects.deleted', { name });
-  } else {
-    projects.resetProject(action.projectId);
-    notice.value = t('projects.resetDone');
+  busy.value = true;
+  deleteError.value = null;
+  try {
+    if (action.kind === 'delete') {
+      const name = projects.projectById(action.projectId)?.name ?? '';
+      const ok = await projects.deleteProject(action.projectId);
+      if (ok) {
+        notice.value = t('projects.deleted', { name });
+        modals.closeConfirm();
+        modals.closeDetails();
+      } else if (projects.state.error === 'GITHUB_PERMISSION_DENIED') {
+        // Keep the confirm open and show the GitHub fallback instead.
+        deleteError.value = projects.state.errorDetails;
+      } else {
+        notice.value = t(`errors.${projects.state.error ?? 'INTERNAL_ERROR'}`);
+        modals.closeConfirm();
+      }
+    } else {
+      projects.resetProject(action.projectId);
+      notice.value = t('projects.resetDone');
+      modals.closeConfirm();
+    }
+  } finally {
+    busy.value = false;
   }
-  modals.closeConfirm();
-  modals.closeDetails();
 }
 </script>
 
@@ -51,7 +79,12 @@ function runConfirm() {
     <NewProjectModal
       v-if="modals.state.newProjectOpen"
       @close="modals.closeNewProject()"
-      @created="(name) => (notice = t('projects.createdToast', { name }))"
+      @created="
+        (name, nameAdjusted) =>
+          (notice = nameAdjusted
+            ? t('projects.createdToastSkipped', { name })
+            : t('projects.createdToast', { name }))
+      "
     />
 
     <ProjectDetailsModal
@@ -77,9 +110,38 @@ function runConfirm() {
       :danger="modals.state.confirm.kind === 'delete'"
       @confirm="runConfirm"
       @cancel="modals.closeConfirm()"
-    />
+    >
+      <!-- Permanent-deletion warning (requirement §5). -->
+      <p
+        v-if="modals.state.confirm.kind === 'delete'"
+        class="mt-3 rounded-lg border border-state-danger-border bg-state-danger-soft px-3 py-2 text-xs font-medium text-state-danger"
+      >
+        {{ t('projects.deleteWarning') }}
+      </p>
 
-    <!-- Lightweight feedback for completed mock actions. -->
+      <!-- Insufficient GitHub permission → manual fallback (never silent). -->
+      <div
+        v-if="deleteError !== null"
+        class="mt-4 rounded-lg border border-border bg-surface-sunken p-3"
+        role="alert"
+      >
+        <p class="text-sm font-semibold text-foreground">{{ t('projects.deleteDeniedTitle') }}</p>
+        <p class="mt-1 text-xs leading-relaxed text-foreground-muted">
+          {{ t('projects.deleteDeniedBody') }}
+        </p>
+        <a
+          v-if="fallbackUrl !== ''"
+          :href="fallbackUrl"
+          target="_blank"
+          rel="noreferrer"
+          class="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-accent-text hover:underline"
+        >
+          {{ t('projects.openGithubSettings') }}
+        </a>
+      </div>
+    </ConfirmModal>
+
+    <!-- Lightweight feedback for completed actions. -->
     <Teleport to="body">
       <div
         v-if="notice !== ''"

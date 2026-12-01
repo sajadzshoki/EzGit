@@ -116,13 +116,13 @@ repository content; the execution worker owns only ephemeral sandbox state.**
 
 ## 8. Phase status
 
-| Phase | Name                        | Status               |
-| ----- | --------------------------- | -------------------- |
-| 0     | Product Foundation          | ✅ Complete          |
-| 1     | UI & Design System          | ⏳ Awaiting approval |
-| 2     | Authentication & GitHub     | Not started          |
-| 3     | Git Execution Engine        | Not started          |
-| 4     | Git Learning System         | Not started          |
-| 5     | Stabilization & MVP Release | Not started          |
+| Phase | Name                        | Status      |
+| ----- | --------------------------- | ----------- |
+| 0     | Product Foundation          | ✅ Complete |
+| 1     | UI & Design System          | ✅ Complete |
+| 2     | Authentication & GitHub     | ✅ Complete |
+| 3     | Git Execution Engine        | Not started |
+| 4     | Git Learning System         | Not started |
+| 5     | Stabilization & MVP Release | Not started |
 
 Details and open decisions: [ROADMAP.md](ROADMAP.md).

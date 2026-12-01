@@ -14,8 +14,21 @@ export default defineNuxtConfig({
   devServer: {
     allowedHosts: true,
   },
+  // Same-origin `/api/v1` calls are forwarded to the NestJS API in dev and
+  // preview; in production the host reverse-proxies `/api` to the API service
+  // (docs/ARCHITECTURE.md §3). The browser only ever talks same-origin.
+  nitro: {
+    devProxy: {
+      '/api/': {
+        target: 'http://localhost:4000/api/',
+        changeOrigin: true,
+      },
+    },
+  },
   vite: {
-    plugins: [tailwindcss()],
+    // Cast: pnpm may resolve two vite type instances (peer-set variants),
+    // which makes PluginOption nominally incompatible across them.
+    plugins: [tailwindcss() as unknown as never],
   },
   app: {
     head: {

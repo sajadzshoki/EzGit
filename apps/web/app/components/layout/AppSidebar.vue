@@ -13,6 +13,7 @@ import IconBase from '~/components/ui/IconBase.vue';
 import { useAppLocale } from '~/composables/useAppLocale';
 import { useProjectModals } from '~/composables/useProjectModals';
 import { useSidebar } from '~/composables/useSidebar';
+import { useAuthStore } from '~/stores/auth.store';
 import { useProjectsStore } from '~/stores/projects.store';
 
 import GitHubCard from './GitHubCard.vue';
@@ -23,7 +24,16 @@ const { t } = useAppLocale();
 const sidebar = useSidebar();
 const modals = useProjectModals();
 const projects = useProjectsStore();
+const auth = useAuthStore();
 const projectsOpen = ref(true);
+const disconnecting = ref(false);
+
+async function disconnectGitHub() {
+  disconnecting.value = true;
+  await auth.disconnect();
+  disconnecting.value = false;
+  githubNotice.value = false;
+}
 
 const githubNotice = ref(false);
 </script>
@@ -119,6 +129,37 @@ const githubNotice = ref(false);
       </div>
 
       <div v-if="projectsOpen" class="mt-1.5 flex flex-col gap-0.5 overflow-y-auto scroll-panel">
+        <!-- Loading / empty states (Phase 2 requirement §7). -->
+        <div
+          v-if="projects.state.loading && projects.state.projects.length === 0"
+          class="px-2 py-2"
+          role="status"
+        >
+          <div
+            v-for="n in 2"
+            :key="n"
+            class="mb-1.5 h-7 animate-pulse rounded-md bg-surface-sunken"
+          />
+          <p v-if="!sidebar.collapsed.value" class="mt-1 text-xs text-foreground-muted">
+            {{ t('projects.loading') }}
+          </p>
+        </div>
+        <div
+          v-else-if="!projects.state.loading && projects.state.projects.length === 0"
+          class="px-2 py-2"
+        >
+          <p v-if="!sidebar.collapsed.value" class="text-xs leading-relaxed text-foreground-muted">
+            {{ t('projects.empty') }}
+          </p>
+          <button
+            v-if="!sidebar.collapsed.value"
+            type="button"
+            class="mt-2 w-full rounded-md border border-border px-2 py-1.5 text-xs font-semibold text-accent-text hover:bg-state-hover"
+            @click="modals.openNewProject()"
+          >
+            {{ t('projects.emptyCta') }}
+          </button>
+        </div>
         <div
           v-for="project in projects.state.projects"
           :key="project.id"
@@ -205,7 +246,7 @@ const githubNotice = ref(false);
     </div>
   </aside>
 
-  <!-- GitHub manage notice (integration arrives in Phase 2). -->
+  <!-- GitHub connection management (Phase 2). -->
   <Teleport to="body">
     <div
       v-if="githubNotice"
@@ -218,7 +259,36 @@ const githubNotice = ref(false);
         class="relative w-full max-w-md rounded-xl border border-border bg-surface-elevated p-5 shadow-lg"
       >
         <h2 class="mb-3 text-xl font-bold text-foreground">{{ t('github.manage') }}</h2>
-        <p class="mb-6 text-base text-foreground-muted">{{ t('github.manageNotice') }}</p>
+        <template v-if="auth.state.github !== null">
+          <p class="mb-2 text-base text-foreground-muted">{{ t('github.manageNotice') }}</p>
+          <div class="mb-4 rounded-lg border border-border bg-surface-sunken px-3 py-2.5">
+            <p class="text-sm font-semibold text-foreground">@{{ auth.state.github.login }}</p>
+            <p v-if="auth.state.github.needsReconnect" class="mt-1 text-xs text-state-warning">
+              {{ t('github.reconnectNotice') }}
+            </p>
+          </div>
+          <div class="mb-4 flex flex-wrap items-center gap-3">
+            <a
+              :href="auth.state.github.githubSettingsUrl"
+              target="_blank"
+              rel="noreferrer"
+              class="text-sm font-semibold text-accent-text hover:underline"
+            >
+              {{ t('github.openSettings') }}
+            </a>
+            <button
+              type="button"
+              class="text-sm font-semibold text-state-danger hover:underline"
+              :disabled="disconnecting"
+              @click="disconnectGitHub"
+            >
+              {{ t('github.disconnect') }}
+            </button>
+          </div>
+        </template>
+        <p v-else class="mb-6 text-base text-foreground-muted">
+          {{ t('github.disconnectedNotice') }}
+        </p>
         <button
           type="button"
           class="rounded-full bg-accent px-5 py-2.5 font-semibold text-on-accent hover:bg-accent-hover"

@@ -1,11 +1,25 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import AppSidebar from './AppSidebar.vue';
 import { mountWithPlugins } from '~/test-utils';
 import { useProjectModals } from '~/composables/useProjectModals';
+import { MockAuthRepository } from '~/repositories/auth.repository';
+import { MockProjectRepository } from '~/repositories/project.repository';
+import { createAuthStore, setAuthStoreForTests } from '~/stores/auth.store';
+import { createProjectsStore, setProjectsStoreForTests } from '~/stores/projects.store';
 import { useProjectsStore } from '~/stores/projects.store';
 
 describe('AppSidebar', () => {
+  beforeEach(async () => {
+    // Component tests run against the mock repositories (no network).
+    const projects = createProjectsStore(new MockProjectRepository());
+    await projects.load();
+    setProjectsStoreForTests(projects);
+    const auth = createAuthStore(new MockAuthRepository());
+    await auth.load();
+    setAuthStoreForTests(auth);
+  });
+
   it('renders navigation, projects, GitHub status, and account', async () => {
     const wrapper = await mountWithPlugins(AppSidebar);
     const text = wrapper.text();

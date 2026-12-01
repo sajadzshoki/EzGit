@@ -30,11 +30,16 @@ export interface LearningPathProgress {
   totalLessons: number;
 }
 
-/** Per-user settings editable from the account menu. */
+/** Per-user settings editable from the account menu. Persisted as the
+ *  `UserPreferences` table (docs/DATABASE.md §2). */
 export interface UserPreferences {
+  userId: Id;
   preferredLocale: Locale;
   themePreference: ThemePreference;
   /** Panel/terminal layout preferences; extended as the UI grows. */
   sidebarCollapsed: boolean;
   docsPanelOpen: boolean;
+  level: UserLevel;
+  /** Sidebar "active project"; null when no project is selected. */
+  activeProjectId: Id | null;
 }

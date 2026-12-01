@@ -78,8 +78,36 @@ only active sandbox sessions.
 - WebSocket `/ws/terminal` (authenticated): terminal input/output relay,
   protocol framed as `ExecutionEvent` + client messages (draft in
   [GIT-ENGINE.md](GIT-ENGINE.md) §Protocol).
-- Auth: session cookie (httpOnly, SameSite) — final mechanism decided in
-  Phase 2. Never place GitHub tokens in browser-visible storage.
+- Auth (Phase 2, implemented): server-side sessions in `auth_sessions`; the
+  browser holds only an opaque `ezgit_session` cookie (httpOnly, SameSite=Lax,
+  Secure in prod). GitHub OAuth `state` uses an HMAC double-submit cookie.
+  GitHub tokens are sealed server-side (TokenVault) and never appear in
+  browser-visible storage or API responses.
+
+Phase 2 endpoint map (`apps/api`, all JSON under the `ApiResult<T>` envelope;
+redirect endpoints excluded):
+
+| Endpoint                                 | Auth          | Purpose                              |
+| ---------------------------------------- | ------------- | ------------------------------------ |
+| `GET /api/v1/health`                     | public        | Liveness                             |
+| `GET /api/v1/auth/session`               | public        | Session probe (always 200)           |
+| `GET /api/v1/auth/github/start`          | public        | Begin GitHub authorization           |
+| `GET /api/v1/auth/github/callback`       | public        | OAuth callback → session cookie      |
+| `POST /api/v1/auth/logout`               | session       | Sign out                             |
+| `POST /api/v1/auth/dev-login`            | dev-only flag | Local sign-in without GitHub         |
+| `GET/DELETE /api/v1/github/connection`   | session       | Connection info / disconnect         |
+| `GET/POST /api/v1/projects`              | session       | List / create `tutorial-N`           |
+| `GET /api/v1/projects/:id`               | session       | Project detail                       |
+| `POST /api/v1/projects/:id/activate`     | session       | Set active project                   |
+| `GET /api/v1/projects/:id/status`        | session       | Live repository status + permissions |
+| `DELETE /api/v1/projects/:id`            | session       | Permission-gated repo deletion       |
+| `GET/PATCH /api/v1/users/me/preferences` | session       | User preferences                     |
+
+API modules (`apps/api/src`): `config` (zod-validated env), `db` (Database
+port + Prisma adapter), `auth` (sessions, OAuth, guard), `users`, `github`
+(client, TokenVault, connection lifecycle), `projects` (sequence, deletion
+policy), `common` (envelope, error filter, CSRF origin guard). DI uses explicit
+tokens (no decorator metadata) so every TS transform works identically.
 
 ### 4.2 API ↔ Execution worker (private)
 

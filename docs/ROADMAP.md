@@ -11,8 +11,8 @@ begins**. Source of scope: [EZgit_Project_Handoff.md](../EZgit_Project_Handoff.m
 | Phase | Name                                                             | Status                                      |
 | ----- | ---------------------------------------------------------------- | ------------------------------------------- |
 | 0     | Product Foundation                                               | ✅ **Complete** (2026-11-30) — report below |
-| 1     | UI & Design System                                               | ⏳ Awaiting approval to start               |
-| 2     | Authentication & GitHub                                          | Not started                                 |
+| 1     | UI & Design System                                               | ✅ **Complete** (2026-11-30)                |
+| 2     | Authentication & GitHub                                          | ✅ **Complete** (2026-11-30) — report below |
 | 3     | Git Execution Engine                                             | Not started                                 |
 | 4     | Git Learning System                                              | Not started                                 |
 | 5     | Stabilization & MVP Release                                      | Not started                                 |
@@ -67,11 +67,23 @@ working; 54 web tests + 8 token tests, `pnpm check` green; screenshots in
 source of truth; no IDE/VS Code substitution; no real GitHub/execution
 connections (mock-only seams documented for Phase 2/3).
 
-## Phase 2 — Authentication & GitHub
+## Phase 2 — Authentication & GitHub ✅ complete
 
 Auth/session decision; GitHub App authorization; onboarding; secure metadata
 storage; create public tutorial repos; sequential projects; switch active
 project; list/delete with permission handling; API error handling.
+
+**Delivered (2026-11-30):** NestJS API (`apps/api`) with modules auth / users /
+github / projects, PostgreSQL + Prisma 7 (`DATABASE.md` §2), server-side
+sessions with hashed cookie tokens, GitHub App user-authorization OAuth with
+HMAC-validated state, AES-256-GCM token vault, `tutorial-N` sequencing with
+collision tombstones (never renumbered), permission-gated deletion with
+GitHub-UI fallback, connection lifecycle (connect / info / disconnect /
+reconnect detection), onboarding UX for users without GitHub, and the Phase 1
+UI rewired to real API data with loading/empty/error/authorization states.
+Authorization-model comparison: GITHUB-INTEGRATION.md §2.1. Tests: 59 API
+(unit + HTTP integration, GitHub mocked) + 70 web (mock repositories) — no
+real credentials. Dev conveniences: `EZGIT_ENABLE_DEV_LOGIN` (dev-only).
 
 ## Phase 3 — Git Execution Engine
 
@@ -95,26 +107,29 @@ deployment docs; UX/accessibility review; production readiness review.
 
 ## Open decisions — require approval before or during the named phase
 
-| #   | Decision                                                                                 | Needed by       | Recommendation (not binding)                                            |
-| --- | ---------------------------------------------------------------------------------------- | --------------- | ----------------------------------------------------------------------- |
-| 1   | Auth mechanism (GitHub-only vs. independent accounts)                                    | Phase 2         | GitHub-first onboarding, EZgit session separate                         |
-| 2   | GitHub authorization model (App install vs. user OAuth vs. both)                         | Phase 2         | GitHub App with user authorization                                      |
-| 3   | Tutorial repo ownership (user's personal account?)                                       | Phase 2         | Yes, user-owned public repos                                            |
-| 4   | `tutorial-N` name-collision policy                                                       | Phase 2         | Skip to next free number, surface notice                                |
-| 5   | Reset semantics (`container`/`workspace`/`repository`)                                   | Phase 3         | `workspace` default; `repository` behind strong confirm                 |
-| 6   | Terminal command scope policy (allowlist depth, stdin/TTY)                               | Phase 3         | Non-interactive git only in v1                                          |
-| 7   | Network egress policy for sandboxes                                                      | Phase 3         | GitHub allowlist only                                                   |
-| 8   | Session quotas (idle/max duration/concurrency)                                           | Phase 3         | Draft table in GIT-ENGINE.md §4                                         |
-| 9   | Persistence of terminal state across logout                                              | Phase 3         | Session-bound; not persisted                                            |
-| 10  | Final curriculum for the three levels                                                    | Phase 4         | Handoff §10 draft                                                       |
-| 11  | Persian content: translated vs. independently authored                                   | Phase 4         | Translate structure, native examples allowed                            |
-| 12  | Deployment/hosting, secrets management, monitoring                                       | Phase 5         | TBD                                                                     |
-| 13  | Final DB entities after auth/execution flows specified                                   | Phase 2         | Draft in DATABASE.md as baseline                                        |
-| 14  | Brand/legal: domain, trademark, handles for "EZgit"                                      | Pre-launch      | Verify before public announcement                                       |
-| 15  | **Phase 0 addendum:** framework bootstrap timing (apps are skeletons)                    | Phase 1 kickoff | Bootstrap Nuxt in Phase 1; NestJS in Phase 2; worker in Phase 3 (AD-10) |
-| 16  | **Phase 0 addendum:** token hues vs. UI reference images (images unavailable in Phase 0) | Phase 1 kickoff | Tune semantic token values to match references; names stay              |
+| #   | Decision                                                                                 | Needed by       | Recommendation (not binding)                                                                       |
+| --- | ---------------------------------------------------------------------------------------- | --------------- | -------------------------------------------------------------------------------------------------- |
+| 1   | Auth mechanism (GitHub-only vs. independent accounts)                                    | Phase 2         | ✅ **Resolved:** GitHub-first onboarding; EZgit session separate (GITHUB-INTEGRATION.md §2.2)      |
+| 2   | GitHub authorization model (App install vs. user OAuth vs. both)                         | Phase 2         | ✅ **Resolved:** GitHub App + user authorization; comparison in GITHUB-INTEGRATION.md §2.1         |
+| 3   | Tutorial repo ownership (user's personal account?)                                       | Phase 2         | ✅ **Resolved:** user-owned public repos (task mandate; installation model would change ownership) |
+| 4   | `tutorial-N` name-collision policy                                                       | Phase 2         | ✅ **Resolved:** skip to next free number + `name_skipped` notice (DATABASE.md §4)                 |
+| 5   | Reset semantics (`container`/`workspace`/`repository`)                                   | Phase 3         | `workspace` default; `repository` behind strong confirm                                            |
+| 6   | Terminal command scope policy (allowlist depth, stdin/TTY)                               | Phase 3         | Non-interactive git only in v1                                                                     |
+| 7   | Network egress policy for sandboxes                                                      | Phase 3         | GitHub allowlist only                                                                              |
+| 8   | Session quotas (idle/max duration/concurrency)                                           | Phase 3         | Draft table in GIT-ENGINE.md §4                                                                    |
+| 9   | Persistence of terminal state across logout                                              | Phase 3         | Session-bound; not persisted                                                                       |
+| 10  | Final curriculum for the three levels                                                    | Phase 4         | Handoff §10 draft                                                                                  |
+| 11  | Persian content: translated vs. independently authored                                   | Phase 4         | Translate structure, native examples allowed                                                       |
+| 12  | Deployment/hosting, secrets management, monitoring                                       | Phase 5         | TBD                                                                                                |
+| 13  | Final DB entities after auth/execution flows specified                                   | Phase 2         | ✅ **Resolved:** DATABASE.md §2 (6 tables; no unnecessary tables)                                  |
+| 14  | Brand/legal: domain, trademark, handles for "EZgit"                                      | Pre-launch      | Verify before public announcement                                                                  |
+| 15  | **Phase 0 addendum:** framework bootstrap timing (apps are skeletons)                    | Phase 1 kickoff | Bootstrap Nuxt in Phase 1; NestJS in Phase 2; worker in Phase 3 (AD-10)                            |
+| 16  | **Phase 0 addendum:** token hues vs. UI reference images (images unavailable in Phase 0) | Phase 1 kickoff | Tune semantic token values to match references; names stay                                         |
 
 ## Change log
 
+- **2026-11-30** — Phase 2 completed; decisions 1–4, 13 resolved and
+  documented (GITHUB-INTEGRATION.md §2, DATABASE.md §2/§4); Phase 1 status
+  corrected to complete.
 - **2026-11-30** — Phase 0 completed; roadmap statuses updated; decisions 15–16
   added from Phase 0 execution.

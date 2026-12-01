@@ -70,6 +70,8 @@ export interface Project {
   repoFullName: string;
   repoUrl: string;
   status: 'active' | 'deleted' | 'error';
+  /** Monotonic per workspace — deletions never renumber (DATABASE.md §4). */
+  sequenceNo: number;
   createdAt: string;
   lastSyncedAt: string | null;
 }

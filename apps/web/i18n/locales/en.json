@@ -23,14 +23,28 @@
     "connected": "Connected with GitHub",
     "manage": "Manage",
     "manageNotice": "GitHub account management arrives with real GitHub integration in Phase 2. This build shows mock connection data only.",
-    "viewOnGithub": "View on GitHub"
+    "viewOnGithub": "View on GitHub",
+    "reconnectTitle": "GitHub needs reconnecting",
+    "reconnectNotice": "Your GitHub authorization expired or was revoked. Reconnect to manage repositories.",
+    "reconnect": "Reconnect GitHub",
+    "onboardingTitle": "Connect GitHub",
+    "onboardingSub": "Not connected",
+    "whatIsGithub": "GitHub hosts your tutorial repositories in the cloud, so your learning projects stay safe and shareable. Connecting takes a few seconds with a free GitHub account.",
+    "connect": "Connect GitHub",
+    "createAccount": "Create a GitHub account",
+    "continueLater": "You can keep exploring EZgit without GitHub and connect later.",
+    "signIn": "Sign in with GitHub",
+    "openSettings": "Open GitHub settings",
+    "disconnect": "Disconnect GitHub",
+    "disconnectedNotice": "No GitHub account is connected. Projects need a connected GitHub account."
   },
   "user": {
     "account": "Account",
     "language": "Language",
     "theme": "Theme",
     "signOut": "Sign Out",
-    "signOutNotice": "Real authentication arrives in Phase 2 — accounts are mocked in this build."
+    "signOutNotice": "Real authentication arrives in Phase 2 — accounts are mocked in this build.",
+    "guest": "Guest"
   },
   "projects": {
     "title": "Projects",
@@ -58,7 +72,16 @@
     "deleted": "Project {name} deleted",
     "resetDone": "Project reset to its initial state",
     "setActive": "Set Active",
-    "mockNotice": "Mock repository — no real GitHub repository exists yet. Real provisioning arrives in Phase 2."
+    "mockNotice": "Mock repository — no real GitHub repository exists yet. Real provisioning arrives in Phase 2.",
+    "creating": "Creating…",
+    "createdToastSkipped": "{name} is ready (a taken name was skipped).",
+    "deleteWarning": "This permanently deletes the repository and its history on GitHub. This cannot be undone.",
+    "deleteDeniedTitle": "Permission needed",
+    "deleteDeniedBody": "Your GitHub authorization cannot delete this repository. Open it on GitHub to delete it manually, or reconnect with an account that has admin access.",
+    "openGithubSettings": "Open repository settings on GitHub",
+    "loading": "Loading projects…",
+    "empty": "No projects yet. Create your first tutorial repository to get started.",
+    "emptyCta": "New project"
   },
   "hero": {
     "welcome": "Welcome to",
@@ -133,5 +156,17 @@
     "mockBadge": "Mock mode",
     "quickCommands": "Quick commands (click to run)",
     "note": "Commands run in the simulated sandbox below. Nothing touches GitHub: real execution arrives in Phase 3."
+  },
+  "errors": {
+    "GITHUB_NOT_CONNECTED": "Connect GitHub to create and manage repositories.",
+    "GITHUB_PERMISSION_DENIED": "GitHub denied access. Reconnect with sufficient permissions.",
+    "GITHUB_RATE_LIMITED": "GitHub rate limit reached. Try again in a minute.",
+    "GITHUB_UPSTREAM_ERROR": "GitHub could not be reached. Check your connection and retry.",
+    "PROJECT_NAME_COLLISION": "That repository name is taken on GitHub. The next free name was used.",
+    "CONFLICT": "Could not complete the action. Try again.",
+    "UNAUTHENTICATED": "Your session has expired. Sign in again.",
+    "NOT_FOUND": "Not found.",
+    "VALIDATION_FAILED": "Invalid input.",
+    "INTERNAL_ERROR": "Something went wrong. Try again."
   }
 }

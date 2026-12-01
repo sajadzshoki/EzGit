@@ -1,7 +1,9 @@
 {
   "extends": "../../packages/config/tsconfig/node.json",
   "compilerOptions": {
-    "noEmit": true
+    "noEmit": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": false
   },
-  "include": ["src"]
+  "include": ["src", "prisma.config.ts", "vitest.config.ts"]
 }

@@ -32,6 +32,14 @@ controlled.
 - Log redaction is mandatory for: `Authorization`, `x-access-token` URLs,
   cookies, `set-cookie`, webhook secrets.
 
+**Phase 2 implementation (this is what the code does):** OAuth access tokens
+are sealed with AES-256-GCM before persisting (`TokenVault`; key from
+`EZGIT_TOKEN_ENCRYPTION_KEY`, never in the DB) and stored only in
+`github_connections.encryptedAccessToken`. Sessions persist only the SHA-256
+hash of the cookie token (`auth_sessions.tokenHash`). The pino logger redacts
+token/cookie/authorization fields. Revocation (disconnect) calls GitHub's
+token-revocation endpoint best-effort before local removal.
+
 ## 3. Command execution restrictions
 
 - **Never run learner commands on the host machine** — containers only
@@ -90,6 +98,13 @@ leak suspicion; `.env.example` contains placeholders only; secret scanning
 - Dependency hygiene: lockfile committed; `pnpm audit` in CI; no postinstall
   scripts from untrusted packages (pnpm 10 default).
 - Security headers: CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy`.
+
+**Phase 2 implementation:** OAuth `state` is an HMAC-signed double-submit
+cookie (10-minute TTL) validated on callback; state-changing API routes reject
+requests without a matching `Origin`/`Referer` (`WEB_ORIGIN` allowlist);
+session cookies are httpOnly + SameSite=Lax (+ Secure outside development);
+`GET /auth/session` is a safe public probe; every protected route runs the
+session guard. Rate limiting is still pending (Phase 5 hardening).
 
 ## 8. GitHub repository hygiene (binding)
 

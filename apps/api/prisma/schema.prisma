@@ -1,0 +1,153 @@
+// EZgit — PostgreSQL schema (docs/DATABASE.md is the source of truth).
+//
+// Phase 2 initial models. Extensibility (deliberately NOT modeled yet):
+// learning progress (Phase 4), achievements, multiple workspaces per user
+// (Workspace table already supports it), execution sessions (Phase 3).
+//
+// Regenerate the typed client: `pnpm --filter @ezgit/api generate`
+// Create/apply migrations: `pnpm --filter @ezgit/api migrate:dev`
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// EZgit user identity — conceptually separate from GitHub authorization
+/// (docs/GITHUB-INTEGRATION.md §2). No credentials live on this row.
+model User {
+  id          String   @id @default(uuid()) @db.Uuid
+  displayName String
+  avatarUrl   String?
+  createdAt   DateTime @default(now()) @db.Timestamptz
+  updatedAt   DateTime @updatedAt @db.Timestamptz
+
+  sessions         AuthSession[]
+  githubConnection GitHubConnection?
+  preferences      UserPreferences?
+  workspace        Workspace?
+
+  @@map("users")
+}
+
+/// Server-side sessions. Only the SHA-256 hash of the cookie token is stored;
+/// the raw token exists solely in the httpOnly cookie (docs/SECURITY.md §1).
+model AuthSession {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @db.Uuid
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash  String   @unique @db.VarChar(64)
+  createdAt  DateTime @default(now()) @db.Timestamptz
+  lastSeenAt DateTime @default(now()) @db.Timestamptz
+  expiresAt  DateTime @db.Timestamptz
+
+  @@index([userId])
+  @@map("auth_sessions")
+}
+
+/// GitHub authorization metadata. Token material is AES-256-GCM sealed
+/// (docs/SECURITY.md §6) — never plaintext, never returned to any client.
+model GitHubConnection {
+  id                   String                  @id @default(uuid()) @db.Uuid
+  userId               String                  @unique @db.Uuid
+  user                 User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  githubUserId         Int
+  githubLogin          String
+  /// GitHub App installation id, when the App model is used.
+  installationId       Int?
+  status               GitHubConnectionStatus  @default(active)
+  /// base64(iv|tag|ciphertext) of the OAuth access token; see TokenVault.
+  encryptedAccessToken String?
+  /// Null = non-expiring token (classic OAuth). Set for expiring App tokens.
+  tokenExpiresAt       DateTime?              @db.Timestamptz
+  connectedAt          DateTime                @default(now()) @db.Timestamptz
+  updatedAt            DateTime                @updatedAt @db.Timestamptz
+
+  @@index([githubUserId])
+  @@map("github_connections")
+}
+
+/// UI preferences, stored apart from identity (task: separate table).
+/// `activeProjectId` is a soft reference to Project.id (validated in the API;
+/// no FK to keep the dependency graph acyclic — projects are soft-deleted
+/// anyway, so a dangling id cannot outlive its row).
+model UserPreferences {
+  id              String          @id @default(uuid()) @db.Uuid
+  userId          String          @unique @db.Uuid
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  preferredLocale Locale          @default(en)
+  themePreference ThemePreference @default(system)
+  sidebarCollapsed Boolean        @default(false)
+  docsPanelOpen   Boolean         @default(true)
+  level           UserLevel       @default(beginner)
+  activeProjectId String?         @db.Uuid
+
+  @@map("user_preferences")
+}
+
+/// A user's learning workspace. MVP: one per user (created on first sign-in);
+/// the schema supports multiple workspaces as a post-MVP extension.
+model Workspace {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @unique @db.Uuid
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String    @default("My workspace")
+  createdAt DateTime  @default(now()) @db.Timestamptz
+  projects  Project[]
+
+  @@map("workspaces")
+}
+
+/// LearningProject — maps 1:1 to a public tutorial repository on the user's
+/// GitHub account (`tutorial-N`). The backend owns sequence allocation
+/// (DATABASE.md §4); names are never reused after deletion.
+model Project {
+  id           String        @id @default(uuid()) @db.Uuid
+  workspaceId  String        @db.Uuid
+  workspace    Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  name         String
+  repoFullName String
+  repoUrl      String
+  status       ProjectStatus @default(active)
+  /// Monotonic per workspace; never reused after delete.
+  sequenceNo   Int
+  createdAt    DateTime      @default(now()) @db.Timestamptz
+  lastSyncedAt DateTime?     @db.Timestamptz
+
+  @@unique([workspaceId, name])
+  @@index([workspaceId, status])
+  @@map("projects")
+}
+
+enum UserLevel {
+  beginner
+  intermediate
+  advanced
+}
+
+enum Locale {
+  en
+  fa
+}
+
+enum ThemePreference {
+  light
+  dark
+  system
+}
+
+enum GitHubConnectionStatus {
+  active
+  revoked
+  error
+}
+
+enum ProjectStatus {
+  active
+  deleted
+  error
+}

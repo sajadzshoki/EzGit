@@ -1,8 +1,8 @@
 # EZgit — GitHub Integration
 
 **Module:** GitHub module inside `apps/api` (the only place GitHub is contacted).
-**Status:** Phase 0 model — implementation in Phase 2. Authorization model and
-repository ownership are **open decisions** (ROADMAP.md).
+**Status:** Phase 2 implemented. Authorization model decided (§2.2); repository
+ownership decided (§5). Tokens never reach the browser.
 
 ---
 
@@ -14,26 +14,38 @@ repository ownership are **open decisions** (ROADMAP.md).
 - Never expose GitHub tokens to the browser; never store secrets in tutorial
   repositories.
 
-## 2. Integration model — GitHub App (preferred)
+## 2. Integration model
 
-A GitHub App is the preferred direction (handoff §4.1) because it offers
-fine-grained repository permissions and short-lived installation tokens.
-Subject to permission-flow validation in Phase 2; alternatives (classic OAuth
-App, PAT-based) are fallbacks if validation fails.
+### 2.1 Authorization model comparison (Phase 2 requirement)
 
-### Authorization flows (draft)
+| Model                                                  | Token lifetime                                                           | Permission granularity                                                                                  | Repo provisioning                                                                                                          | Revocation UX                                                                | Ops complexity                                             | Verdict                                                                                                                   |
+| ------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **GitHub App + user authorization ("user-to-server")** | Short-lived, expiring tokens (auto refresh possible); revocable per user | Fine-grained, least privilege (e.g. only `administration:write` + `contents:write` on the user's repos) | Created repos are owned by the **user**; App can manage repos it is scoped to                                              | One click in user's GitHub settings; `installation.deleted` webhook optional | Highest (App registration, private key, optional webhooks) | **Chosen**                                                                                                                |
+| GitHub App installation (org/user install)             | Short-lived installation tokens, minted on demand                        | Fine-grained                                                                                            | Repos created **under the installation** — ownership model changes (task §"materially changes ownership" ⇒ needs approval) | Uninstall removes everything at once                                         | High                                                       | Rejected for MVP: shifts repository ownership away from the user's personal account (ROADMAP #3 decided user-owned repos) |
+| Classic OAuth App (web application flow)               | Non-expiring OAuth tokens until manually revoked                         | Coarse OAuth scopes (`public_repo` covers ALL public repos — excessive)                                 | User-owned ✓                                                                                                               | User must find Applications settings; no expiry safety                       | Low                                                        | Rejected: `public_repo` scope violates least privilege; long-lived tokens increase blast radius                           |
+| PAT-based (user pastes a token)                        | Whatever the user chooses                                                | User-defined, usually over-broad                                                                        | User-owned ✓                                                                                                               | User regenerates manually                                                    | Lowest                                                     | Rejected: tokens handled in UI (violates "no access tokens exposed to frontend"); high user error rate                    |
 
-1. **User authorization (OAuth via the App):** identify the GitHub account and
-   request user-level permissions (email read, user read).
-2. **Installation (if App model):** install on the user's account with scoped
-   repository access to tutorial repositories only.
-3. Keep **EZgit session identity conceptually separate** from GitHub
-   authorization: connecting GitHub links accounts; it does not define the
-   EZgit session.
+### 2.2 Decision: GitHub App with user authorization
 
-Users without a GitHub account: short in-product guide + account-creation link
+The GitHub **App user-authorization flow** (OAuth through the App) is the
+implemented model:
 
-- return instructions (PRD J1).
+1. The learner clicks **Connect GitHub** → `GET /api/v1/auth/github/start`
+   redirects to GitHub's authorize endpoint with a validated `state`.
+2. GitHub redirects back to
+   `<API_PUBLIC_URL>/api/v1/auth/github/callback`; the API validates state
+   (HMAC-signed double-submit cookie), exchanges the code, reads the GitHub
+   profile, links/creates the EZgit user, seals the token (AES-256-GCM), and
+   opens an EZgit session cookie.
+3. **EZgit identity ≠ GitHub authorization** (enforced in code): the session
+   identifies the EZgit `User` row; the `GitHubConnection` row authorizes
+   repository operations and can expire or be revoked independently — the
+   user stays signed in and sees a _Reconnect GitHub_ state instead.
+
+Users without a GitHub account see an onboarding card explaining what GitHub
+is, with a **Create a GitHub account** link (https://github.com) and the option
+to continue without connecting (PRD J1). OAuth `scope` is left empty — GitHub
+App permissions (not scopes) define the least-privilege set (§3).
 
 ## 3. Permissions (least privilege)
 
@@ -94,12 +106,38 @@ Users without a GitHub account: short in-product guide + account-creation link
 - Verify `X-Hub-Signature-256` with the webhook secret; reject unsigned.
 - Webhook handling must be idempotent.
 
-## 8. Open decisions
+## 8. Decision record (was: open decisions)
 
-1. GitHub App installation vs. user-to-server OAuth vs. combination.
-2. Repos created under the user's personal account (assumed) — confirm.
-3. Name-collision policy when `tutorial-N` exists or was deleted upstream.
-4. Auto-push vs. explicit sync for terminal work (affects token usage).
-5. Webhooks in MVP or post-MVP.
+1. **Authorization model — RESOLVED (Phase 2):** GitHub App with user
+   authorization (§2.2). Installation-only model would move repository
+   ownership to the installation and was rejected for MVP.
+2. **Repository ownership — RESOLVED (Phase 2):** repositories are created
+   PUBLIC under the authenticated user's personal GitHub account
+   (`<user>/tutorial-N`), independent per project (ROADMAP #3).
+3. **Name collisions — RESOLVED (Phase 2):** backend allocates
+   `max(sequenceNo)+1` per workspace; if the name already exists on GitHub the
+   number is consumed by a soft-deleted tombstone, the sequence advances, and
+   the UI shows a `name_skipped` notice. Deleted numbers are NEVER reused
+   (DATABASE.md §4).
+4. **Auto-push vs. explicit sync — OPEN (Phase 3):** affects token usage with
+   the execution engine.
+5. **Webhooks — post-MVP (optional §7):** not required for the Phase 2 flows
+   (reconnect is detected on API use; disconnect revokes the token directly).
 
-(Full list with owners: [ROADMAP.md](ROADMAP.md).)
+## 9. Implemented API surface (Phase 2)
+
+| Endpoint                                                      | Auth                                 | Behavior                                                                                                                |
+| ------------------------------------------------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/v1/auth/github/start`                               | public                               | Sets HMAC `state` cookie → redirects to GitHub authorize                                                                |
+| `GET /api/v1/auth/github/callback`                            | public                               | Validates state + code, links/creates user, seals token, sets session cookie, redirects to `WEB_ORIGIN/?auth=connected` |
+| `GET /api/v1/github/connection`                               | session                              | `GitHubConnectionInfo` (login, status, needsReconnect, settings URL) or `null`                                          |
+| `DELETE /api/v1/github/connection`                            | session                              | Best-effort token revocation at GitHub + local removal; session survives                                                |
+| `GET/POST /api/v1/projects`, `DELETE /api/v1/projects/:id`, … | session (+ GitHub token server-side) | Repository management (§5)                                                                                              |
+
+Error mapping (implemented in `GitHubClient`, tested offline): 401/403 →
+`GITHUB_PERMISSION_DENIED`, 403 + exhausted quota / 429 → `GITHUB_RATE_LIMITED`
+(with `retryAfterSeconds`), 404 → `NOT_FOUND`, 422 name collision →
+`PROJECT_NAME_COLLISION`, 5xx/network → `GITHUB_UPSTREAM_ERROR` (bounded
+retries with backoff + jitter on idempotent requests only).
+
+(Full decision list with owners: [ROADMAP.md](ROADMAP.md).)
