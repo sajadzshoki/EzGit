@@ -148,7 +148,16 @@
     "expand": "Expand terminal",
     "collapse": "Collapse terminal",
     "currentProject": "current project",
-    "filesNote": "Read-only preview of the mock sandbox files. Real project files arrive with the execution engine in Phase 3."
+    "filesNote": "Read-only preview of the mock sandbox files. Real project files arrive with the execution engine in Phase 3.",
+    "refreshFiles": "Refresh",
+    "filesLoading": "Loading sandbox files…",
+    "filesEmpty": "The workspace is empty.",
+    "selectFile": "Select a file to preview it.",
+    "fileTruncated": "Preview truncated — the file continues beyond this point.",
+    "connecting": "Connecting…",
+    "reconnecting": "Reconnecting…",
+    "offline": "Offline",
+    "idle": "No session"
   },
   "playground": {
     "title": "Playground",

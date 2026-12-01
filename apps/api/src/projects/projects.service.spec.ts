@@ -29,6 +29,8 @@ const ENV: Env = {
   GITHUB_OAUTH_AUTHORIZE_URL: 'https://github.test/login/oauth/authorize',
   GITHUB_OAUTH_TOKEN_URL: 'https://github.test/login/oauth/access_token',
   EZGIT_ENABLE_DEV_LOGIN: false,
+  EZGIT_WORKER_URL: 'http://127.0.0.1:4100',
+  EZGIT_WORKER_TOKEN: 'test-worker-token-0123456789',
 };
 
 function repoBody(

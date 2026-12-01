@@ -43,6 +43,10 @@ const envSchema = z.object({
    * NODE_ENV=production (see auth.controller.ts).
    */
   EZGIT_ENABLE_DEV_LOGIN: booleanish.default(false),
+
+  /** Execution worker (internal service — docs/ARCHITECTURE.md §4). */
+  EZGIT_WORKER_URL: z.string().url().default('http://127.0.0.1:4100'),
+  EZGIT_WORKER_TOKEN: z.string().min(16).default('dev-worker-token-0123456789abcdef'),
 });
 
 export type Env = z.infer<typeof envSchema>;

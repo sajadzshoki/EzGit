@@ -2,10 +2,10 @@
 /**
  * TerminalScreen — xterm.js host rendering the terminal session.
  *
- * Phase 1: output comes from the mock execution seam
- * (app/repositories/execution.repository.ts). Phase 3 swaps the seam for the
- * WebSocket executor; this component's contract (write lines, send input)
- * stays identical. xterm initializes on the client only.
+ * Phase 3: output streams from the sandbox session
+ * (app/repositories/execution.repository.ts — WebSocket). Lines may arrive
+ * asynchronously, so output is flushed on change and the prompt returns when
+ * the session reports ready. xterm initializes on the client only.
  */
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
@@ -78,8 +78,12 @@ function handleData(data: string) {
     buffer = '';
     term.write('\r\n');
     store.execute(input);
-    flushNewLines();
-    writePrompt();
+    // A synchronous outcome (echoed error/clear) already has its lines; for a
+    // real run the prompt returns when the session flips back to ready.
+    if (store.state.status !== 'busy') {
+      flushNewLines();
+      writePrompt();
+    }
     return;
   }
   if (data === '\x7f') {
@@ -137,6 +141,21 @@ onBeforeUnmount(() => {
   term?.dispose();
   term = null;
 });
+
+watch(
+  () => store.state.lines.length,
+  () => flushNewLines(),
+);
+
+watch(
+  () => store.state.status,
+  (status) => {
+    if (status === 'ready') {
+      flushNewLines();
+      writePrompt();
+    }
+  },
+);
 
 watch(
   () => store.state.clearTick,

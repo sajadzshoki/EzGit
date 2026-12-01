@@ -1,7 +1,7 @@
 # EZgit — Security Model
 
-**Status:** Phase 0 assumptions and requirements. Implementation enforcement
-begins Phase 2 (auth/secrets) and Phase 3 (sandboxing). Nothing in this
+**Status:** Phase 3 enforcement in place (command policy, sandboxed
+execution, credential brokering, WS auth). Nothing in this
 document may be weakened without a recorded decision in ROADMAP.md.
 
 ---
@@ -131,3 +131,19 @@ tutorial repos for contamination. Sandbox escape suspicion → disable execution
 feature flag, preserve artifacts, patch before re-enable. Report security
 issues privately to the maintainers (contact channel TBD with brand/deployment
 decisions).
+
+## 11. Phase 3 enforcement map
+
+| Requirement                                   | Enforced where                                                                                                                | Test                                                                |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| No learner command on the app host            | `DockerSandbox` (prod) / `LocalProcessSandbox` (tests only, real git in temp dirs); API never spawns git                      | `execution-worker/src/local-sandbox.spec.ts`                        |
+| No shell execution, argv-only                 | `docker/exec-once.mjs` `spawn('git', args, { shell: false })`; worker `LocalProcessSandbox` same                              | worker specs (argv flows)                                           |
+| Server-side command policy                    | `git-core/command-policy.ts` invoked in `SessionManager.runCommand` — client input is never trusted                           | `command-policy.spec.ts` (28), `server.spec.ts` (policy denial 403) |
+| Path traversal / `.git` containment           | `isSafeRelativePath`, sandbox `#resolve`/`safeResolve`, file APIs reject `.git`/`.pristine` segments                          | policy spec + `local-sandbox.spec.ts` + `server.spec.ts`            |
+| Destructive options blocked                   | per-subcommand deny tables (e.g. `push --force/-f/--mirror/--delete`, `reset`, `clean` subcommand absent)                     | `command-policy.spec.ts`                                            |
+| Non-root, no socket, no secrets, caps dropped | Dockerfile `USER ezgit`; `DockerSandbox` `Privileged:false`, `CapDrop:['ALL']`, `no-new-privileges`, no mounts                | review + Phase 5 suite on Docker host                               |
+| Resource limits                               | CPU/memory/PIDs at container create; command timeout SIGTERM→SIGKILL in exec-once; idle + max-duration timers                 | `session-manager.spec.ts` (timers/cleanup)                          |
+| Credentials ephemeral + redacted              | API decrypts via TokenVault just-in-time; worker injects via env for one process; output scrubbed; wiped on destroy           | `execution.service.spec.ts`                                         |
+| Session ownership                             | `findProjectForUser` + registry check + worker-side `userId` check (triple)                                                   | `execution.service.spec.ts`, `server.spec.ts`                       |
+| WebSocket hardening                           | session-cookie auth, Origin check (CSWSH), typed frames, malformed input → error event                                        | `terminal.gateway.spec.ts`                                          |
+| Reset cannot nuke the remote silently         | `repository` mode requires `confirmRemoteReset: true` (API) + typed confirmation (UI); policy never grants learners `--force` | `session-manager.spec.ts`, `server.spec.ts`                         |

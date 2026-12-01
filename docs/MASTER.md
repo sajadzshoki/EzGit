@@ -1,7 +1,7 @@
 # EZgit — Master Document
 
 **Product:** EZgit (Easy Git) — learn Git by doing.
-**Status:** Phase 1 (UI & Design System) complete — awaiting approval before Phase 2.
+**Status:** Phase 3 (Git Execution Engine) implemented — awaiting approval before Phase 4.
 **Audience of this doc:** developers and AI agents working on the codebase.
 
 `MASTER.md` is the entry point of the documentation set. Read it before
@@ -121,7 +121,7 @@ repository content; the execution worker owns only ephemeral sandbox state.**
 | 0     | Product Foundation          | ✅ Complete |
 | 1     | UI & Design System          | ✅ Complete |
 | 2     | Authentication & GitHub     | ✅ Complete |
-| 3     | Git Execution Engine        | Not started |
+| 3     | Git Execution Engine        | ✅ Complete |
 | 4     | Git Learning System         | Not started |
 | 5     | Stabilization & MVP Release | Not started |
 

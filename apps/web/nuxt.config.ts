@@ -14,14 +14,20 @@ export default defineNuxtConfig({
   devServer: {
     allowedHosts: true,
   },
-  // Same-origin `/api/v1` calls are forwarded to the NestJS API in dev and
-  // preview; in production the host reverse-proxies `/api` to the API service
-  // (docs/ARCHITECTURE.md §3). The browser only ever talks same-origin.
+  // Same-origin `/api/v1` calls and `/ws/terminal` are forwarded to the
+  // NestJS API in dev and preview; in production the host reverse-proxies
+  // both to the API service (docs/ARCHITECTURE.md §3). The browser only ever
+  // talks same-origin (cookies stay same-site).
   nitro: {
     devProxy: {
       '/api/': {
         target: 'http://localhost:4000/api/',
         changeOrigin: true,
+      },
+      '/ws/': {
+        target: 'http://localhost:4000/ws/',
+        changeOrigin: true,
+        ws: true,
       },
     },
   },

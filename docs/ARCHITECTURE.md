@@ -1,6 +1,6 @@
 # EZgit — Architecture
 
-**Status:** Phase 0 baseline. Module boundaries are binding; detailed designs
+**Status:** Phase 3 implemented (execution worker + WS relay live). Module boundaries are binding; detailed designs
 evolve per phase and must update this document.
 
 ---
@@ -154,12 +154,12 @@ xterm.js ← WS output ← api (relays ExecutionEvent) ← worker ← stdout/std
 
 ## 7. Runtime topology (target)
 
-| Process          | Dev                  | Production (Phase 5 decides hosting) |
-| ---------------- | -------------------- | ------------------------------------ |
-| web              | `pnpm dev` :3000     | Node/Nitro container                 |
-| api              | `pnpm dev` :4000     | Node container                       |
-| execution-worker | Phase 3 :4100        | Privileged-separated container host  |
-| postgres         | docker-compose :5432 | Managed PostgreSQL                   |
+| Process          | Dev                  | Production (Phase 5 decides hosting)                     |
+| ---------------- | -------------------- | -------------------------------------------------------- |
+| web              | `pnpm dev` :3000     | Node/Nitro container                                     |
+| api              | `pnpm dev` :4000     | Node container                                           |
+| execution-worker | Internal :4100       | Privileged-separated container host (service-token auth) |
+| postgres         | docker-compose :5432 | Managed PostgreSQL                                       |
 
 ## 8. Testing architecture
 

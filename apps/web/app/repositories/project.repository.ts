@@ -79,8 +79,15 @@ export class ApiProjectRepository implements ProjectRepository {
     return this.#api.get<ProjectRepositoryStatus>(`/projects/${encodeURIComponent(id)}/status`);
   }
 
-  reset(_id: string): void {
-    // Local demo affordance only — nothing to reset against the API.
+  reset(id: string): void {
+    // Safe local recovery: workspace restore via the execution engine; the
+    // remote repository is never touched (docs/GIT-ENGINE.md §8.2).
+    void this.#api
+      .post(`/projects/${encodeURIComponent(id)}/execution/reset`, {
+        mode: 'workspace',
+        confirmRemoteReset: false,
+      })
+      .catch(() => undefined);
   }
 }
 

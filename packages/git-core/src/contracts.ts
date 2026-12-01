@@ -16,8 +16,11 @@
  * injection defense.
  */
 export interface GitCommandRequest {
-  /** Must be the literal `git`; other binaries are rejected by policy. */
-  binary: 'git';
+  /**
+   * Must be the literal `git` at runtime; anything else is rejected by the
+   * policy. Typed as `string` because requests arrive from untrusted JSON.
+   */
+  binary: string;
   /** Arguments without the leading `git`, e.g. `['commit', '-m', 'wip']`. */
   args: string[];
   /** Optional per-command timeout; clamped by session limits. */
@@ -132,4 +135,75 @@ export interface GitExecutor {
   runCommand(sessionId: string, request: GitCommandRequest): Promise<ExecutionResult>;
   resetSession(request: ResetRequest): Promise<SessionInfo>;
   destroySession(sessionId: string): Promise<void>;
+}
+
+// ── Phase 3 additions: terminal wire protocol, files, session events ──────
+
+/** Browser → API terminal messages (docs/GIT-ENGINE.md §5). */
+export interface RunCommandMessage {
+  type: 'run';
+  /** argv without the `git` prefix, e.g. `['status']`. */
+  args: string[];
+  /** Client-side echo id (for matching typed commands with output). */
+  clientCommandId?: string;
+}
+
+export interface TerminalInputMessage {
+  type: 'input';
+  data: string;
+}
+
+export interface TerminalResizeMessage {
+  type: 'resize';
+  cols: number;
+  rows: number;
+}
+
+export interface TerminalClearMessage {
+  type: 'clear';
+}
+
+export type TerminalClientMessage =
+  RunCommandMessage | TerminalInputMessage | TerminalResizeMessage | TerminalClearMessage;
+
+/** Session-level events streamed to the terminal. */
+export interface ExecutionReadyEvent {
+  type: 'ready';
+  sessionId: string;
+  /** Replayed buffered output on (re)connect follows this event. */
+  replay: boolean;
+}
+
+export interface ExecutionStatusEvent {
+  type: 'status';
+  sessionId: string;
+  status: SessionStatus;
+}
+
+export type SessionEvent =
+  | ExecutionOutputEvent
+  | ExecutionExitEvent
+  | ExecutionErrorEvent
+  | ExecutionReadyEvent
+  | ExecutionStatusEvent;
+
+/** One node of the sandbox workspace file tree (Project Files tab). */
+export interface FileNode {
+  name: string;
+  /** Workspace-relative path. */
+  path: string;
+  type: 'file' | 'dir';
+  size?: number;
+}
+
+export interface FileTree {
+  /** Root listing; directories may include shallow `children`. */
+  nodes: FileNode[];
+}
+
+export interface FilePreview {
+  path: string;
+  content: string;
+  /** True when the file was cut at the size cap. */
+  truncated: boolean;
 }

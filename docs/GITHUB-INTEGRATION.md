@@ -119,7 +119,7 @@ App permissions (not scopes) define the least-privilege set (§3).
    number is consumed by a soft-deleted tombstone, the sequence advances, and
    the UI shows a `name_skipped` notice. Deleted numbers are NEVER reused
    (DATABASE.md §4).
-4. **Auto-push vs. explicit sync — OPEN (Phase 3):** affects token usage with
+4. **Auto-push vs. explicit sync — OPEN (deferred past Phase 3):** affects token usage with
    the execution engine.
 5. **Webhooks — post-MVP (optional §7):** not required for the Phase 2 flows
    (reconnect is detected on API use; disconnect revokes the token directly).

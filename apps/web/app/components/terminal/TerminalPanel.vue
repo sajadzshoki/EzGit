@@ -1,15 +1,17 @@
 <script setup lang="ts">
 /**
  * TerminalPanel — bottom terminal chrome: tabs (Terminal / Project Files),
- * status, Reset Project (confirmed), Clear, expand/collapse.
- * The execution layer is fully mocked in Phase 1 (never claims real Git work).
+ * live connection status, Reset Project (confirmed, safe local recovery),
+ * Clear, expand/collapse. Phase 3: real sandbox sessions
+ * (docs/GIT-ENGINE.md §5–§8) behind the same layout.
  */
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 import ConfirmModal from '~/components/ui/ConfirmModal.vue';
 import IconBase from '~/components/ui/IconBase.vue';
 import { useAppLocale } from '~/composables/useAppLocale';
 import { useTerminalUi } from '~/composables/useSidebar';
+import { useProjectsStore } from '~/stores/projects.store';
 import { useTerminalStore } from '~/stores/terminal.store';
 
 import ProjectFilesTab from './ProjectFilesTab.vue';
@@ -18,6 +20,32 @@ import TerminalScreen from './TerminalScreen.vue';
 const { t } = useAppLocale();
 const ui = useTerminalUi();
 const store = useTerminalStore();
+const projects = useProjectsStore();
+
+// The terminal session follows the active project (isolated sandbox per
+// project — docs/GIT-ENGINE.md §3).
+watch(
+  () => projects.state.activeProjectId,
+  (id) => {
+    if (id !== null) store.connectFor(id);
+  },
+  { immediate: true },
+);
+
+const connectionLabel = computed(() => {
+  switch (store.state.connection) {
+    case 'connected':
+      return t('terminal.ready');
+    case 'connecting':
+      return t('terminal.connecting');
+    case 'reconnecting':
+      return t('terminal.reconnecting');
+    case 'failed':
+      return t('terminal.offline');
+    default:
+      return t('terminal.idle');
+  }
+});
 
 type Tab = 'terminal' | 'files';
 const tab = ref<Tab>('terminal');
@@ -67,8 +95,17 @@ function runReset() {
             v-if="!ui.collapsed.value"
             class="flex items-center gap-1 text-xs text-terminal-muted"
           >
-            <span class="size-1.5 rounded-full bg-terminal-prompt" />
-            {{ t('terminal.ready') }}
+            <span
+              class="size-1.5 rounded-full"
+              :class="
+                store.state.connection === 'connected'
+                  ? 'bg-terminal-prompt'
+                  : store.state.connection === 'failed'
+                    ? 'bg-red-400'
+                    : 'bg-amber-400'
+              "
+            />
+            {{ connectionLabel }}
           </span>
         </button>
         <button

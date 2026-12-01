@@ -1,9 +1,8 @@
 # EZgit — Git Execution Engine
 
-**Module:** `packages/git-core` (contracts) + `apps/execution-worker`
-(implementation, Phase 3).
-**Status:** Phase 0 defines the model and contracts; **no execution exists
-yet**. Mock terminal UI (Phase 1) must not claim real execution.
+**Module:** `packages/git-core` (contracts + command policy) +
+`apps/execution-worker` (implementation) + `apps/api` execution module
+(WS relay). **Status:** Phase 3 implemented (see §8–§8.2 for decisions).
 
 ---
 
@@ -109,18 +108,32 @@ open decision for later.
 - Credentials: short-lived, session-scoped, brokered by the API
   (docs/GITHUB-INTEGRATION.md §Credentials); never persisted in the container.
 
-## 8. Reset & snapshot strategy (candidates — decision needed)
+## 8. Reset & snapshot strategy — decided (Phase 3)
 
-| Mode (`ResetMode`) | Effect                                              | Destructive?                  |
-| ------------------ | --------------------------------------------------- | ----------------------------- |
-| `container`        | Recreate sandbox; remote untouched                  | No                            |
-| `workspace`        | Re-clone from GitHub (discard local drift)          | Local only                    |
-| `repository`       | Force-reset remote to initial state / recreate repo | **Yes — remote history lost** |
+### 8.1 Comparison (required before implementation)
 
-Product requirement (PRD J4): reset is recoverable where possible; destructive
-effects must be explained and confirmed. Recommendation: `workspace` as the
-default "reset my practice project" action; `repository` behind a strongly
-worded confirm. Final semantics: open decision (ROADMAP.md).
+| Strategy                                 | Mechanism                                                                                                      | Speed                       | Local un-pushed work | Remote state                 | Complexity                                          | Failure modes                                                        |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------- | -------------------- | ---------------------------- | --------------------------------------------------- | -------------------------------------------------------------------- |
+| **Restore a clean snapshot**             | Keep a pristine clone (`/workspace/.pristine`) captured at provision; reset = wipe working tree + copy it back | Fast (local copy)           | Lost (warned)        | Untouched                    | Low — no host-level snapshot/overlay tooling needed | Snapshot dir corrupted (re-created on next provision)                |
+| Recreate the local execution environment | Destroy container + provision a new one, re-clone from GitHub                                                  | Slowest (container + clone) | Lost (warned)        | Untouched                    | Lowest — pure lifecycle reuse                       | Needs GitHub reachable; clone quota                                  |
+| Reset the remote GitHub repository       | `git push --force` pristine state (or delete/recreate repo)                                                    | n/a                         | Lost                 | **History rewritten / lost** | Medium; irreversible                                | Cannot be undone; violates "recoverable" unless explicitly confirmed |
+
+### 8.2 Decision
+
+- **Default = `workspace`: clean-snapshot restore** (strategy 1 — fast, fully
+  local, never touches the remote). The pre-reset working tree is archived to
+  `<sandbox>/reset-backup.tar.gz` first (best-effort), and the UI warns that
+  un-pushed work is discarded.
+- **`container`:** recreate the sandbox entirely (strategy 2) — used when the
+  workspace itself is unrecoverable.
+- **`repository`:** force-reset the **remote** (strategy 3) — implemented but
+  reachable only through an explicit, strongly-worded confirmation flow
+  (API requires `confirmRemoteReset: true`; the UI demands typed confirmation).
+  Never runs silently, never by default (PRD J4).
+- The command **policy does not apply** to reset operations: they are
+  first-class product actions with their own confirmation semantics, not
+  learner-submitted commands. Learner `git push --force` remains blocked by
+  policy (§6).
 
 ## 9. Failure handling
 
@@ -141,3 +154,62 @@ worded confirm. Final semantics: open decision (ROADMAP.md).
 - Security: sandbox-escape attempt suite (path traversal, `--exec-path`,
   symlink tricks, procfs abuse); must run in CI (Phase 5).
 - No test may require network beyond a local git fixture remote.
+
+## 11. Environment & Docker development
+
+### 11.1 Worker environment (`apps/execution-worker`)
+
+| Variable                        | Default                 | Purpose                                                                         |
+| ------------------------------- | ----------------------- | ------------------------------------------------------------------------------- |
+| `EZGIT_WORKER_PORT`             | `4100`                  | Internal HTTP+WS port (never public)                                            |
+| `EZGIT_WORKER_TOKEN`            | — (required)            | Shared service token on every internal call                                     |
+| `EZGIT_SANDBOX_IMAGE`           | `ezgit-executor:latest` | Learner container image                                                         |
+| `EZGIT_SANDBOX_CPU`             | `0.5`                   | CPU quota (Docker nano CPUs)                                                    |
+| `EZGIT_SANDBOX_MEMORY_MB`       | `512`                   | Memory + swap cap (bytes × 1MB)                                                 |
+| `EZGIT_SANDBOX_PIDS`            | `64`                    | PID limit (fork-bomb guard)                                                     |
+| `EZGIT_SANDBOX_NETWORK_MODE`    | `bridge`                | Docker network for learner containers (operators can attach a filtered network) |
+| `EZGIT_COMMAND_TIMEOUT_MS`      | `60000`                 | Per-command clamp (1s–10min inside exec-once)                                   |
+| `EZGIT_SESSION_IDLE_TIMEOUT_MS` | `900000`                | Idle sweep (15 min)                                                             |
+| `EZGIT_SESSION_MAX_DURATION_MS` | `5400000`               | Hard session expiry (90 min)                                                    |
+| `EZGIT_MAX_SESSIONS_PER_USER`   | `3`                     | Per-user quota                                                                  |
+| `EZGIT_MAX_SESSIONS_TOTAL`      | `20`                    | Global quota (protects the worker host)                                         |
+
+API-side (`apps/api`): `EZGIT_WORKER_URL` (default `http://127.0.0.1:4100`) and
+`EZGIT_WORKER_TOKEN` (must match the worker). See `.env.example`.
+
+### 11.2 Local Docker development
+
+```bash
+# 1. Build the sandbox image (once, and after Dockerfile changes)
+docker build -t ezgit-executor:latest apps/execution-worker/docker
+
+# 2. Start the worker (needs the Docker socket — TRUSTED side only)
+EZGIT_WORKER_TOKEN=<same-as-api> pnpm --filter @ezgit/execution-worker dev
+
+# 3. Start API + web as usual
+pnpm --filter @ezgit/api dev      # reads EZGIT_WORKER_URL / EZGIT_WORKER_TOKEN
+pnpm --filter @ezgit/web dev      # /api and /ws proxy to the API
+```
+
+The sandbox image is based on `node:22-alpine` with `git`, `git-lfs`, `tini`
+and a non-root `ezgit` user. Learner containers run with `CapDrop: ALL`,
+`no-new-privileges`, PID/memory/CPU limits, no docker socket, no mounts, and
+no secrets (docs/SECURITY.md §4).
+
+**Note:** this agent sandbox does not run Docker; `DockerSandbox` is exercised
+by the port contract + `LocalProcessSandbox` real-git tests (§10). Run the
+Docker path on a Docker-enabled host before Phase 5 hardening.
+
+## 12. Implementation map (Phase 3)
+
+| Piece                                                                            | Where                                                                                     |
+| -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Wire types (SessionEvent, TerminalClientMessage, FileNode/FilePreview)           | `packages/git-core/src/contracts.ts`                                                      |
+| Command policy (15 subcommands, contextual flag rules, revision/path/URL checks) | `packages/git-core/src/command-policy.ts` + spec                                          |
+| Container-side executor (argv-only git, NDJSON framing, timeout, credential env) | `apps/execution-worker/docker/exec-once.mjs`                                              |
+| Sandbox image                                                                    | `apps/execution-worker/docker/Dockerfile`                                                 |
+| Sandbox port + Docker/local implementations                                      | `apps/execution-worker/src/sandbox.port.ts`, `docker-sandbox.ts`, `local-sandbox.ts`      |
+| Session manager (quotas, ring buffer, timers, reset, cleanup)                    | `apps/execution-worker/src/session-manager.ts`                                            |
+| Internal worker API + WS                                                         | `apps/execution-worker/src/server.ts`                                                     |
+| API execution module (ownership, credential brokering, WS relay)                 | `apps/api/src/execution/`                                                                 |
+| Web terminal + Project Files                                                     | `apps/web/app/stores/terminal.store.ts`, `project-files.store.ts`, `components/terminal/` |

@@ -1,6 +1,6 @@
 # EZgit — Roadmap
 
-**Last updated:** 2026-11-30 (Phase 0 completed).
+**Last updated:** 2026-11-30 (Phase 3 implemented).
 Work proceeds phase by phase; **each phase requires approval before the next
 begins**. Source of scope: [EZgit_Project_Handoff.md](../EZgit_Project_Handoff.md) §8.
 
@@ -85,11 +85,22 @@ Authorization-model comparison: GITHUB-INTEGRATION.md §2.1. Tests: 59 API
 (unit + HTTP integration, GitHub mocked) + 70 web (mock repositories) — no
 real credentials. Dev conveniences: `EZGIT_ENABLE_DEV_LOGIN` (dev-only).
 
-## Phase 3 — Git Execution Engine
+## Phase 3 — Git Execution Engine — ✅ implemented
 
 Isolated execution worker; container lifecycle + limits; clone/push/sync;
 Git CLI; xterm.js over WebSocket; streaming; sessions/reconnect; reset/
 snapshot; isolation security validation.
+
+**Delivered:** `@ezgit/git-core` command policy (15 subcommands, contextual
+flags, revision/path/URL validation, 28 tests); execution worker
+(`exec-once.mjs` argv-only executor, `DockerSandbox` + `LocalProcessSandbox`
+real-git fixtures, SessionManager with quotas/ring buffer/timers/reset);
+API execution module (ownership-checked registry, TokenVault credential
+brokering, raw-ws `/ws/terminal` relay); web terminal + Project Files tab;
+reset comparison + decision (GIT-ENGINE.md §8). Tests: 28 git-core + 25
+worker (real git) + 72 API + 77 web. **Note:** Docker itself is not available
+in the agent sandbox — `DockerSandbox` needs validation on a Docker-enabled
+host (GIT-ENGINE.md §11.2).
 
 ## Phase 4 — Git Learning System
 
