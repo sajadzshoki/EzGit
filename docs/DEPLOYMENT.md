@@ -144,7 +144,25 @@ project's session to a node (or share nothing and let sessions be
 node-local), and move Postgres to a managed service. None of these change the
 API contract.
 
-## 13. Production checklist
+## 13. CI installation (one-time)
+
+The CI workflow is committed as `infrastructure/ci.yml.template` because the
+automation credential used to build this branch cannot write workflow files
+(GitHub App `workflows` permission required). A repository admin installs it
+with:
+
+```bash
+mkdir -p .github/workflows
+git mv infrastructure/ci.yml.template .github/workflows/ci.yml
+git commit -m "ci: install GitHub Actions workflow"
+git push
+```
+
+The workflow runs the `pnpm check` gate (format, lint, typecheck, build,
+tests), a dependency audit job, and gitleaks secret scanning on every
+push/PR.
+
+## 14. Production checklist
 
 - [ ] All `.env.production` values set; dev defaults absent
 - [ ] TLS on both origins; HSTS enabled
