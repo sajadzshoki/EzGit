@@ -38,6 +38,9 @@ importers:
       '@ezgit/git-core':
         specifier: workspace:*
         version: link:../../packages/git-core
+      '@ezgit/learning-engine':
+        specifier: workspace:*
+        version: link:../../packages/learning-engine
       '@ezgit/shared-types':
         specifier: workspace:*
         version: link:../../packages/shared-types

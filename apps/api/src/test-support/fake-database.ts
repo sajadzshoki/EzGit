@@ -4,6 +4,10 @@
  * fake instance.
  */
 import type {
+  LearningProfileRecord,
+  LessonProgressRecord,
+  LessonProgressRowStatus,
+  UserLevelRow,
   CreateProjectInput,
   CreateUserInput,
   Database,
@@ -18,6 +22,8 @@ import type {
 } from '../db/database.port.js';
 
 export class FakeDatabase implements Database {
+  lessonProgress = new Map<string, LessonProgressRecord>();
+  learningProfiles = new Map<string, LearningProfileRecord>();
   users = new Map<string, UserRecord>();
   preferences = new Map<string, UserPreferencesRecord>();
   sessions = new Map<string, SessionRecord>();
@@ -178,6 +184,71 @@ export class FakeDatabase implements Database {
     };
     this.workspaces.set(workspace.id, workspace);
     return workspace;
+  }
+
+  // ── Learning progress (Phase 4) ──────────────────────────────────────
+
+  async upsertLessonProgress(input: {
+    userId: string;
+    projectId: string;
+    lessonId: string;
+    status: LessonProgressRowStatus;
+    completedStepIds: string[];
+    completedExerciseIds: string[];
+  }): Promise<LessonProgressRecord> {
+    const key = `${input.userId}:${input.lessonId}:${input.projectId}`;
+    const existing = this.lessonProgress.get(key);
+    const now = new Date();
+    const record: LessonProgressRecord = {
+      id: existing?.id ?? this.#id('lprg'),
+      userId: input.userId,
+      projectId: input.projectId,
+      lessonId: input.lessonId,
+      status: input.status,
+      completedStepIds: [...input.completedStepIds],
+      completedExerciseIds: [...input.completedExerciseIds],
+      createdAt: existing?.createdAt ?? now,
+      updatedAt: now,
+    };
+    this.lessonProgress.set(key, record);
+    return record;
+  }
+
+  async getLessonProgress(
+    userId: string,
+    projectId: string,
+    lessonId: string,
+  ): Promise<LessonProgressRecord | null> {
+    return this.lessonProgress.get(`${userId}:${lessonId}:${projectId}`) ?? null;
+  }
+
+  async listLessonProgress(userId: string, projectId?: string): Promise<LessonProgressRecord[]> {
+    return [...this.lessonProgress.values()].filter(
+      (row) => row.userId === userId && (projectId === undefined || row.projectId === projectId),
+    );
+  }
+
+  async getLearningProfile(userId: string): Promise<LearningProfileRecord | null> {
+    return this.learningProfiles.get(userId) ?? null;
+  }
+
+  async upsertLearningProfile(
+    userId: string,
+    input: { level: UserLevelRow; currentLessonId?: string | null },
+  ): Promise<LearningProfileRecord> {
+    const existing = this.learningProfiles.get(userId);
+    const record: LearningProfileRecord = {
+      id: existing?.id ?? this.#id('lprf'),
+      userId,
+      level: input.level,
+      currentLessonId:
+        input.currentLessonId !== undefined
+          ? input.currentLessonId
+          : (existing?.currentLessonId ?? null),
+      updatedAt: new Date(),
+    };
+    this.learningProfiles.set(userId, record);
+    return record;
   }
 
   async listProjects(

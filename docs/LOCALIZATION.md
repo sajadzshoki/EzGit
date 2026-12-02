@@ -31,7 +31,13 @@ Persian content authoring ramps in Phase 4.
 
 1. **Static content** (lessons, command catalog): `LocalizedText` objects in
    content files — `{ en: string; fa?: string }`
-   (`@ezgit/learning-engine`). Missing `fa` falls back to `en`.
+   (`@ezgit/learning-engine`). Missing `fa` falls back to `en`. Phase 4
+   content ships **bilingual**: every human-readable field of all 32 lessons
+   and 24 command docs carries both `en` and `fa` (CI-enforced by
+   `catalog.spec.ts`). Verbatim strings — commands, syntax, git error text,
+   expected terminal output — stay untranslated and LTR (`LessonExample
+.expectedOutput` and `CommandCommonError.error` are plain strings for this
+   reason); the UI `pick()` helper passes strings through unchanged.
 2. **UI strings** (Phase 1): `@nuxtjs/i18n` message catalogs
    (`locales/en.json`, `locales/fa.json`) — no hardcoded user-visible strings
    in components.

@@ -16,10 +16,54 @@ export interface LessonProgress {
   userId: Id;
   /** Lesson id from the content catalog (`@ezgit/learning-engine`). */
   lessonId: string;
+  /** Progress is scoped to the tutorial project it was earned in. */
+  projectId: Id;
   status: LessonProgressStatus;
   /** Ordered step ids the user has completed. */
   completedStepIds: string[];
+  /** Exercise ids validated against real repository state. */
+  completedExerciseIds: string[];
   updatedAt: string;
+}
+
+/**
+ * Learning profile — level selection + resume position (task §2, §9).
+ * Created on onboarding; `GET /learning/profile` returns null-shaped data
+ * until the user picks a level.
+ */
+export interface LearningProfile {
+  userId: Id;
+  level: UserLevel;
+  /** Lesson to resume (most recently active). */
+  currentLessonId: string | null;
+  updatedAt: string;
+}
+
+/** Aggregate progress response (task §9). */
+export interface LearningProgressSummary {
+  profile: LearningProfile | null;
+  completedLessonIds: string[];
+  /** Completed step ids per lesson id (for step-level UI). */
+  completedStepIdsByLesson: Record<Id, string[]>;
+  completedExerciseIds: string[];
+  /** 0–100 over the recommended path (or all paths when no level yet). */
+  percentComplete: number;
+  lastActivityAt: string | null;
+}
+
+/** One validation check outcome (mirrors `@ezgit/learning-engine`). */
+export interface ExerciseCheckResult {
+  type: string;
+  passed: boolean;
+  detail: string;
+}
+
+/** Result of validating one exercise against real repository state. */
+export interface ExerciseValidationResult {
+  lessonId: string;
+  exerciseId: string;
+  passed: boolean;
+  checks: ExerciseCheckResult[];
 }
 
 /** Aggregate progress for one learning path, shown on the dashboard. */

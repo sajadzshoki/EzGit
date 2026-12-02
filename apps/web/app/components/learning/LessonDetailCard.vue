@@ -5,17 +5,30 @@
  */
 import { ref } from 'vue';
 
+import type { ExerciseValidationResult } from '@ezgit/shared-types';
+
 import IconBase from '~/components/ui/IconBase.vue';
 import type { IconName } from '~/components/ui/IconBase.vue';
 import { useAppLocale } from '~/composables/useAppLocale';
+import { useLearningStore } from '~/stores/learning.store';
 
 import LessonDetailsTab from './LessonDetailsTab.vue';
 import LessonLearnTab from './LessonLearnTab.vue';
 import LessonVisualizeTab from './LessonVisualizeTab.vue';
 
-defineEmits<{ runCommand: [command: string]; selectCommand: [id: string] }>();
+defineProps<{
+  projectId?: string;
+  validationResults?: Record<string, ExerciseValidationResult>;
+}>();
+
+defineEmits<{
+  runCommand: [command: string];
+  selectCommand: [id: string];
+  validateExercise: [lessonId: string, exerciseId: string];
+}>();
 
 const { t } = useAppLocale();
+const learning = useLearningStore();
 
 type Tab = 'learn' | 'visualize' | 'details';
 const tab = ref<Tab>('learn');
@@ -50,9 +63,15 @@ const tabs: { key: Tab; labelKey: string; icon: IconName }[] = [
     <div class="min-h-0 flex-1 overflow-y-auto scroll-panel p-5">
       <LessonLearnTab
         v-if="tab === 'learn'"
+        :lesson="learning.currentLesson()"
+        :project-id="projectId"
+        :validation-results="validationResults"
         @run-command="(command) => $emit('runCommand', command)"
+        @validate-exercise="
+          (lessonId, exerciseId) => $emit('validateExercise', lessonId, exerciseId)
+        "
       />
-      <LessonVisualizeTab v-else-if="tab === 'visualize'" />
+      <LessonVisualizeTab v-else-if="tab === 'visualize'" :project-id="projectId" />
       <LessonDetailsTab v-else @select-command="(id) => $emit('selectCommand', id)" />
     </div>
   </div>

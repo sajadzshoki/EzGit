@@ -3,9 +3,16 @@
  * touches the generated Prisma client (docs/DATABASE.md §3).
  */
 import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from '../generated/prisma/client.js';
+import {
+  LessonProgressStatus as PrismaProgressStatus,
+  PrismaClient,
+} from '../generated/prisma/client.js';
 
 import type {
+  LearningProfileRecord,
+  LessonProgressRecord,
+  LessonProgressRowStatus,
+  UserLevelRow,
   CreateProjectInput,
   CreateUserInput,
   Database,
@@ -190,4 +197,137 @@ export class PrismaDatabase implements Database {
     const row = await this.#prisma.project.update({ where: { id }, data: input });
     return toProject(row);
   }
+
+  // ── Learning progress (Phase 4) ──────────────────────────────────────
+
+  async upsertLessonProgress(input: {
+    userId: string;
+    projectId: string;
+    lessonId: string;
+    status: LessonProgressRowStatus;
+    completedStepIds: string[];
+    completedExerciseIds: string[];
+  }): Promise<LessonProgressRecord> {
+    const row = await this.#prisma.lessonProgress.upsert({
+      where: {
+        userId_lessonId_projectId: {
+          userId: input.userId,
+          lessonId: input.lessonId,
+          projectId: input.projectId,
+        },
+      },
+      create: {
+        userId: input.userId,
+        projectId: input.projectId,
+        lessonId: input.lessonId,
+        status: toPrismaProgressStatus(input.status),
+        completedStepIds: input.completedStepIds,
+        completedExerciseIds: input.completedExerciseIds,
+      },
+      update: {
+        status: toPrismaProgressStatus(input.status),
+        completedStepIds: input.completedStepIds,
+        completedExerciseIds: input.completedExerciseIds,
+      },
+    });
+    return toLessonProgress(row);
+  }
+
+  async getLessonProgress(
+    userId: string,
+    projectId: string,
+    lessonId: string,
+  ): Promise<LessonProgressRecord | null> {
+    const row = await this.#prisma.lessonProgress.findUnique({
+      where: { userId_lessonId_projectId: { userId, lessonId, projectId } },
+    });
+    return row === null ? null : toLessonProgress(row);
+  }
+
+  async listLessonProgress(userId: string, projectId?: string): Promise<LessonProgressRecord[]> {
+    const rows = await this.#prisma.lessonProgress.findMany({
+      where: { userId, ...(projectId !== undefined ? { projectId } : {}) },
+    });
+    return rows.map(toLessonProgress);
+  }
+
+  async getLearningProfile(userId: string): Promise<LearningProfileRecord | null> {
+    const row = await this.#prisma.learningProfile.findUnique({ where: { userId } });
+    return row === null ? null : toLearningProfile(row);
+  }
+
+  async upsertLearningProfile(
+    userId: string,
+    input: { level: UserLevelRow; currentLessonId?: string | null },
+  ): Promise<LearningProfileRecord> {
+    const row = await this.#prisma.learningProfile.upsert({
+      where: { userId },
+      create: {
+        userId,
+        level: input.level,
+        currentLessonId: input.currentLessonId ?? null,
+      },
+      update: {
+        level: input.level,
+        ...(input.currentLessonId !== undefined ? { currentLessonId: input.currentLessonId } : {}),
+      },
+    });
+    return toLearningProfile(row);
+  }
+}
+
+type PrismaLessonProgressRow = {
+  id: string;
+  userId: string;
+  projectId: string;
+  lessonId: string;
+  status: string;
+  completedStepIds: string[];
+  completedExerciseIds: string[];
+  createdAt: Date;
+  updatedAt: Date;
+};
+
+type PrismaLearningProfileRow = {
+  id: string;
+  userId: string;
+  level: string;
+  currentLessonId: string | null;
+  updatedAt: Date;
+};
+
+function toPrismaProgressStatus(status: LessonProgressRowStatus): PrismaProgressStatus {
+  return status === 'not-started'
+    ? PrismaProgressStatus.not_started
+    : status === 'in-progress'
+      ? PrismaProgressStatus.in_progress
+      : PrismaProgressStatus.completed;
+}
+
+function fromPrismaProgressStatus(status: string): LessonProgressRowStatus {
+  return status.replace('_', '-') as LessonProgressRowStatus;
+}
+
+function toLessonProgress(row: PrismaLessonProgressRow): LessonProgressRecord {
+  return {
+    id: row.id,
+    userId: row.userId,
+    projectId: row.projectId,
+    lessonId: row.lessonId,
+    status: fromPrismaProgressStatus(row.status),
+    completedStepIds: row.completedStepIds,
+    completedExerciseIds: row.completedExerciseIds,
+    createdAt: row.createdAt,
+    updatedAt: row.updatedAt,
+  };
+}
+
+function toLearningProfile(row: PrismaLearningProfileRow): LearningProfileRecord {
+  return {
+    id: row.id,
+    userId: row.userId,
+    level: row.level as UserLevelRow,
+    currentLessonId: row.currentLessonId,
+    updatedAt: row.updatedAt,
+  };
 }

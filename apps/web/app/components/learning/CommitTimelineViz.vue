@@ -4,9 +4,8 @@
  * Renders actual mock repository state from the terminal session: commits are
  * never invented here.
  */
-import type { MockCommit } from '~/utils/mock-git-engine';
 
-defineProps<{ commits: MockCommit[]; label: string }>();
+defineProps<{ commits: Array<{ hash: string; message: string }>; label: string }>();
 </script>
 
 <template>

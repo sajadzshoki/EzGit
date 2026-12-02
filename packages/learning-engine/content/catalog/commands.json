@@ -1,0 +1,1190 @@
+[
+  {
+    "id": "git-status",
+    "name": "git status",
+    "category": "basic",
+    "syntax": "git status [--short|--porcelain]",
+    "summary": {
+      "en": "Show the working tree state.",
+      "fa": "وضعیت فضای کاری را نشان می‌دهد."
+    },
+    "explanation": {
+      "en": "Reports the current branch, staged changes, unstaged modifications, and untracked files. It never modifies anything.",
+      "fa": "شاخه فعلی، تغییرات staged، تغییرات unstaged و فایل‌های جدید را گزارش می‌کند. هرگز چیزی را تغییر نمی‌دهد."
+    },
+    "whenToUse": {
+      "en": "Before and after any change; whenever you feel lost.",
+      "fa": "قبل و بعد از هر تغییری؛ هر وقت حس می‌کنید گم شده‌اید."
+    },
+    "examples": [
+      {
+        "command": "git status",
+        "explanation": {
+          "en": "Full report of the three areas.",
+          "fa": "گزارش کامل سه ناحیه."
+        },
+        "expected": {
+          "en": "On branch main …",
+          "fa": "On branch main …"
+        }
+      },
+      {
+        "command": "git status --short",
+        "explanation": {
+          "en": "Two-column compact form.",
+          "fa": "فرم فشرده دوستونی."
+        },
+        "expected": {
+          "en": " M notes.md",
+          "fa": " M notes.md"
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "Nothing changes — status is read-only.",
+      "fa": "چیزی تغییر نمی‌کند — status فقط‌خواندنی است."
+    },
+    "relatedCommandIds": ["git-add", "git-diff", "git-commit"],
+    "commonErrors": [
+      {
+        "error": "fatal: not a git repository",
+        "fix": {
+          "en": "You are outside a repository — cd into the project folder.",
+          "fa": "خارج از مخزن هستید — به پوشه پروژه بروید."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-status"]
+  },
+  {
+    "id": "git-add",
+    "name": "git add",
+    "category": "basic",
+    "syntax": "git add <path>… | git add .",
+    "summary": {
+      "en": "Stage changes for the next commit.",
+      "fa": "تغییرات را برای کامیت بعدی staged کنید."
+    },
+    "explanation": {
+      "en": "Copies the current content of the given files into the staging area (the draft of the next commit). git add . stages everything under the current directory.",
+      "fa": "محتوای فعلی فایل‌های داده‌شده را در ناحیه staging (پیش‌نویس کامیت بعدی) کپی می‌کند. git add . همه‌چیز زیر پوشه فعلی را staged می‌کند."
+    },
+    "whenToUse": {
+      "en": "When a logical unit of work is complete and ready to commit.",
+      "fa": "وقتی یک واحد منطقی از کار تمام و آماده کامیت است."
+    },
+    "examples": [
+      {
+        "command": "git add notes.md",
+        "explanation": {
+          "en": "Stage one file.",
+          "fa": "یک فایل را staged کنید."
+        },
+        "expected": {
+          "en": "Silent on success.",
+          "fa": "در موفقیت بی‌صدا."
+        }
+      },
+      {
+        "command": "git add .",
+        "explanation": {
+          "en": "Stage all changes recursively.",
+          "fa": "همه تغییرات را بازگشتی staged کنید."
+        },
+        "expected": {
+          "en": "Silent on success.",
+          "fa": "در موفقیت بی‌صدا."
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "Selected files move to \"Changes to be committed\".",
+      "fa": "فایل‌های انتخاب‌شده به «Changes to be committed» می‌روند."
+    },
+    "relatedCommandIds": ["git-status", "git-commit", "git-reset", "git-diff"],
+    "commonErrors": [
+      {
+        "error": "fatal: pathspec 'x' did not match any files",
+        "fix": {
+          "en": "The path does not exist — check spelling with git status.",
+          "fa": "مسیر وجود ندارد — املا را با git status بررسی کنید."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-add"]
+  },
+  {
+    "id": "git-commit",
+    "name": "git commit",
+    "category": "basic",
+    "syntax": "git commit -m \"message\"",
+    "summary": {
+      "en": "Record staged changes as a new snapshot.",
+      "fa": "تغییرات staged را به‌عنوان عکس جدید ثبت کنید."
+    },
+    "explanation": {
+      "en": "Creates a commit from the staging area with your identity, a message, and a parent link. The commit becomes part of the permanent history of the branch.",
+      "fa": "از ناحیه staging با هویت، پیام و پیوند والد یک کامیت می‌سازد. کامیت بخشی از تاریخچه دائمی شاخه می‌شود."
+    },
+    "whenToUse": {
+      "en": "Whenever a logical piece of work is complete.",
+      "fa": "هر وقت یک تکه منطقی از کار تمام شد."
+    },
+    "examples": [
+      {
+        "command": "git commit -m \"Fix login redirect\"",
+        "explanation": {
+          "en": "Commit staged work with a message.",
+          "fa": "کار staged را با پیام کامیت کنید."
+        },
+        "expected": {
+          "en": "[main a1b2c3d] Fix login redirect",
+          "fa": "[main a1b2c3d] Fix login redirect"
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "A new commit appears at the tip of the current branch.",
+      "fa": "کامیت جدیدی در نوک شاخه فعلی ظاهر می‌شود."
+    },
+    "relatedCommandIds": ["git-add", "git-log", "git-status"],
+    "commonErrors": [
+      {
+        "error": "nothing to commit (working tree clean)",
+        "fix": {
+          "en": "Everything is already committed — make a change or stage it first.",
+          "fa": "همه‌چیز قبلاً کامیت شده — تغییری بدهید یا اول staged کنید."
+        }
+      },
+      {
+        "error": "Please tell me who you are",
+        "fix": {
+          "en": "Set git config user.name and user.email.",
+          "fa": "git config user.name و user.email را تنظیم کنید."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-commit"]
+  },
+  {
+    "id": "git-log",
+    "name": "git log",
+    "category": "history",
+    "syntax": "git log [--oneline] [--graph]",
+    "summary": {
+      "en": "Show the commit history.",
+      "fa": "تاریخچه کامیت‌ها را نشان می‌دهد."
+    },
+    "explanation": {
+      "en": "Lists commits reachable from HEAD, newest first, with hash, author, date, and message. Formats and filters make history searchable.",
+      "fa": "کامیت‌های قابل‌دسترس از HEAD را از جدید به قدیم با هش، نویسنده، تاریخ و پیام فهرست می‌کند. فرمت‌ها و فیلترها تاریخچه را قابل جست‌وجو می‌کنند."
+    },
+    "whenToUse": {
+      "en": "When you need the project's story: what changed, when, and by whom.",
+      "fa": "وقتی به داستان پروژه نیاز دارید: چه چیزی، کی و توسط چه کسی تغییر کرده."
+    },
+    "examples": [
+      {
+        "command": "git log --oneline",
+        "explanation": {
+          "en": "One line per commit.",
+          "fa": "یک خط برای هر کامیت."
+        },
+        "expected": {
+          "en": "a1b2c3d Fix login",
+          "fa": "a1b2c3d Fix login"
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "Read-only view of history.",
+      "fa": "نمای فقط‌خواندنی تاریخچه."
+    },
+    "relatedCommandIds": ["git-diff", "git-reflog", "git-commit"],
+    "commonErrors": [
+      {
+        "error": "fatal: your current branch 'main' does not have any commits yet",
+        "fix": {
+          "en": "Commit once first.",
+          "fa": "اول یک بار کامیت کنید."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-log"]
+  },
+  {
+    "id": "git-diff",
+    "name": "git diff",
+    "category": "basic",
+    "syntax": "git diff [--staged]",
+    "summary": {
+      "en": "Show line-level changes between states.",
+      "fa": "تغییرات سطح خط بین وضعیت‌ها را نشان می‌دهد."
+    },
+    "explanation": {
+      "en": "Compares working directory vs. staging (default) or staging vs. last commit (--staged). + lines are additions, - lines removals.",
+      "fa": "فضای کاری در برابر staging (پیش‌فرض) یا staging در برابر آخرین کامیت (--staged) را مقایسه می‌کند. خطوط + افزوده‌اند، - حذف‌شده."
+    },
+    "whenToUse": {
+      "en": "Reviewing exactly what you are about to stage or commit.",
+      "fa": "بررسی دقیق آنچه می‌خواهید staged یا کامیت کنید."
+    },
+    "examples": [
+      {
+        "command": "git diff --staged",
+        "explanation": {
+          "en": "The next commit's content.",
+          "fa": "محتوای کامیت بعدی."
+        },
+        "expected": {
+          "en": "diff --git a/… +added",
+          "fa": "diff --git a/… +added"
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "Read-only.",
+      "fa": "فقط‌خواندنی."
+    },
+    "relatedCommandIds": ["git-status", "git-add", "git-log"],
+    "commonErrors": [
+      {
+        "error": "Empty output while files changed",
+        "fix": {
+          "en": "Changes are staged — use git diff --staged.",
+          "fa": "تغییرات staged شده‌اند — از git diff --staged استفاده کنید."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-diff"]
+  },
+  {
+    "id": "git-config",
+    "name": "git config",
+    "category": "getting-started",
+    "syntax": "git config [--global] <key> <value>",
+    "summary": {
+      "en": "Read and set configuration values.",
+      "fa": "مقادیر پیکربندی را بخوانید و تنظیم کنید."
+    },
+    "explanation": {
+      "en": "Manages Git's three config levels: system, global (per user), and local (per repository). Identity (user.name/user.email), aliases, and editors live here.",
+      "fa": "سه سطح پیکربندی Git را مدیریت می‌کند: system، global (هر کاربر) و local (هر مخزن). هویت (user.name/user.email)، aliasها و ویرایشگرها اینجا هستند."
+    },
+    "whenToUse": {
+      "en": "Setting your identity on a new machine; fixing a wrong author name.",
+      "fa": "تنظیم هویت روی سیستم تازه؛ رفع نام نویسنده اشتباه."
+    },
+    "examples": [
+      {
+        "command": "git config user.name \"Ada\"",
+        "explanation": {
+          "en": "Set the local author name.",
+          "fa": "نام نویسنده محلی را تنظیم کنید."
+        },
+        "expected": {
+          "en": "Silent.",
+          "fa": "بی‌صدا."
+        }
+      },
+      {
+        "command": "git config --list",
+        "explanation": {
+          "en": "Show all settings.",
+          "fa": "همه تنظیمات را نشان دهید."
+        },
+        "expected": {
+          "en": "user.name=Ada …",
+          "fa": "user.name=Ada …"
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "Future commits record the configured identity.",
+      "fa": "کامیت‌های بعدی هویت پیکربندی‌شده را ثبت می‌کنند."
+    },
+    "relatedCommandIds": ["git-commit", "git-init"],
+    "commonErrors": [
+      {
+        "error": "fatal: unable to auto-detect email address",
+        "fix": {
+          "en": "Set user.email: git config user.email \"you@example.com\".",
+          "fa": "user.email را تنظیم کنید: git config user.email «you@example.com»."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-config"]
+  },
+  {
+    "id": "git-init",
+    "name": "git init",
+    "category": "getting-started",
+    "syntax": "git init",
+    "summary": {
+      "en": "Create a new repository in the current folder.",
+      "fa": "در پوشه فعلی مخزن جدید بسازید."
+    },
+    "explanation": {
+      "en": "Creates the hidden .git directory containing all of Git's bookkeeping. Your files are untouched; history starts empty.",
+      "fa": "پوشه مخفی .git را با همه دفترداری Git می‌سازد. فایل‌های شما دست‌نخورده می‌مانند؛ تاریخچه خالی شروع می‌شود."
+    },
+    "whenToUse": {
+      "en": "Starting version control for a brand-new project.",
+      "fa": "شروع کنترل نسخه برای پروژه کاملاً تازه."
+    },
+    "examples": [
+      {
+        "command": "git init",
+        "explanation": {
+          "en": "Initialise here.",
+          "fa": "اینجا مقداردهی کنید."
+        },
+        "expected": {
+          "en": "Initialized empty Git repository in …/.git/",
+          "fa": "Initialized empty Git repository in …/.git/"
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "A .git directory appears; the folder becomes a repository.",
+      "fa": "پوشه‌ای .git ظاهر می‌شود؛ پوشه به مخزن تبدیل می‌شود."
+    },
+    "relatedCommandIds": ["git-status", "git-commit", "git-remote"],
+    "commonErrors": [
+      {
+        "error": "Reinitialized existing Git repository",
+        "fix": {
+          "en": "Harmless — the folder was already a repository.",
+          "fa": "بی‌خطر — پوشه از قبل مخزن بود."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-init"]
+  },
+  {
+    "id": "git-branch",
+    "name": "git branch",
+    "category": "branching",
+    "syntax": "git branch [<name>] [-d <name>]",
+    "summary": {
+      "en": "List, create, or delete branches.",
+      "fa": "شاخه‌ها را فهرست، ایجاد یا حذف کنید."
+    },
+    "explanation": {
+      "en": "Without arguments, lists branches (* marks current). With a name, creates a branch at the current commit. -d deletes a merged branch safely.",
+      "fa": "بدون آرگومان شاخه‌ها را فهرست می‌کند (* شاخه فعلی). با نام، شاخه‌ای در کامیت فعلی می‌سازد. -d شاخه ادغام‌شده را امن حذف می‌کند."
+    },
+    "whenToUse": {
+      "en": "Starting a line of work; surveying what exists.",
+      "fa": "شروع یک خط کاری؛ بررسی آنچه وجود دارد."
+    },
+    "examples": [
+      {
+        "command": "git branch feature",
+        "explanation": {
+          "en": "Create feature at the current commit.",
+          "fa": "شاخه feature را در کامیت فعلی بسازید."
+        },
+        "expected": {
+          "en": "Silent.",
+          "fa": "بی‌صدا."
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "A new pointer exists (creation) or the list changes (delete).",
+      "fa": "اشاره‌گر جدیدی وجود دارد (ساخت) یا فهرست تغییر می‌کند (حذف)."
+    },
+    "relatedCommandIds": ["git-switch", "git-merge", "git-checkout"],
+    "commonErrors": [
+      {
+        "error": "error: branch 'x' not found",
+        "fix": {
+          "en": "List branches with git branch — names are case-sensitive.",
+          "fa": "شاخه‌ها را با git branch فهرست کنید — نام‌ها حساس به حروف‌اند."
+        }
+      },
+      {
+        "error": "error: The branch 'x' is not fully merged",
+        "fix": {
+          "en": "Use -d only after merging, or choose to keep the branch.",
+          "fa": "فقط بعد از ادغام از -d استفاده کنید، یا شاخه را نگه دارید."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-branch"]
+  },
+  {
+    "id": "git-switch",
+    "name": "git switch",
+    "category": "branching",
+    "syntax": "git switch <branch> | git switch -c <new>",
+    "summary": {
+      "en": "Switch to a branch, or create and switch.",
+      "fa": "به شاخه‌ای بروید، یا بسازید و بروید."
+    },
+    "explanation": {
+      "en": "Moves HEAD to the given branch and updates files to match. -c creates the branch first. The modern, unambiguous replacement for checkout's switching role.",
+      "fa": "HEAD را به شاخه داده‌شده منتقل و فایل‌ها را مطابق آن به‌روز می‌کند. -c اول شاخه را می‌سازد. جایگزین مدرن و شفاف نقش جابه‌جایی checkout."
+    },
+    "whenToUse": {
+      "en": "Changing which line of work you are on.",
+      "fa": "تغییر اینکه روی کدام خط کاری هستید."
+    },
+    "examples": [
+      {
+        "command": "git switch -c fix",
+        "explanation": {
+          "en": "Create and switch to fix.",
+          "fa": "شاخه fix را بسازید و بروید."
+        },
+        "expected": {
+          "en": "Switched to a new branch 'fix'",
+          "fa": "Switched to a new branch 'fix'"
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "HEAD and working files now match the target branch.",
+      "fa": "HEAD و فایل‌های کاری اکنون با شاخه هدف یکسان‌اند."
+    },
+    "relatedCommandIds": ["git-branch", "git-checkout", "git-stash"],
+    "commonErrors": [
+      {
+        "error": "error: Your local changes would be overwritten",
+        "fix": {
+          "en": "Commit or stash your changes first.",
+          "fa": "اول تغییراتتان را کامیت یا stash کنید."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-switch"]
+  },
+  {
+    "id": "git-checkout",
+    "name": "git checkout",
+    "category": "branching",
+    "syntax": "git checkout <branch> | git checkout -- <file> | git checkout <commit>",
+    "summary": {
+      "en": "Switch branches, restore files, or visit commits.",
+      "fa": "شاخه عوض کنید، فایل برگردانید یا از کامیت‌ها دیدن کنید."
+    },
+    "explanation": {
+      "en": "The classic multi-purpose command: branch switching (prefer git switch), file restoration (prefer git restore), and commit visiting (detaches HEAD).",
+      "fa": "دستور چندمنظوره کلاسیک: جابه‌جایی شاخه (git switch ترجیح دارد)، بازگردانی فایل (git restore ترجیح دارد) و دیدن کامیت (HEAD را جدا می‌کند)."
+    },
+    "whenToUse": {
+      "en": "Reading older guides; deliberately restoring a file.",
+      "fa": "خواندن راهنماهای قدیمی؛ بازگردانی عمدی فایل."
+    },
+    "examples": [
+      {
+        "command": "git checkout -- notes.md",
+        "explanation": {
+          "en": "Discard uncommitted edits to notes.md.",
+          "fa": "ویرایش‌های کامیت‌نشده notes.md را دور بریزید."
+        },
+        "expected": {
+          "en": "The file returns to its committed state.",
+          "fa": "فایل به وضعیت کامیت‌شده برمی‌گردد."
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "Depends on the form: branch moves, file restored, or HEAD detaches.",
+      "fa": "بسته به فرم: شاخه جابه‌جا می‌شود، فایل برمی‌گردد یا HEAD جدا می‌شود."
+    },
+    "relatedCommandIds": ["git-switch", "git-reset", "git-reflog"],
+    "commonErrors": [
+      {
+        "error": "error: pathspec 'x' did not match",
+        "fix": {
+          "en": "No such branch/file — check names with git branch / git status.",
+          "fa": "شاخه/فایلی با این نام نیست — نام‌ها را با git branch / git status بررسی کنید."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-checkout", "detached-head"],
+    "riskNotes": [
+      {
+        "en": "git checkout -- <file> DISCARDS uncommitted edits with no undo. Commit or stash first.",
+        "fa": "git checkout -- <file> ویرایش‌های کامیت‌نشده را بدون بازگشت دور می‌ریزد. اول کامیت یا stash کنید."
+      }
+    ]
+  },
+  {
+    "id": "git-merge",
+    "name": "git merge",
+    "category": "merging",
+    "syntax": "git merge <branch>",
+    "summary": {
+      "en": "Join another branch into the current one.",
+      "fa": "شاخه دیگری را در شاخه فعلی ادغام کنید."
+    },
+    "explanation": {
+      "en": "Integrates the target branch's commits. Fast-forward when possible; otherwise a merge commit is created, possibly requiring conflict resolution.",
+      "fa": "کامیت‌های شاخه هدف را ادغام می‌کند. در صورت امکان fast-forward؛ وگرنه کامیت ادغام ساخته می‌شود که ممکن است نیاز به حل conflict داشته باشد."
+    },
+    "whenToUse": {
+      "en": "When a feature or fix should join the main line.",
+      "fa": "وقتی قابلیت یا رفعی باید به خط اصلی بپیوندد."
+    },
+    "examples": [
+      {
+        "command": "git merge feature",
+        "explanation": {
+          "en": "Merge feature into the current branch.",
+          "fa": "شاخه feature را در شاخه فعلی ادغام کنید."
+        },
+        "expected": {
+          "en": "Fast-forward / Merge made by the 'ort' strategy",
+          "fa": "Fast-forward / Merge made by the 'ort' strategy"
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "The current branch's history gains the other branch's commits.",
+      "fa": "تاریخچه شاخه فعلی کامیت‌های شاخه دیگر را به دست می‌آورد."
+    },
+    "relatedCommandIds": ["git-branch", "git-switch", "git-rebase"],
+    "commonErrors": [
+      {
+        "error": "CONFLICT (content): Merge conflict in x",
+        "fix": {
+          "en": "Edit the file, remove markers, git add, then commit.",
+          "fa": "فایل را ویرایش کنید، نشانگرها را بردارید، git add و بعد کامیت کنید."
+        }
+      },
+      {
+        "error": "fatal: refusing to merge unrelated histories",
+        "fix": {
+          "en": "Usually means the wrong repository/branch — check git remote -v.",
+          "fa": "معمولاً یعنی مخزن/شاخه اشتباه — git remote -v را بررسی کنید."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-merge", "merge-conflicts"]
+  },
+  {
+    "id": "git-remote",
+    "name": "git remote",
+    "category": "remote",
+    "syntax": "git remote [-v]",
+    "summary": {
+      "en": "Manage named remote repository URLs.",
+      "fa": "URLهای remote مخزن را مدیریت کنید."
+    },
+    "explanation": {
+      "en": "A remote is a named URL of another copy of the repository (origin by convention). List with git remote, inspect with -v.",
+      "fa": "remote یک URL نام‌دار از نسخه دیگر مخزن است (به‌قرارداد origin). با git remote فهرست کنید، با -v بررسی."
+    },
+    "whenToUse": {
+      "en": "Checking where origin points before syncing.",
+      "fa": "بررسی اینکه origin به کجا اشاره دارد قبل از همگام‌سازی."
+    },
+    "examples": [
+      {
+        "command": "git remote -v",
+        "explanation": {
+          "en": "Show URLs.",
+          "fa": "URLها را نشان دهید."
+        },
+        "expected": {
+          "en": "origin  https://github.com/… (fetch)",
+          "fa": "origin  https://github.com/… (fetch)"
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "Read-only listing (unless adding/removing).",
+      "fa": "فهرست فقط‌خواندنی (مگر افزودن/حذف)."
+    },
+    "relatedCommandIds": ["git-fetch", "git-pull", "git-push"],
+    "commonErrors": [
+      {
+        "error": "fatal: No configured remote destination",
+        "fix": {
+          "en": "Add one: git remote add origin <url>.",
+          "fa": "یکی اضافه کنید: git remote add origin <url>."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-remote"]
+  },
+  {
+    "id": "git-fetch",
+    "name": "git fetch",
+    "category": "remote",
+    "syntax": "git fetch [remote]",
+    "summary": {
+      "en": "Download remote history without integrating.",
+      "fa": "تاریخچه remote را بدون ادغام دانلود کنید."
+    },
+    "explanation": {
+      "en": "Contacts the remote and stores new commits/branches in remote-tracking refs (origin/main). Your files and branch do not change — fetch is always safe.",
+      "fa": "با remote تماس می‌گیرد و کامیت/شاخه‌های جدید را در refهای پیگیری (origin/main) ذخیره می‌کند. فایل‌ها و شاخه شما تغییر نمی‌کنند — fetch همیشه امن است."
+    },
+    "whenToUse": {
+      "en": "Reviewing remote changes before touching your work.",
+      "fa": "بررسی تغییرات remote قبل از دست‌زدن به کارتان."
+    },
+    "examples": [
+      {
+        "command": "git fetch origin",
+        "explanation": {
+          "en": "Download new remote data.",
+          "fa": "داده جدید remote را دانلود کنید."
+        },
+        "expected": {
+          "en": "From github.com/…  abc..def main -> origin/main",
+          "fa": "From github.com/…  abc..def main -> origin/main"
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "Remote-tracking refs update; nothing local changes.",
+      "fa": "refهای پیگیری remote به‌روز می‌شوند؛ چیزی محلی تغییر نمی‌کند."
+    },
+    "relatedCommandIds": ["git-pull", "git-push", "git-remote"],
+    "commonErrors": [
+      {
+        "error": "fatal: could not read Username",
+        "fix": {
+          "en": "Credentials are missing — reconnect GitHub in EZgit.",
+          "fa": "اعتبارنامه موجود نیست — در EZgit دوباره GitHub را متصل کنید."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-fetch"]
+  },
+  {
+    "id": "git-pull",
+    "name": "git pull",
+    "category": "remote",
+    "syntax": "git pull [remote] [branch]",
+    "summary": {
+      "en": "Fetch and integrate remote changes.",
+      "fa": "تغییرات remote را دانلود و ادغام کنید."
+    },
+    "explanation": {
+      "en": "git pull = fetch + merge (or rebase with --rebase). Brings the remote branch's new commits into your current branch.",
+      "fa": "git pull = fetch + merge (یا rebase با --rebase). کامیت‌های جدید شاخه remote را در شاخه فعلی‌تان می‌آورد."
+    },
+    "whenToUse": {
+      "en": "Catching up with the team at the start of a session.",
+      "fa": "همراه‌شدن با تیم در شروع جلسه."
+    },
+    "examples": [
+      {
+        "command": "git pull",
+        "explanation": {
+          "en": "Integrate tracking branch updates.",
+          "fa": "به‌روزرسانی‌های شاخه پیگیری را ادغام کنید."
+        },
+        "expected": {
+          "en": "Updating abc..def (fast-forward)",
+          "fa": "Updating abc..def (fast-forward)"
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "Your branch advances to include remote commits.",
+      "fa": "شاخه شما جلو می‌رود و کامیت‌های remote را شامل می‌شود."
+    },
+    "relatedCommandIds": ["git-fetch", "git-push", "git-stash"],
+    "commonErrors": [
+      {
+        "error": "error: Your local changes would be overwritten by merge",
+        "fix": {
+          "en": "Commit or stash, then pull.",
+          "fa": "کامیت یا stash کنید، بعد pull."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-pull"]
+  },
+  {
+    "id": "git-push",
+    "name": "git push",
+    "category": "remote",
+    "syntax": "git push [remote] [branch]",
+    "summary": {
+      "en": "Upload local commits to the remote.",
+      "fa": "کامیت‌های محلی را به remote بفرستید."
+    },
+    "explanation": {
+      "en": "Updates the remote branch with your local commits. Rejected when not a fast-forward — pull first. Force-push rewrites remote history.",
+      "fa": "شاخه remote را با کامیت‌های محلی شما به‌روز می‌کند. وقتی fast-forward نباشد رد می‌شود — اول pull کنید. force-push تاریخچه remote را بازنویسی می‌کند."
+    },
+    "whenToUse": {
+      "en": "Publishing finished work or backing it up.",
+      "fa": "انتشار کار تمام‌شده یا پشتیبان‌گیری از آن."
+    },
+    "examples": [
+      {
+        "command": "git push origin main",
+        "explanation": {
+          "en": "Publish main.",
+          "fa": "شاخه main را منتشر کنید."
+        },
+        "expected": {
+          "en": "main -> main (fast-forward)",
+          "fa": "main -> main (fast-forward)"
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "The remote branch now points at your commit.",
+      "fa": "شاخه remote اکنون به کامیت شما اشاره می‌کند."
+    },
+    "relatedCommandIds": ["git-pull", "git-fetch", "git-remote"],
+    "commonErrors": [
+      {
+        "error": "! [rejected] non-fast-forward",
+        "fix": {
+          "en": "Someone pushed first — git pull, resolve, push again.",
+          "fa": "کسی زودتر push کرده — git pull کنید، حل کنید، دوباره push کنید."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-push"],
+    "riskNotes": [
+      {
+        "en": "Never force-push shared branches — it rewrites others' history. EZgit blocks force-push in learning sandboxes.",
+        "fa": "هرگز شاخه‌های مشترک را force-push نکنید — تاریخچه دیگران را بازنویسی می‌کند. EZgit در محیط‌های آموزشی force-push را مسدود می‌کند."
+      }
+    ]
+  },
+  {
+    "id": "git-stash",
+    "name": "git stash",
+    "category": "undoing-changes",
+    "syntax": "git stash [pop|apply|list]",
+    "summary": {
+      "en": "Shelve uncommitted changes temporarily.",
+      "fa": "تغییرات کامیت‌نشده را موقتاً کنار بگذارید."
+    },
+    "explanation": {
+      "en": "Saves staged and unstaged changes on a stack and cleans the working tree. pop restores and removes; apply restores but keeps.",
+      "fa": "تغییرات staged و unstaged را روی پشته ذخیره و درخت را تمیز می‌کند. pop بازمی‌گرداند و حذف می‌کند؛ apply بازمی‌گرداند و نگه می‌دارد."
+    },
+    "whenToUse": {
+      "en": "Switching tasks with unfinished work in the tree.",
+      "fa": "جابه‌جایی کار با کار ناتمام در درخت."
+    },
+    "examples": [
+      {
+        "command": "git stash pop",
+        "explanation": {
+          "en": "Restore the newest stash.",
+          "fa": "جدیدترین stash را بازگردانید."
+        },
+        "expected": {
+          "en": "Dropped refs/stash@{0}",
+          "fa": "Dropped refs/stash@{0}"
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "The working tree becomes clean (stash) or regains changes (pop).",
+      "fa": "درخت تمیز می‌شود (stash) یا تغییرات را بازمی‌یابد (pop)."
+    },
+    "relatedCommandIds": ["git-switch", "git-status", "git-reset"],
+    "commonErrors": [
+      {
+        "error": "error: could not restore untracked files from stash",
+        "fix": {
+          "en": "Apply with care or commit untracked files first.",
+          "fa": "با احتیاط apply کنید یا اول فایل‌های جدید را کامیت کنید."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-stash"]
+  },
+  {
+    "id": "git-reset",
+    "name": "git reset",
+    "category": "undoing-changes",
+    "syntax": "git reset [--soft|--mixed|--hard] [<commit>]",
+    "summary": {
+      "en": "Move the branch pointer — and optionally unstage or discard.",
+      "fa": "اشاره‌گر شاخه را جابه‌جا کنید — و در صورت نیاز unstaged یا دور بریزید."
+    },
+    "explanation": {
+      "en": "--soft keeps everything staged; --mixed (default) unstages but keeps edits; --hard matches the commit exactly, DISCARDING all uncommitted work.",
+      "fa": "--soft همه‌چیز را staged نگه می‌دارد؛ --mixed (پیش‌فرض) unstaged می‌کند اما ویرایش‌ها را نگه می‌دارد؛ --hard دقیقاً با کامیت یکسان می‌شود و همه کار کامیت‌نشده را دور می‌ریزد."
+    },
+    "whenToUse": {
+      "en": "Unstaging files; reshaping the last commits; recovering to a known state.",
+      "fa": "unstaged کردن فایل‌ها؛ شکل‌دهی مجدد کامیت‌های آخر؛ بازیابی به وضعیت شناخته‌شده."
+    },
+    "examples": [
+      {
+        "command": "git reset --soft HEAD~1",
+        "explanation": {
+          "en": "Undo last commit, keep changes staged.",
+          "fa": "آخرین کامیت را برگردانید، تغییرات staged بمانند."
+        },
+        "expected": {
+          "en": "Silent.",
+          "fa": "بی‌صدا."
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "The branch moves back; staging/working tree depend on the mode.",
+      "fa": "شاخه به عقب برمی‌گردد؛ staging/درخت بسته به حالت."
+    },
+    "relatedCommandIds": ["git-revert", "git-reflog", "git-add"],
+    "commonErrors": [
+      {
+        "error": "fatal: ambiguous argument 'HEAD~1'",
+        "fix": {
+          "en": "You are on the first commit — there is nothing before it.",
+          "fa": "روی اولین کامیت هستید — قبل از آن چیزی نیست."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-reset"],
+    "riskNotes": [
+      {
+        "en": "--hard permanently discards uncommitted changes (reflog only recovers commits).",
+        "fa": "--hard تغییرات کامیت‌نشده را برای همیشه دور می‌ریزد (فقط reflog کامیت‌ها را بازیابی می‌کند)."
+      }
+    ]
+  },
+  {
+    "id": "git-revert",
+    "name": "git revert",
+    "category": "undoing-changes",
+    "syntax": "git revert <commit>",
+    "summary": {
+      "en": "Undo a commit by adding its inverse.",
+      "fa": "کامیتی را با افزودن وارونه‌اش برگردانید."
+    },
+    "explanation": {
+      "en": "Creates a new commit that reverses the target's change. History keeps both the mistake and the fix — safe for shared/pushed work.",
+      "fa": "کامیت جدیدی می‌سازد که تغییر هدف را معکوس می‌کند. تاریخچه هم اشتباه و هم رفع را نگه می‌دارد — برای کار مشترک/push‌شده امن است."
+    },
+    "whenToUse": {
+      "en": "Undoing a pushed commit.",
+      "fa": "برگرداندن کامیت push‌شده."
+    },
+    "examples": [
+      {
+        "command": "git revert a1b2c3d",
+        "explanation": {
+          "en": "Revert that commit.",
+          "fa": "آن کامیت را برگردانید."
+        },
+        "expected": {
+          "en": "[main] Revert \"…\"",
+          "fa": "[main] Revert \"…\""
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "A new reversing commit appears.",
+      "fa": "کامیت معکوس‌کننده جدیدی ظاهر می‌شود."
+    },
+    "relatedCommandIds": ["git-reset", "git-log", "git-cherry-pick"],
+    "commonErrors": [
+      {
+        "error": "error: could not apply a1b2c3d (conflict)",
+        "fix": {
+          "en": "Resolve the conflict, git add, git revert --continue.",
+          "fa": "conflict را حل کنید، git add و git revert --continue."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-revert"]
+  },
+  {
+    "id": "git-rebase",
+    "name": "git rebase",
+    "category": "advanced",
+    "syntax": "git rebase <base>",
+    "summary": {
+      "en": "Replay commits on a new base.",
+      "fa": "کامیت‌ها را روی پایه جدید بازپخش کنید."
+    },
+    "explanation": {
+      "en": "Moves your commits to the tip of another commit, creating a linear history with NEW hashes. Conflicts pause for resolution (--continue/--abort).",
+      "fa": "کامیت‌های شما را به نوک کامیت دیگری منتقل و تاریخچه خطی با هش‌های جدید می‌سازد. conflictها برای حل متوقف می‌شوند (--continue/--abort)."
+    },
+    "whenToUse": {
+      "en": "Refreshing your own feature branch before merging.",
+      "fa": "به‌روزرسانی شاخه قابلیت خودتان قبل از ادغام."
+    },
+    "examples": [
+      {
+        "command": "git rebase main",
+        "explanation": {
+          "en": "Replay onto main.",
+          "fa": "روی main بازپخش کنید."
+        },
+        "expected": {
+          "en": "Successfully rebased and updated.",
+          "fa": "Successfully rebased and updated."
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "The branch's commits are replaced by rebased copies.",
+      "fa": "کامیت‌های شاخه با نسخه‌های بازپخش‌شده جایگزین می‌شوند."
+    },
+    "relatedCommandIds": ["git-merge", "git-reflog", "git-reset"],
+    "commonErrors": [
+      {
+        "error": "CONFLICT (content): Merge conflict in x",
+        "fix": {
+          "en": "Resolve, git add, git rebase --continue.",
+          "fa": "حل کنید، git add و git rebase --continue."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-rebase"],
+    "riskNotes": [
+      {
+        "en": "Never rebase commits others have built on — it rewrites their history.",
+        "fa": "هرگز کامیت‌هایی که دیگران رویشان ساخته‌اند را rebase نکنید — تاریخچه آن‌ها را بازنویسی می‌کند."
+      }
+    ]
+  },
+  {
+    "id": "git-cherry-pick",
+    "name": "git cherry-pick",
+    "category": "advanced",
+    "syntax": "git cherry-pick <commit>",
+    "summary": {
+      "en": "Copy one commit onto the current branch.",
+      "fa": "یک کامیت را روی شاخه فعلی کپی کنید."
+    },
+    "explanation": {
+      "en": "Applies the change of a specific commit as a NEW commit here; the original remains. Useful for single fixes across branches.",
+      "fa": "تغییر یک کامیت مشخص را به‌عنوان کامیت جدید اینجا اعمال می‌کند؛ اصلی می‌ماند. مفید برای رفع‌های تکی بین شاخه‌ها."
+    },
+    "whenToUse": {
+      "en": "Porting one fix to another branch.",
+      "fa": "انتقال یک رفع به شاخه دیگر."
+    },
+    "examples": [
+      {
+        "command": "git cherry-pick a1b2c3d",
+        "explanation": {
+          "en": "Copy that fix here.",
+          "fa": "آن رفع را اینجا کپی کنید."
+        },
+        "expected": {
+          "en": "[branch] Fix typo (1 file changed)",
+          "fa": "[branch] Fix typo (1 file changed)"
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "A duplicate of the change lands as a new commit.",
+      "fa": "نسخه‌ای تکراری از تغییر به‌عنوان کامیت جدید می‌نشیند."
+    },
+    "relatedCommandIds": ["git-rebase", "git-merge", "git-log"],
+    "commonErrors": [
+      {
+        "error": "error: could not apply a1b2c3d",
+        "fix": {
+          "en": "Conflict — resolve, git add, git cherry-pick --continue.",
+          "fa": "conflict — حل کنید، git add و git cherry-pick --continue."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-cherry-pick"],
+    "riskNotes": [
+      {
+        "en": "Cherry-picking repeatedly duplicates commits — prefer merge for whole features.",
+        "fa": "cherry-pick مکرر کامیت‌ها را تکراری می‌کند — برای قابلیت‌های کامل merge ترجیح دارد."
+      }
+    ]
+  },
+  {
+    "id": "git-reflog",
+    "name": "git reflog",
+    "category": "history",
+    "syntax": "git reflog",
+    "summary": {
+      "en": "Show where HEAD has been.",
+      "fa": "نشان دهید HEAD کجا بوده است."
+    },
+    "explanation": {
+      "en": "Lists every recorded movement of HEAD and local refs — commits, resets, switches, rebases — with recoverable hashes. Local-only; expires (~90 days).",
+      "fa": "هر جابه‌جایی ثبت‌شده HEAD و refهای محلی را با هش‌های قابل‌بازیابی فهرست می‌کند — کامیت‌ها، resetها، جابه‌جایی‌ها، rebaseها. فقط محلی؛ منقضی می‌شود (~۹۰ روز)."
+    },
+    "whenToUse": {
+      "en": "Recovering \"lost\" commits after reset/rebase/deleted branch.",
+      "fa": "بازیابی کامیت‌های «گم‌شده» بعد از reset/rebase/شاخه حذف‌شده."
+    },
+    "examples": [
+      {
+        "command": "git reflog",
+        "explanation": {
+          "en": "Show the movement timeline.",
+          "fa": "خط زمانی جابه‌جایی را نشان دهید."
+        },
+        "expected": {
+          "en": "d4e5f6a HEAD@{1}: commit: …",
+          "fa": "d4e5f6a HEAD@{1}: commit: …"
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "Read-only.",
+      "fa": "فقط‌خواندنی."
+    },
+    "relatedCommandIds": ["git-reset", "git-log", "git-checkout"],
+    "commonErrors": [
+      {
+        "error": "fatal: git reflog: bad revision",
+        "fix": {
+          "en": "Run it inside a repository with at least one commit.",
+          "fa": "آن را داخل مخزنی با دست‌کم یک کامیت اجرا کنید."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-reflog", "detached-head"]
+  },
+  {
+    "id": "git-bisect",
+    "name": "git bisect",
+    "category": "advanced",
+    "syntax": "git bisect start|bad|good|reset",
+    "summary": {
+      "en": "Find the offending commit by binary search.",
+      "fa": "کامیت مقصر را با جست‌وجوی دودویی پیدا کنید."
+    },
+    "explanation": {
+      "en": "Marks the current state bad and an older commit good, then repeatedly checks out midpoints until the first bad commit is identified.",
+      "fa": "وضعیت فعلی را bad و کامیت قدیمی‌تر را good علامت می‌زند، سپس مکرراً نقطه میانی را بررسی می‌کند تا اولین کامیت بد پیدا شود."
+    },
+    "whenToUse": {
+      "en": "A regression appeared somewhere in history.",
+      "fa": "جایی در تاریخچه regression ظاهر شده."
+    },
+    "examples": [
+      {
+        "command": "git bisect good v1.0",
+        "explanation": {
+          "en": "Mark v1.0 as working.",
+          "fa": "نسخه v1.0 را سالم علامت بزنید."
+        },
+        "expected": {
+          "en": "Bisecting: N revisions left…",
+          "fa": "Bisecting: N revisions left…"
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "HEAD visits midpoint commits until reset.",
+      "fa": "HEAD تا reset از کامیت‌های نقطه میانی دیدن می‌کند."
+    },
+    "relatedCommandIds": ["git-log", "git-reflog"],
+    "commonErrors": [
+      {
+        "error": "fatal: 'bad' is not a valid commit",
+        "fix": {
+          "en": "Start a session first: git bisect start.",
+          "fa": "اول جلسه را شروع کنید: git bisect start."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-bisect"]
+  },
+  {
+    "id": "git-tag",
+    "name": "git tag",
+    "category": "advanced",
+    "syntax": "git tag [<name>] | git tag -a <name> -m \"msg\"",
+    "summary": {
+      "en": "Name a commit permanently.",
+      "fa": "یک کامیت را برای همیشه نام‌گذاری کنید."
+    },
+    "explanation": {
+      "en": "Creates a named pointer to a commit. Annotated tags (-a) store a message and are the standard for releases; lightweight tags are plain pointers.",
+      "fa": "اشاره‌گر نام‌داری به کامیت می‌سازد. tagهای توضیح‌دار (-a) پیام ذخیره می‌کنند و استاندارد انتشارها هستند؛ tagهای سبک اشاره‌گرهای ساده‌اند."
+    },
+    "whenToUse": {
+      "en": "Marking releases and milestones.",
+      "fa": "علامت‌زدن انتشارها و نقاط عطف."
+    },
+    "examples": [
+      {
+        "command": "git tag -a v1.0 -m \"Release 1.0\"",
+        "explanation": {
+          "en": "Annotated release tag.",
+          "fa": "tag انتشار توضیح‌دار."
+        },
+        "expected": {
+          "en": "Silent.",
+          "fa": "بی‌صدا."
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "The tag resolves to the commit forever.",
+      "fa": "tag برای همیشه به کامیت resolve می‌شود."
+    },
+    "relatedCommandIds": ["git-log", "git-branch", "git-push"],
+    "commonErrors": [
+      {
+        "error": "fatal: tag 'v1.0' already exists",
+        "fix": {
+          "en": "Choose a new name; tags must be unique.",
+          "fa": "نام تازه‌ای انتخاب کنید؛ tagها باید یکتا باشند."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-tag"]
+  },
+  {
+    "id": "git-worktree",
+    "name": "git worktree",
+    "category": "advanced",
+    "syntax": "git worktree add <path> <branch>",
+    "summary": {
+      "en": "Check out an additional working directory.",
+      "fa": "یک فضای کاری اضافی بردارید."
+    },
+    "explanation": {
+      "en": "Links a new folder to the same repository at a different branch. Objects and refs are shared; files and HEAD are separate.",
+      "fa": "پوشه جدیدی را به همان مخزن در شاخه‌ای متفاوت پیوند می‌دهد. اشیاء و refها مشترک‌اند؛ فایل‌ها و HEAD جدا هستند."
+    },
+    "whenToUse": {
+      "en": "Working on two branches at once without stashing.",
+      "fa": "کار روی دو شاخه هم‌زمان بدون stash."
+    },
+    "examples": [
+      {
+        "command": "git worktree add ../review review-branch",
+        "explanation": {
+          "en": "Check out review-branch beside the main folder.",
+          "fa": "شاخه review-branch را کنار پوشه اصلی بردارید."
+        },
+        "expected": {
+          "en": "Preparing worktree …",
+          "fa": "Preparing worktree …"
+        }
+      }
+    ],
+    "expectedEffect": {
+      "en": "A new folder holds a checked-out branch.",
+      "fa": "پوشه جدیدی شاخه برداشته‌شده را نگه می‌دارد."
+    },
+    "relatedCommandIds": ["git-branch", "git-switch", "git-stash"],
+    "commonErrors": [
+      {
+        "error": "fatal: 'x' is already checked out",
+        "fix": {
+          "en": "A branch is checked out in one worktree at a time.",
+          "fa": "هر شاخه در هر لحظه در یک worktree برداشته می‌شود."
+        }
+      }
+    ],
+    "relatedLessonIds": ["git-worktree"]
+  }
+]

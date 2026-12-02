@@ -55,6 +55,7 @@ export const DEFAULT_LIMITS: SessionLimits = {
 
 const COMMAND_TIMEOUT_MS = 60_000;
 const RING_BUFFER_BYTES = 64 * 1024;
+const OUTPUT_CAPTURE_BYTES = 256 * 1024;
 const NETWORK_SUBCOMMANDS = new Set(['fetch', 'pull', 'push']);
 
 export class SessionPolicyError extends Error {
@@ -252,11 +253,19 @@ export class SessionManager {
 
     try {
       const needsCredential = NETWORK_SUBCOMMANDS.has(request.args[0] ?? '');
+      // Output capture for server-side consumers (validation, visualizations).
+      let capturedStdout = '';
+      let capturedStderr = '';
       const result = await session.sandbox.execGit(request.args, {
         timeoutMs: Math.min(request.timeoutMs ?? COMMAND_TIMEOUT_MS, COMMAND_TIMEOUT_MS),
         credential: needsCredential ? session.credential : null,
         onOutput: (stream, data) => {
           session.ring.push(data);
+          if (stream === 'stdout' && capturedStdout.length < OUTPUT_CAPTURE_BYTES) {
+            capturedStdout += data;
+          } else if (stream === 'stderr' && capturedStderr.length < OUTPUT_CAPTURE_BYTES) {
+            capturedStderr += data;
+          }
           this.#emit(session, { type: 'output', sessionId, stream, data });
         },
       });
@@ -264,6 +273,10 @@ export class SessionManager {
         commandId,
         exitCode: result.exitCode,
         durationMs: result.durationMs || Date.now() - started,
+        output: {
+          stdout: capturedStdout.slice(0, OUTPUT_CAPTURE_BYTES),
+          stderr: capturedStderr.slice(0, OUTPUT_CAPTURE_BYTES),
+        },
       };
       this.#emit(session, {
         type: 'exit',

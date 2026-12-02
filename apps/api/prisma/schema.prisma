@@ -32,6 +32,8 @@ model User {
   workspace        Workspace?
 
   @@map("users")
+  lessonProgress    LessonProgress[]
+  learningProfile   LearningProfile?
 }
 
 /// Server-side sessions. Only the SHA-256 hash of the cookie token is stored;
@@ -121,6 +123,48 @@ model Project {
   @@unique([workspaceId, name])
   @@index([workspaceId, status])
   @@map("projects")
+  lessonProgress    LessonProgress[]
+}
+
+/// Per-user, per-lesson, per-project learning progress (Phase 4,
+/// docs/DATABASE.md §2/§6). Exercise completion lives here too — progress is
+/// independent of terminal session state.
+model LessonProgress {
+  id                    String               @id @default(uuid()) @db.Uuid
+  userId                String               @db.Uuid
+  user                  User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId             String               @db.Uuid
+  project               Project              @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  /// Content-catalog lesson id (`@ezgit/learning-engine`).
+  lessonId              String
+  status                LessonProgressStatus @default(not_started)
+  completedStepIds      String[]             @default([])
+  completedExerciseIds  String[]             @default([])
+  createdAt             DateTime             @default(now()) @db.Timestamptz
+  updatedAt             DateTime             @updatedAt @db.Timestamptz
+
+  @@unique([userId, lessonId, projectId])
+  @@index([userId, status])
+  @@map("lesson_progress")
+}
+
+/// Learning profile — level choice + resume position (task §2, §9). Created
+/// on onboarding (level selection); its absence marks a first-time user.
+model LearningProfile {
+  id              String   @id @default(uuid()) @db.Uuid
+  userId          String   @unique @db.Uuid
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  level           UserLevel
+  currentLessonId String?
+  updatedAt       DateTime @updatedAt @db.Timestamptz
+
+  @@map("learning_profiles")
+}
+
+enum LessonProgressStatus {
+  not_started
+  in_progress
+  completed
 }
 
 enum UserLevel {

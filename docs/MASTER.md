@@ -1,7 +1,7 @@
 # EZgit — Master Document
 
 **Product:** EZgit (Easy Git) — learn Git by doing.
-**Status:** Phase 3 (Git Execution Engine) implemented — awaiting approval before Phase 4.
+**Status:** Phase 4 (Git Learning System) implemented — awaiting approval before Phase 5.
 **Audience of this doc:** developers and AI agents working on the codebase.
 
 `MASTER.md` is the entry point of the documentation set. Read it before
@@ -53,7 +53,7 @@ ezgit/
 ├── packages/
 │   ├── shared-types/         # Cross-module contracts: domain, API, errors
 │   ├── git-core/             # Git execution engine contracts (UI-independent)
-│   ├── learning-engine/      # Learning content schema + future content pipeline
+│   ├── learning-engine/      # Learning content schema, catalog + validation engine
 │   ├── ui/                   # Design system: semantic tokens (light/dark, RTL)
 │   └── config/               # Shared tsconfig presets and tooling config
 ├── infrastructure/           # Docker/compose assets (Phase 3/5)
@@ -116,13 +116,13 @@ repository content; the execution worker owns only ephemeral sandbox state.**
 
 ## 8. Phase status
 
-| Phase | Name                        | Status      |
-| ----- | --------------------------- | ----------- |
-| 0     | Product Foundation          | ✅ Complete |
-| 1     | UI & Design System          | ✅ Complete |
-| 2     | Authentication & GitHub     | ✅ Complete |
-| 3     | Git Execution Engine        | ✅ Complete |
-| 4     | Git Learning System         | Not started |
-| 5     | Stabilization & MVP Release | Not started |
+| Phase | Name                        | Status                              |
+| ----- | --------------------------- | ----------------------------------- |
+| 0     | Product Foundation          | ✅ Complete                         |
+| 1     | UI & Design System          | ✅ Complete                         |
+| 2     | Authentication & GitHub     | ✅ Complete                         |
+| 3     | Git Execution Engine        | ✅ Complete                         |
+| 4     | Git Learning System         | ✅ Implemented (LEARNING-SYSTEM.md) |
+| 5     | Stabilization & MVP Release | Not started                         |
 
 Details and open decisions: [ROADMAP.md](ROADMAP.md).

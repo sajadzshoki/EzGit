@@ -87,27 +87,39 @@ only active sandbox sessions.
 Phase 2 endpoint map (`apps/api`, all JSON under the `ApiResult<T>` envelope;
 redirect endpoints excluded):
 
-| Endpoint                                 | Auth          | Purpose                              |
-| ---------------------------------------- | ------------- | ------------------------------------ |
-| `GET /api/v1/health`                     | public        | Liveness                             |
-| `GET /api/v1/auth/session`               | public        | Session probe (always 200)           |
-| `GET /api/v1/auth/github/start`          | public        | Begin GitHub authorization           |
-| `GET /api/v1/auth/github/callback`       | public        | OAuth callback → session cookie      |
-| `POST /api/v1/auth/logout`               | session       | Sign out                             |
-| `POST /api/v1/auth/dev-login`            | dev-only flag | Local sign-in without GitHub         |
-| `GET/DELETE /api/v1/github/connection`   | session       | Connection info / disconnect         |
-| `GET/POST /api/v1/projects`              | session       | List / create `tutorial-N`           |
-| `GET /api/v1/projects/:id`               | session       | Project detail                       |
-| `POST /api/v1/projects/:id/activate`     | session       | Set active project                   |
-| `GET /api/v1/projects/:id/status`        | session       | Live repository status + permissions |
-| `DELETE /api/v1/projects/:id`            | session       | Permission-gated repo deletion       |
-| `GET/PATCH /api/v1/users/me/preferences` | session       | User preferences                     |
+| Endpoint                                                   | Auth          | Purpose                                          |
+| ---------------------------------------------------------- | ------------- | ------------------------------------------------ |
+| `GET /api/v1/health`                                       | public        | Liveness                                         |
+| `GET /api/v1/auth/session`                                 | public        | Session probe (always 200)                       |
+| `GET /api/v1/auth/github/start`                            | public        | Begin GitHub authorization                       |
+| `GET /api/v1/auth/github/callback`                         | public        | OAuth callback → session cookie                  |
+| `POST /api/v1/auth/logout`                                 | session       | Sign out                                         |
+| `POST /api/v1/auth/dev-login`                              | dev-only flag | Local sign-in without GitHub                     |
+| `GET/DELETE /api/v1/github/connection`                     | session       | Connection info / disconnect                     |
+| `GET/POST /api/v1/projects`                                | session       | List / create `tutorial-N`                       |
+| `GET /api/v1/projects/:id`                                 | session       | Project detail                                   |
+| `POST /api/v1/projects/:id/activate`                       | session       | Set active project                               |
+| `GET /api/v1/projects/:id/status`                          | session       | Live repository status + permissions             |
+| `DELETE /api/v1/projects/:id`                              | session       | Permission-gated repo deletion                   |
+| `GET/PATCH /api/v1/users/me/preferences`                   | session       | User preferences                                 |
+| `POST /api/v1/projects/:id/execution/commands`             | session       | Run a git command in the sandbox                 |
+| `POST /api/v1/projects/:id/execution/reset`                | session       | Reset workspace / repository                     |
+| `GET  /api/v1/projects/:id/execution/files`                | session       | File list (`.git`/`.pristine` hidden)            |
+| `GET  /api/v1/projects/:id/execution/files/preview`        | session       | File preview (secrets blocked)                   |
+| `GET  /api/v1/learning/profile`                            | session       | Progress summary (+ null profile pre-onboarding) |
+| `POST /api/v1/learning/profile`                            | session       | Set / change experience level                    |
+| `POST /api/v1/learning/lessons/:id/select`                 | session       | Resume position                                  |
+| `POST /api/v1/learning/lessons/:id/steps/:stepId`          | session       | Persist step completion                          |
+| `POST /api/v1/learning/lessons/:id/exercises/:id/validate` | session       | Validate against real repo state                 |
+| `GET  /api/v1/learning/projects/:id/state`                 | session       | Repo snapshot for visualizations                 |
 
 API modules (`apps/api/src`): `config` (zod-validated env), `db` (Database
 port + Prisma adapter), `auth` (sessions, OAuth, guard), `users`, `github`
 (client, TokenVault, connection lifecycle), `projects` (sequence, deletion
-policy), `common` (envelope, error filter, CSRF origin guard). DI uses explicit
-tokens (no decorator metadata) so every TS transform works identically.
+policy), `execution` (worker orchestration, WS events, file API), `learning`
+(progress, onboarding, repository-state validation), `common` (envelope, error
+filter, CSRF origin guard). DI uses explicit tokens (no decorator metadata) so
+every TS transform works identically.
 
 ### 4.2 API ↔ Execution worker (private)
 

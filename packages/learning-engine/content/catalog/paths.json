@@ -1,0 +1,76 @@
+[
+  {
+    "id": "beginner-path",
+    "level": "beginner",
+    "title": {
+      "en": "Git from zero",
+      "fa": "Git از صفر"
+    },
+    "description": {
+      "en": "Start here if Git is new to you: what it is, how repositories work, and the everyday commands that save your work.",
+      "fa": "اگر Git برایتان تازه است از اینجا شروع کنید: Git چیست، مخزن چگونه کار می‌کند و دستورهای روزمره‌ای که کارتان را نجات می‌دهند."
+    },
+    "lessonIds": [
+      "what-is-git",
+      "what-is-a-repository",
+      "git-version",
+      "git-config",
+      "git-init",
+      "git-status",
+      "git-add",
+      "git-commit",
+      "git-log",
+      "git-diff"
+    ]
+  },
+  {
+    "id": "intermediate-path",
+    "level": "intermediate",
+    "title": {
+      "en": "Branches & collaboration",
+      "fa": "شاخه‌ها و همکاری"
+    },
+    "description": {
+      "en": "Work with branches, merge work safely, and sync with GitHub: branch, switch, merge, conflicts, remote, fetch, pull, push, stash.",
+      "fa": "با شاخه‌ها کار کنید، ادغام امن انجام دهید و با GitHub همگام بمانید: branch، switch، merge، conflictها، remote، fetch، pull، push، stash."
+    },
+    "lessonIds": [
+      "branch-concepts",
+      "git-branch",
+      "git-switch",
+      "git-checkout",
+      "git-merge",
+      "merge-conflicts",
+      "git-remote",
+      "git-fetch",
+      "git-pull",
+      "git-push",
+      "git-stash"
+    ]
+  },
+  {
+    "id": "advanced-path",
+    "level": "advanced",
+    "title": {
+      "en": "Mastery & internals",
+      "fa": "تسلط و مبانی داخلی"
+    },
+    "description": {
+      "en": "Understand how Git really works and master recovery: internals, HEAD, detached HEAD, rebase, cherry-pick, reset, revert, reflog, bisect, tag, worktree.",
+      "fa": "بفهمید Git واقعاً چگونه کار می‌کند و بازیابی را تسلط یابید: مبانی داخلی، HEAD، HEAD جداشده، rebase، cherry-pick، reset، revert، reflog، bisect، tag، worktree."
+    },
+    "lessonIds": [
+      "git-internals",
+      "head",
+      "detached-head",
+      "git-rebase",
+      "git-cherry-pick",
+      "git-reset",
+      "git-revert",
+      "git-reflog",
+      "git-bisect",
+      "git-tag",
+      "git-worktree"
+    ]
+  }
+]

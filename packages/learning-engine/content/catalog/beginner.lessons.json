@@ -1,0 +1,1260 @@
+[
+  {
+    "id": "what-is-git",
+    "slug": "what-is-git",
+    "level": "beginner",
+    "pathId": "beginner-path",
+    "order": 1,
+    "title": {
+      "en": "What is Git?",
+      "fa": "Git چیست؟"
+    },
+    "summary": {
+      "en": "Meet the version control tool that tracks every change in your project.",
+      "fa": "با ابزار کنترل نسخه‌ای آشنا شوید که هر تغییر پروژه‌تان را ثبت می‌کند."
+    },
+    "estimatedMinutes": 6,
+    "objectives": [
+      {
+        "en": "Explain what Git does and why developers use it.",
+        "fa": "توضیح دهید Git چه می‌کند و چرا توسعه‌دهندگان از آن استفاده می‌کنند."
+      },
+      {
+        "en": "Tell the difference between a file change and a commit.",
+        "fa": "تفاوت تغییر یک فایل و یک کامیت را بیان کنید."
+      }
+    ],
+    "explanation": {
+      "en": "Git is a version control system: it records snapshots of your project over time. Each snapshot (a commit) records who changed what and why. You can travel back to any snapshot, see the differences between two of them, and work on several versions of your project in parallel — without copying folders around.",
+      "fa": "Git یک سیستم کنترل نسخه است: از پروژه‌تان در طول زمان عکس‌های لحظه‌ای ثبت می‌کند. هر عکس (یک کامیت) ثبت می‌کند چه کسی چه چیزی را و چرا تغییر داده است. می‌توانید به هر عکسی برگردید، تفاوت دو عکس را ببینید و روی چند نسخه از پروژه به‌موازات کار کنید — بدون کپی‌کردن پوشه‌ها."
+    },
+    "whenToUse": {
+      "en": "Any time your project has files that change — code, notes, designs — Git gives you a safety net and a history.",
+      "fa": "هر وقت فایل‌های پروژه‌تان تغییر می‌کنند — کد، یادداشت، طراحی — Git به شما یک تور ایمنی و تاریخچه می‌دهد."
+    },
+    "syntax": "git",
+    "examples": [
+      {
+        "command": "git status",
+        "explanation": {
+          "en": "Ask Git what it is tracking right now.",
+          "fa": "از Git بپرسید الان چه چیزی را دنبال می‌کند."
+        },
+        "expectedOutput": {
+          "en": "A summary of tracked changes and untracked files.",
+          "fa": "خلاصه‌ای از تغییرات ثبت‌شده و فایل‌های جدید."
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "See Git in action",
+          "fa": "Git را در عمل ببینید"
+        },
+        "body": {
+          "en": "Run git status in the terminal below. Even in an empty or clean repository, the answer tells you where you stand.",
+          "fa": "دستور git status را در ترمینال پایین اجرا کنید. حتی در مخزن خالی یا تمیز، پاسخ جایگاه شما را نشان می‌دهد."
+        },
+        "commandSuggestions": ["git status"],
+        "expectedOutcome": {
+          "en": "Git prints the current branch and whether the working tree is clean.",
+          "fa": "Git شاخه فعلی و تمیز بودن فضای کاری را چاپ می‌کند."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Change a file",
+          "fa": "یک فایل را تغییر دهید"
+        },
+        "body": {
+          "en": "Edit any file in the Project Files tab or keep reading — the point is that Git notices changes the moment they happen.",
+          "fa": "یک فایل را در تب Project Files ویرایش کنید یا به خواندن ادامه دهید — نکته این است که Git تغییرات را همان لحظه متوجه می‌شود."
+        },
+        "expectedOutcome": {
+          "en": "The next git status will show the file as modified.",
+          "fa": "اجرای بعدی git status فایل را به‌صورت تغییریافته نشان می‌دهد."
+        }
+      },
+      {
+        "id": "s3",
+        "title": {
+          "en": "You are ready",
+          "fa": "آماده‌اید"
+        },
+        "body": {
+          "en": "That is the whole loop: change files, tell Git to record a snapshot, keep going. The next lessons teach each step in detail.",
+          "fa": "کل چرخه همین است: فایل‌ها را تغییر دهید، به Git بگویید یک عکس ثبت کند و ادامه دهید. درس‌های بعدی هر قدم را با جزئیات یاد می‌دهند."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Run git status and read its answer.",
+          "fa": "دستور git status را اجرا کنید و پاسخش را بخوانید."
+        },
+        "hints": [
+          {
+            "en": "git status is always safe — it never changes anything.",
+            "fa": "git status همیشه امن است — هیچ‌چیز را تغییر نمی‌دهد."
+          }
+        ],
+        "criteria": {
+          "en": "The repository has a state Git can report (the command runs successfully).",
+          "fa": "مخزن وضعیتی دارد که Git می‌تواند گزارش کند (دستور با موفقیت اجرا می‌شود)."
+        },
+        "validation": [
+          {
+            "type": "commit-exists"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-status"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Copying project folders to \"save versions\"",
+          "fa": "کپی‌کردن پوشه‌های پروژه برای «ذخیره نسخه‌ها»"
+        },
+        "correction": {
+          "en": "Let Git snapshot the project — no folder-v1, folder-v2 needed.",
+          "fa": "اجازه دهید Git از پروژه عکس بگیرد — نیازی به پوشه-نسخه۱ و نسخه۲ نیست."
+        }
+      }
+    ]
+  },
+  {
+    "id": "what-is-a-repository",
+    "slug": "what-is-a-repository",
+    "level": "beginner",
+    "pathId": "beginner-path",
+    "order": 2,
+    "title": {
+      "en": "What is a repository?",
+      "fa": "مخزن (Repository) چیست؟"
+    },
+    "summary": {
+      "en": "Learn what a Git repository contains and where its history lives.",
+      "fa": "بیاموزید یک مخزن Git چه چیزی دارد و تاریخچه‌اش کجا زندگی می‌کند."
+    },
+    "estimatedMinutes": 7,
+    "objectives": [
+      {
+        "en": "Describe the three areas: working directory, staging area, history.",
+        "fa": "سه ناحیه را توصیف کنید: فضای کاری، ناحیه staging و تاریخچه."
+      }
+    ],
+    "explanation": {
+      "en": "A repository (repo) is your project folder plus a hidden .git directory that holds the entire history. Git tracks three areas: the working directory (your real files), the staging area (a draft of the next snapshot), and the history (the committed snapshots). Understanding these three areas is the key to understanding every Git command.",
+      "fa": "یک مخزن (repo) پوشه پروژه شما به‌همراه یک پوشه مخفی .git است که کل تاریخچه را نگه می‌دارد. Git سه ناحیه را دنبال می‌کند: فضای کاری (فایل‌های واقعی شما)، ناحیه staging (پیش‌نویس عکس بعدی) و تاریخچه (کامیت‌های ثبت‌شده). فهم این سه ناحیه، کلید فهم همه دستورهای Git است."
+    },
+    "whenToUse": {
+      "en": "When you wonder \"where did my change go?\" — it is in one of these three areas.",
+      "fa": "وقتی می‌پرسید «تغییرم کجا رفت؟» — در یکی از این سه ناحیه است."
+    },
+    "syntax": "git status",
+    "examples": [
+      {
+        "command": "git status",
+        "explanation": {
+          "en": "Shows which files live in which area.",
+          "fa": "نشان می‌دهد هر فایل در کدام ناحیه است."
+        },
+        "expectedOutput": {
+          "en": "Lists staged changes, unstaged changes, and untracked files separately.",
+          "fa": "تغییرات staged، تغییرات unstaged و فایل‌های جدید را جداگانه فهرست می‌کند."
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Three areas, one command",
+          "fa": "سه ناحیه، یک دستور"
+        },
+        "body": {
+          "en": "git status is your map of the three areas. \"Changes to be committed\" is the staging area; \"Changes not staged\" is your working directory; \"Untracked files\" are new files Git has never seen.",
+          "fa": "git status نقشه سه ناحیه شماست. «Changes to be committed» ناحیه staging است؛ «Changes not staged» فضای کاری شماست؛ «Untracked files» فایل‌های جدیدی هستند که Git هرگز ندیده است."
+        },
+        "commandSuggestions": ["git status"],
+        "expectedOutcome": {
+          "en": "You can name the three areas from the command's output.",
+          "fa": "می‌توانید سه ناحیه را از خروجی دستور نام ببرید."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Where history lives",
+          "fa": "تاریخچه کجاست"
+        },
+        "body": {
+          "en": "The .git folder inside your project holds every snapshot. Never edit it by hand — Git commands manage it for you.",
+          "fa": "پوشه .git داخل پروژه‌تان همه عکس‌ها را دارد. هرگز دستی ویرایشش نکنید — دستورهای Git آن را مدیریت می‌کنند."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Make sure the repository reports at least one commit in its history.",
+          "fa": "مطمئن شوید مخزن دست‌کم یک کامیت در تاریخچه‌اش گزارش می‌دهد."
+        },
+        "hints": [
+          {
+            "en": "Commits come from git commit — the next lessons cover it.",
+            "fa": "کامیت‌ها از git commit می‌آیند — درس‌های بعدی پوشش می‌دهند."
+          },
+          {
+            "en": "The tutorial repository may already contain commits — check with git log.",
+            "fa": "مخزن آموزشی ممکن است از قبل کامیت داشته باشد — با git log بررسی کنید."
+          }
+        ],
+        "criteria": {
+          "en": "git log shows at least one commit.",
+          "fa": "git log دست‌کم یک کامیت نشان می‌دهد."
+        },
+        "validation": [
+          {
+            "type": "commit-count-at-least",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-status", "git-log"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Deleting .git to \"clean up\"",
+          "fa": "حذف .git برای «تمیزکاری»"
+        },
+        "correction": {
+          "en": "That deletes the entire history. Only .git removal that matters is intentional: it makes the folder a plain directory again.",
+          "fa": "این کار کل تاریخچه را حذف می‌کند. حذف .git فقط زمانی معنا دارد که عمداً بخواهید پوشه دوباره یک پوشه معمولی شود."
+        }
+      }
+    ]
+  },
+  {
+    "id": "git-version",
+    "slug": "git-version",
+    "level": "beginner",
+    "pathId": "beginner-path",
+    "order": 3,
+    "title": {
+      "en": "git --version",
+      "fa": "git --version"
+    },
+    "summary": {
+      "en": "Check that Git is installed and see which version you have.",
+      "fa": "بررسی کنید Git نصب است و ببینید چه نسخه‌ای دارید."
+    },
+    "estimatedMinutes": 3,
+    "objectives": [
+      {
+        "en": "Verify a working Git installation.",
+        "fa": "از کارکرد نصب Git مطمئن شوید."
+      }
+    ],
+    "explanation": {
+      "en": "git --version prints the installed Git version. It is the first command to run when something behaves unexpectedly — guides and answers online depend on your version. In EZgit the terminal already has Git, but the habit travels with you to any machine.",
+      "fa": "git --version نسخه نصب‌شده Git را چاپ می‌کند. وقتی چیزی غیرمنتظره رفتار می‌کند اولین دستوری است که اجرا می‌کنید — راهنماها و پاسخ‌های آنلاین به نسخه شما بستگی دارند. در EZgit ترمینال از قبل Git دارد، اما این عادت همراهتان به هر سیستمی می‌رود."
+    },
+    "whenToUse": {
+      "en": "Whenever you sit down at a new machine or read advice online.",
+      "fa": "هر وقت پشت یک سیستم تازه می‌نشینید یا توصیه‌ای آنلاین می‌خوانید."
+    },
+    "syntax": "git --version",
+    "examples": [
+      {
+        "command": "git --version",
+        "explanation": {
+          "en": "Prints the version string.",
+          "fa": "رشته نسخه را چاپ می‌کند."
+        },
+        "expectedOutput": {
+          "en": "git version 2.x.x",
+          "fa": "git version 2.x.x"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Run it",
+          "fa": "اجرا کنید"
+        },
+        "body": {
+          "en": "Type git --version in the terminal. Any output starting with \"git version\" means Git is ready.",
+          "fa": "در ترمینال git --version را تایپ کنید. هر خروجی که با «git version» شروع شود یعنی Git آماده است."
+        },
+        "commandSuggestions": ["git --version"],
+        "expectedOutcome": {
+          "en": "A version number appears.",
+          "fa": "یک شماره نسخه ظاهر می‌شود."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Confirm Git is available in your sandbox.",
+          "fa": "تأیید کنید Git در محیط شما در دسترس است."
+        },
+        "hints": [
+          {
+            "en": "The sandbox image ships with Git preinstalled.",
+            "fa": "image محیط از قبل Git دارد."
+          }
+        ],
+        "criteria": {
+          "en": "The repository is usable with Git (commands execute).",
+          "fa": "مخزن با Git قابل استفاده است (دستورها اجرا می‌شوند)."
+        },
+        "validation": [
+          {
+            "type": "commit-exists"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-config"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Assuming git commands failing means Git is missing",
+          "fa": "خطای دستورهای git را به نبودن Git نسبت دادن"
+        },
+        "correction": {
+          "en": "Check the error text first — usually it is the arguments or the repository state, not the installation.",
+          "fa": "اول متن خطا را بررسی کنید — معمولاً مشکل از آرگومان‌ها یا وضعیت مخزن است، نه نصب."
+        }
+      }
+    ]
+  },
+  {
+    "id": "git-config",
+    "slug": "git-config",
+    "level": "beginner",
+    "pathId": "beginner-path",
+    "order": 4,
+    "title": {
+      "en": "git config",
+      "fa": "git config"
+    },
+    "summary": {
+      "en": "Tell Git who you are and set your preferences.",
+      "fa": "به Git بگویید چه کسی هستید و تنظیمات‌تان را مشخص کنید."
+    },
+    "estimatedMinutes": 6,
+    "objectives": [
+      {
+        "en": "Set your identity (name and email) for commits.",
+        "fa": "هویت (نام و ایمیل) خود را برای کامیت‌ها تنظیم کنید."
+      },
+      {
+        "en": "Read and change Git configuration values.",
+        "fa": "مقادیر پیکربندی Git را بخوانید و تغییر دهید."
+      }
+    ],
+    "explanation": {
+      "en": "Every commit records an author name and email. Git reads them from its configuration, which has three levels: system, global (your user), and local (one repository). git config writes and reads these values. In EZgit's sandbox a learner identity is preconfigured, but on your own machine setting it is step one.",
+      "fa": "هر کامیت نام و ایمیل نویسنده را ثبت می‌کند. Git آن‌ها را از پیکربندی‌اش می‌خواند که سه سطح دارد: system، global (کاربر شما) و local (یک مخزن). git config این مقادیر را می‌نویسد و می‌خواند. در محیط EZgit یک هویت از پیش تنظیم شده، اما روی سیستم خودتان اولین قدم است."
+    },
+    "whenToUse": {
+      "en": "Before your first commit on a new machine, or when a wrong name/email shows up in history.",
+      "fa": "قبل از اولین کامیت روی یک سیستم تازه، یا وقتی نام/ایمیل اشتباهی در تاریخچه می‌بینید."
+    },
+    "syntax": "git config user.name <name> · git config user.email <email>",
+    "examples": [
+      {
+        "command": "git config user.name \"Ada Lovelace\"",
+        "explanation": {
+          "en": "Set the author name for this repository.",
+          "fa": "نام نویسنده را برای این مخزن تنظیم کنید."
+        },
+        "expectedOutput": {
+          "en": "Silent on success; git config user.name now prints the name.",
+          "fa": "در حالت موفقیت بی‌صداست؛ git config user.name اکنون نام را چاپ می‌کند."
+        }
+      },
+      {
+        "command": "git config --list",
+        "explanation": {
+          "en": "Show every configured value.",
+          "fa": "همه مقادیر پیکربندی‌شده را نشان دهید."
+        },
+        "expectedOutput": {
+          "en": "A list of key=value lines.",
+          "fa": "فهرستی از خطوط key=value."
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Read the current config",
+          "fa": "پیکربندی فعلی را بخوانید"
+        },
+        "body": {
+          "en": "Run git config --list to see what Git already knows about you.",
+          "fa": "دستور git config --list را اجرا کنید تا ببینید Git چه چیزی درباره شما می‌داند."
+        },
+        "commandSuggestions": ["git config --list"],
+        "expectedOutcome": {
+          "en": "user.name and user.email appear (preconfigured in the sandbox).",
+          "fa": "user.name و user.email ظاهر می‌شوند (در محیط از پیش تنظیم شده‌اند)."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Set your identity",
+          "fa": "هویت خود را تنظیم کنید"
+        },
+        "body": {
+          "en": "Practice setting a name and email. They will appear on every commit you make.",
+          "fa": "تنظیم نام و ایمیل را تمرین کنید. روی هر کامیتی که می‌سازید ظاهر می‌شوند."
+        },
+        "commandSuggestions": [
+          "git config user.name \"Your Name\"",
+          "git config user.email \"you@example.com\""
+        ],
+        "expectedOutcome": {
+          "en": "The values are stored in this repository's local config.",
+          "fa": "مقادیر در پیکربندی محلی این مخزن ذخیره می‌شوند."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Set a user name and email in the repository config.",
+          "fa": "نام کاربر و ایمیل را در پیکربندی مخزن تنظیم کنید."
+        },
+        "hints": [
+          {
+            "en": "git config user.name \"...\" writes one value at a time.",
+            "fa": "git config user.name «...» هر بار یک مقدار می‌نویسد."
+          },
+          {
+            "en": "The next lesson's commit exercise needs this identity.",
+            "fa": "تمرین کامیت درس بعدی به این هویت نیاز دارد."
+          }
+        ],
+        "criteria": {
+          "en": "A commit made in this repository records your identity (exercised in the commit lesson).",
+          "fa": "کامیتی که در این مخزن می‌سازید هویت شما را ثبت می‌کند (درس کامیت)."
+        },
+        "validation": [
+          {
+            "type": "commit-exists"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-commit", "git-log"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Setting user.email with --global inside a shared machine",
+          "fa": "تنظیم user.email با --global روی سیستم مشترک"
+        },
+        "correction": {
+          "en": "Use repository-local config (no --global) so other projects are unaffected.",
+          "fa": "از پیکربندی محلی مخزن (بدون --global) استفاده کنید تا پروژه‌های دیگر تغییر نکنند."
+        }
+      }
+    ]
+  },
+  {
+    "id": "git-init",
+    "slug": "git-init",
+    "level": "beginner",
+    "pathId": "beginner-path",
+    "order": 5,
+    "title": {
+      "en": "git init",
+      "fa": "git init"
+    },
+    "summary": {
+      "en": "Turn any folder into a Git repository.",
+      "fa": "هر پوشه‌ای را به یک مخزن Git تبدیل کنید."
+    },
+    "estimatedMinutes": 5,
+    "objectives": [
+      {
+        "en": "Create a new repository where none exists.",
+        "fa": "یک مخزن تازه جایی که وجود ندارد بسازید."
+      }
+    ],
+    "explanation": {
+      "en": "git init adds a .git directory to the current folder, making it a repository with an empty history. From that moment Git tracks everything you tell it to. The tutorial repositories in EZgit are created for you, so this lesson focuses on what init actually does.",
+      "fa": "git init یک پوشه .git به پوشه فعلی اضافه می‌کند و آن را به مخزنی با تاریخچه خالی تبدیل می‌کند. از آن لحظه Git هر چیزی را که بگویید دنبال می‌کند. مخازن آموزشی در EZgit برایتان ساخته می‌شوند، بنابراین این درس روی کاری که init واقعاً می‌کند تمرکز دارد."
+    },
+    "whenToUse": {
+      "en": "Starting a brand-new project that is not a repository yet.",
+      "fa": "شروع یک پروژه کاملاً تازه که هنوز مخزن نیست."
+    },
+    "syntax": "git init",
+    "examples": [
+      {
+        "command": "git init",
+        "explanation": {
+          "en": "Initialise the current folder.",
+          "fa": "پوشه فعلی را مقداردهی اولیه کنید."
+        },
+        "expectedOutput": {
+          "en": "Initialized empty Git repository in .../.git/",
+          "fa": "Initialized empty Git repository in .../.git/"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "What init creates",
+          "fa": "init چه می‌سازد"
+        },
+        "body": {
+          "en": "git init creates only the hidden .git directory — your files are untouched. The repository starts with zero commits.",
+          "fa": "git init فقط پوشه مخفی .git را می‌سازد — فایل‌های شما دست‌نخورده می‌مانند. مخزن با صفر کامیت شروع می‌شود."
+        },
+        "commandSuggestions": ["git init", "git status"],
+        "expectedOutcome": {
+          "en": "status shows \"No commits yet\" and your files as untracked.",
+          "fa": "وضعیت «No commits yet» و فایل‌های شما را به‌صورت untracked نشان می‌دهد."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "First snapshot follows",
+          "fa": "عکس اول در ادامه می‌آید"
+        },
+        "body": {
+          "en": "An empty history is normal right after init. git add + git commit create the first snapshot — exactly what the next lessons teach.",
+          "fa": "تاریخچه خالی بلافاصله بعد از init عادی است. git add + git commit اولین عکس را می‌سازند — دقیقاً همان چیزی که درس‌های بعدی یاد می‌دهند."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Verify your project is a Git repository with history capacity.",
+          "fa": "تأیید کنید پروژه‌تان یک مخزن Git با قابلیت تاریخچه است."
+        },
+        "hints": [
+          {
+            "en": "If git status works, you are in a repository.",
+            "fa": "اگر git status کار می‌کند، در یک مخزن هستید."
+          }
+        ],
+        "criteria": {
+          "en": "The project responds to Git commands.",
+          "fa": "پروژه به دستورهای Git پاسخ می‌دهد."
+        },
+        "validation": [
+          {
+            "type": "commit-exists"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-status", "git-commit"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Running git init again inside an existing repository",
+          "fa": "اجرای دوباره git init داخل مخزن موجود"
+        },
+        "correction": {
+          "en": "It is harmless (reinitialises) but confusing — check git status first.",
+          "fa": "بی‌خطر است (مقداردهی مجدد) اما گیج‌کننده است — اول git status را بررسی کنید."
+        }
+      }
+    ]
+  },
+  {
+    "id": "git-status",
+    "slug": "git-status",
+    "level": "beginner",
+    "pathId": "beginner-path",
+    "order": 6,
+    "title": {
+      "en": "git status",
+      "fa": "git status"
+    },
+    "summary": {
+      "en": "The command you will run more than any other.",
+      "fa": "دستوری که بیشتر از هر دستوری اجرا خواهید کرد."
+    },
+    "estimatedMinutes": 6,
+    "objectives": [
+      {
+        "en": "Read the working tree state at a glance.",
+        "fa": "وضعیت فضای کاری را یک‌نگاه بخوانید."
+      }
+    ],
+    "explanation": {
+      "en": "git status answers three questions: what is staged for the next commit, what is changed but unstaged, and what is new (untracked). It never modifies anything — run it as often as you like. Its short form, git status --porcelain, prints a machine-friendly list that tools (and EZgit's visualizations) use.",
+      "fa": "git status به سه پاسخ می‌دهد: چه چیزی برای کامیت بعدی staged شده، چه چیزی تغییر کرده اما unstaged است و چه چیزی تازه (untracked) است. هرگز چیزی را تغییر نمی‌دهد — هر چقدر بخواهید اجرا کنید. فرم کوتاهش، git status --porcelain، فهرستی ماشین‌خوان چاپ می‌کند که ابزارها (و مصورسازی‌های EZgit) استفاده می‌کنند."
+    },
+    "whenToUse": {
+      "en": "Before and after every change; whenever you feel lost.",
+      "fa": "قبل و بعد از هر تغییری؛ هر وقت حس می‌کنید گم شده‌اید."
+    },
+    "syntax": "git status",
+    "examples": [
+      {
+        "command": "git status",
+        "explanation": {
+          "en": "Full human-readable report.",
+          "fa": "گزارش کامل انسان‌خوان."
+        },
+        "expectedOutput": {
+          "en": "On branch main / Changes not staged / Untracked files …",
+          "fa": "On branch main / Changes not staged / Untracked files …"
+        }
+      },
+      {
+        "command": "git status --short",
+        "explanation": {
+          "en": "Compact two-column form.",
+          "fa": "فرم فشرده دوستونی."
+        },
+        "expectedOutput": {
+          "en": " M notes.md / ?? idea.txt",
+          "fa": " M notes.md / ?? idea.txt"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Read your state",
+          "fa": "وضعیت خود را بخوانید"
+        },
+        "body": {
+          "en": "Run git status and identify: the current branch, anything staged, anything modified, anything untracked.",
+          "fa": "git status را اجرا کنید و مشخص کنید: شاخه فعلی، چیزهای staged، چیزهای تغییریافته و چیزهای untracked."
+        },
+        "commandSuggestions": ["git status"],
+        "expectedOutcome": {
+          "en": "You can name each section of the output.",
+          "fa": "می‌توانید هر بخش خروجی را نام ببرید."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Try the short form",
+          "fa": "فرم کوتاه را امتحان کنید"
+        },
+        "body": {
+          "en": "git status --short is easier to scan: two status letters then the path.",
+          "fa": "git status --short مرورش ساده‌تر است: دو حرف وضعیت و بعد مسیر فایل."
+        },
+        "commandSuggestions": ["git status --short"],
+        "expectedOutcome": {
+          "en": "One line per changed file.",
+          "fa": "یک خط برای هر فایل تغییریافته."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Get the repository to a clean state (no pending changes).",
+          "fa": "مخزن را به وضعیت تمیز برسانید (بدون تغییر معلق)."
+        },
+        "hints": [
+          {
+            "en": "Stage and commit — or discard — whatever status lists.",
+            "fa": "آنچه status فهرست می‌کند را staged و کامیت کنید — یا برگردانید."
+          },
+          {
+            "en": "The add/commit lessons show how.",
+            "fa": "درس‌های add/commit نشان می‌دهند چگونه."
+          }
+        ],
+        "criteria": {
+          "en": "git status --porcelain prints nothing.",
+          "fa": "git status --porcelain چیزی چاپ نمی‌کند."
+        },
+        "validation": [
+          {
+            "type": "working-tree-clean"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-add", "git-commit", "git-diff"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Ignoring untracked files because they are \"not changes\"",
+          "fa": "نادیده‌گرفتن فایل‌های untracked چون «تغییر نیستند»"
+        },
+        "correction": {
+          "en": "Untracked files vanish from history — git add them when they belong to the project.",
+          "fa": "فایل‌های untracked از تاریخچه ناپدید می‌شوند — وقتی به پروژه تعلق دارند git add کنید."
+        }
+      }
+    ]
+  },
+  {
+    "id": "git-add",
+    "slug": "git-add",
+    "level": "beginner",
+    "pathId": "beginner-path",
+    "order": 7,
+    "title": {
+      "en": "git add",
+      "fa": "git add"
+    },
+    "summary": {
+      "en": "Choose exactly what goes into the next snapshot.",
+      "fa": "دقیقاً مشخص کنید چه چیزی در عکس بعدی می‌رود."
+    },
+    "estimatedMinutes": 7,
+    "objectives": [
+      {
+        "en": "Stage individual files or everything at once.",
+        "fa": "فایل‌ها را تکی یا همه را یک‌جا staged کنید."
+      },
+      {
+        "en": "Explain the difference between staged and unstaged changes.",
+        "fa": "تفاوت تغییرات staged و unstaged را توضیح دهید."
+      }
+    ],
+    "explanation": {
+      "en": "git add copies your current file contents into the staging area — the draft of the next commit. This lets you craft commits deliberately: stage some files, commit, then stage others. git add . stages everything; git add <path> stages one file. Staging is not committing — the history does not change yet.",
+      "fa": "git add محتوای فعلی فایل‌ها را به ناحیه staging — پیش‌نویس کامیت بعدی — کپی می‌کند. این به شما اجازه می‌دهد کامیت‌ها را هدفمند بسازید: بعضی فایل‌ها را staged کنید، کامیت کنید، بعد بقیه را. git add . همه را staged می‌کند؛ git add <path> یک فایل را. Staging کردن کامیت کردن نیست — تاریخچه هنوز تغییر نکرده است."
+    },
+    "whenToUse": {
+      "en": "When you have finished a logical unit of work and want to record it as one commit.",
+      "fa": "وقتی یک واحد منطقی از کار را تمام کرده‌اید و می‌خواهید به‌عنوان یک کامیت ثبت کنید."
+    },
+    "syntax": "git add <path> · git add .",
+    "examples": [
+      {
+        "command": "git add notes.md",
+        "explanation": {
+          "en": "Stage one file.",
+          "fa": "یک فایل را staged کنید."
+        },
+        "expectedOutput": {
+          "en": "Silent; status now lists notes.md under staged changes.",
+          "fa": "بی‌صدا؛ status اکنون notes.md را زیر تغییرات staged فهرست می‌کند."
+        }
+      },
+      {
+        "command": "git add .",
+        "explanation": {
+          "en": "Stage everything in the current directory.",
+          "fa": "همه‌چیز را در پوشه فعلی staged کنید."
+        },
+        "expectedOutput": {
+          "en": "Silent; all changes appear as staged.",
+          "fa": "بی‌صدا؛ همه تغییرات staged ظاهر می‌شوند."
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Stage one file",
+          "fa": "یک فایل را staged کنید"
+        },
+        "body": {
+          "en": "Change something, then stage just that file and watch status move it to \"Changes to be committed\".",
+          "fa": "چیزی را تغییر دهید، فقط همان فایل را staged کنید و ببینید status آن را به «Changes to be committed» می‌برد."
+        },
+        "commandSuggestions": ["git add notes.md", "git status"],
+        "expectedOutcome": {
+          "en": "The file appears in the staged section.",
+          "fa": "فایل در بخش staged ظاهر می‌شود."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Stage everything",
+          "fa": "همه را staged کنید"
+        },
+        "body": {
+          "en": "git add . is the fast path when every change belongs in the same commit.",
+          "fa": "git add . میان‌بر سریعی است وقتی همه تغییرات در یک کامیت جا می‌گیرند."
+        },
+        "commandSuggestions": ["git add ."],
+        "expectedOutcome": {
+          "en": "Nothing remains unstaged.",
+          "fa": "چیزی unstaged باقی نمی‌ماند."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Stage every pending change in the repository.",
+          "fa": "همه تغییرات معلق مخزن را staged کنید."
+        },
+        "hints": [
+          {
+            "en": "git add . stages all changes recursively.",
+            "fa": "git add . همه تغییرات را بازگشتی staged می‌کند."
+          },
+          {
+            "en": "Check your work with git status --short — staged lines start with A/M in the first column.",
+            "fa": "کارتان را با git status --short بررسی کنید — خطوط staged در ستون اول A/M دارند."
+          }
+        ],
+        "criteria": {
+          "en": "At least one file is staged (or the tree was already clean after your commit).",
+          "fa": "دست‌کم یک فایل staged است (یا بعد از کامیت درخت تمیز بود)."
+        },
+        "validation": [
+          {
+            "type": "file-staged"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-status", "git-commit", "git-reset"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Staging secrets (.env, keys) by using git add . blindly",
+          "fa": "staging کردن فایل‌های محرمانه (.env، کلیدها) با git add . کورکورانه"
+        },
+        "correction": {
+          "en": "Review git status first; add specific paths for sensitive work.",
+          "fa": "اول git status را بررسی کنید؛ برای کارهای حساس مسیرهای مشخص را اضافه کنید."
+        }
+      }
+    ]
+  },
+  {
+    "id": "git-commit",
+    "slug": "git-commit",
+    "level": "beginner",
+    "pathId": "beginner-path",
+    "order": 8,
+    "title": {
+      "en": "git commit",
+      "fa": "git commit"
+    },
+    "summary": {
+      "en": "Save a snapshot with a message that explains why.",
+      "fa": "یک عکس با پیامی که «چرا» را توضیح می‌دهد ذخیره کنید."
+    },
+    "estimatedMinutes": 8,
+    "objectives": [
+      {
+        "en": "Record staged changes as a permanent snapshot.",
+        "fa": "تغییرات staged را به‌عنوان یک عکس دائمی ثبت کنید."
+      },
+      {
+        "en": "Write clear, useful commit messages.",
+        "fa": "پیام‌های کامیت واضح و مفید بنویسید."
+      }
+    ],
+    "explanation": {
+      "en": "git commit records the staging area as a new snapshot in history, with your identity and a message. The message is future-you's documentation: say WHY the change exists, not what the diff already shows. Commits are cheap and private — commit often, in logical units.",
+      "fa": "git commit ناحیه staging را به‌عنوان یک عکس جدید در تاریخچه ثبت می‌کند، با هویت و پیام شما. پیام، مستندات شما در آینده است: بگویید «چرا» این تغییر وجود دارد، نه چیزی که diff خودش نشان می‌دهد. کامیت‌ها ارزان و خصوصی‌اند — اغلب کامیت کنید، در واحدهای منطقی."
+    },
+    "whenToUse": {
+      "en": "Whenever a logical piece of work is complete — one fix, one feature, one lesson learned.",
+      "fa": "هر وقت یک تکه منطقی از کار تمام شد — یک رفع، یک قابلیت، یک یادگیری."
+    },
+    "syntax": "git commit -m \"message\"",
+    "examples": [
+      {
+        "command": "git commit -m \"Add notes on lesson 2\"",
+        "explanation": {
+          "en": "Commit staged changes with a one-line message.",
+          "fa": "تغییرات staged را با یک پیام تک‌خطی کامیت کنید."
+        },
+        "expectedOutput": {
+          "en": "[main a1b2c3d] Add notes on lesson 2 / 1 file changed",
+          "fa": "[main a1b2c3d] Add notes on lesson 2 / 1 file changed"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Stage first",
+          "fa": "اول staged کنید"
+        },
+        "body": {
+          "en": "Commits only take what is staged. git add what you want, then commit.",
+          "fa": "کامیت‌ها فقط چیزی که staged است را می‌گیرند. آنچه می‌خواهید را git add کنید، بعد کامیت."
+        },
+        "commandSuggestions": ["git add .", "git status"],
+        "expectedOutcome": {
+          "en": "Your change appears under \"Changes to be committed\".",
+          "fa": "تغییر شما زیر «Changes to be committed» ظاهر می‌شود."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Commit with a message",
+          "fa": "با پیام کامیت کنید"
+        },
+        "body": {
+          "en": "Write a message a teammate could understand: imperative mood, one line.",
+          "fa": "پیامی بنویسید که هم‌تیمی‌تان بفهمد: حالت امری، یک خط."
+        },
+        "commandSuggestions": ["git commit -m \"Describe your change here\""],
+        "expectedOutcome": {
+          "en": "Git prints the new commit hash and summary.",
+          "fa": "Git هش و خلاصه کامیت جدید را چاپ می‌کند."
+        }
+      },
+      {
+        "id": "s3",
+        "title": {
+          "en": "Confirm in history",
+          "fa": "در تاریخچه تأیید کنید"
+        },
+        "body": {
+          "en": "git log --oneline shows your new snapshot at the top.",
+          "fa": "git log --oneline عکس جدید شما را در بالا نشان می‌دهد."
+        },
+        "commandSuggestions": ["git log --oneline"],
+        "expectedOutcome": {
+          "en": "Your message is the newest line.",
+          "fa": "پیام شما جدیدترین خط است."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Create a commit whose message contains the word \"EZgit\".",
+          "fa": "کامیتی بسازید که پیامش شامل کلمه «EZgit» باشد."
+        },
+        "hints": [
+          {
+            "en": "git commit -m \"...EZgit...\" — the validator looks at the actual commit record.",
+            "fa": "git commit -m «...EZgit...» — اعتبارسنجی رکورد واقعی کامیت را بررسی می‌کند."
+          },
+          {
+            "en": "Untracked? git add . first.",
+            "fa": "فایل جدید؟ اول git add . کنید."
+          }
+        ],
+        "criteria": {
+          "en": "A commit exists in history with \"EZgit\" in its message.",
+          "fa": "کامیتی در تاریخچه وجود دارد که پیامش «EZgit» دارد."
+        },
+        "validation": [
+          {
+            "type": "commit-exists",
+            "message": "EZgit"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-add", "git-log", "git-status", "git-diff"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Committing nothing new (empty commit error)",
+          "fa": "کامیت چیز جدید (خطای کامیت خالی)"
+        },
+        "correction": {
+          "en": "\"nothing to commit\" means staging is empty — git add your changes first.",
+          "fa": "«nothing to commit» یعنی staging خالی است — اول تغییراتتان را git add کنید."
+        }
+      },
+      {
+        "mistake": {
+          "en": "Messages like \"fix\" or \"stuff\"",
+          "fa": "پیام‌هایی مثل «fix» یا «stuff»"
+        },
+        "correction": {
+          "en": "Write what changed and why: \"Fix off-by-one in pagination\".",
+          "fa": "بنویسید چه تغییری و چرا: «Fix off-by-one in pagination»."
+        }
+      }
+    ],
+    "visualization": {
+      "kind": "commit-graph",
+      "commandIds": ["git-commit", "git-log"]
+    }
+  },
+  {
+    "id": "git-log",
+    "slug": "git-log",
+    "level": "beginner",
+    "pathId": "beginner-path",
+    "order": 9,
+    "title": {
+      "en": "git log",
+      "fa": "git log"
+    },
+    "summary": {
+      "en": "Read the story of your project.",
+      "fa": "داستان پروژه‌تان را بخوانید."
+    },
+    "estimatedMinutes": 6,
+    "objectives": [
+      {
+        "en": "List commits newest-first with author, date, and message.",
+        "fa": "کامیت‌ها را از جدید به قدیم با نویسنده، تاریخ و پیام فهرست کنید."
+      },
+      {
+        "en": "Use compact formats for scanning.",
+        "fa": "از فرمت‌های فشرده برای مرور استفاده کنید."
+      }
+    ],
+    "explanation": {
+      "en": "git log lists every commit that led to the current state. Each entry shows the hash, author, date, and message. The default format is long; git log --oneline compresses each commit to one line, which is what you will use most. Powerful filters (by file, author, or date) make history searchable.",
+      "fa": "git log هر کامیتی را که به وضعیت فعلی رسیده فهرست می‌کند. هر ورودی هش، نویسنده، تاریخ و پیام را نشان می‌دهد. فرمت پیش‌فرض بلند است؛ git log --oneline هر کامیت را به یک خط فشرده می‌کند که بیشتر از همه استفاده‌اش می‌کنید. فیلترهای قدرتمند (بر اساس فایل، نویسنده یا تاریخ) تاریخچه را قابل جست‌وجو می‌کنند."
+    },
+    "whenToUse": {
+      "en": "When you need to know what happened, who did it, or find a past change.",
+      "fa": "وقتی باید بدانید چه اتفاقی افتاده، چه کسی انجام داده، یا تغییر گذشته‌ای را پیدا کنید."
+    },
+    "syntax": "git log --oneline",
+    "examples": [
+      {
+        "command": "git log --oneline",
+        "explanation": {
+          "en": "One line per commit.",
+          "fa": "یک خط برای هر کامیت."
+        },
+        "expectedOutput": {
+          "en": "a1b2c3d Add notes on lesson 2",
+          "fa": "a1b2c3d Add notes on lesson 2"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Scan the history",
+          "fa": "تاریخچه را مرور کنید"
+        },
+        "body": {
+          "en": "Run git log --oneline and find your latest commit at the top.",
+          "fa": "git log --oneline را اجرا کنید و آخرین کامیت‌تان را در بالا پیدا کنید."
+        },
+        "commandSuggestions": ["git log --oneline"],
+        "expectedOutcome": {
+          "en": "Commits listed newest-first, one per line.",
+          "fa": "کامیت‌ها از جدید به قدیم، هر کدام یک خط."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Read the details",
+          "fa": "جزئیات را بخوانید"
+        },
+        "body": {
+          "en": "git log without options shows full author/date info; press q to exit the pager in real terminals.",
+          "fa": "git log بدون گزینه اطلاعات کامل نویسنده/تاریخ را نشان می‌دهد؛ در ترمینال‌های واقعی برای خروج q بزنید."
+        },
+        "commandSuggestions": ["git log"],
+        "expectedOutcome": {
+          "en": "Full commit records.",
+          "fa": "رکوردهای کامل کامیت."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Have at least two commits in the history so the log tells a story.",
+          "fa": "دست‌کم دو کامیت در تاریخچه داشته باشید تا log داستانی تعریف کند."
+        },
+        "hints": [
+          {
+            "en": "Commit once more after your first commit.",
+            "fa": "بعد از اولین کامیت یک بار دیگر کامیت کنید."
+          }
+        ],
+        "criteria": {
+          "en": "git log reports two or more commits.",
+          "fa": "git log دو کامیت یا بیشتر گزارش می‌دهد."
+        },
+        "validation": [
+          {
+            "type": "commit-count-at-least",
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-commit", "git-diff", "git-reflog"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Getting stuck in the log pager",
+          "fa": "گیرافتادن در pager مربوط به log"
+        },
+        "correction": {
+          "en": "Press q to quit; or use --oneline which prints without a pager in most setups.",
+          "fa": "q بزنید تا خارج شوید؛ یا --oneline استفاده کنید که در بیشتر تنظیمات بدون pager چاپ می‌کند."
+        }
+      }
+    ]
+  },
+  {
+    "id": "git-diff",
+    "slug": "git-diff",
+    "level": "beginner",
+    "pathId": "beginner-path",
+    "order": 10,
+    "title": {
+      "en": "git diff",
+      "fa": "git diff"
+    },
+    "summary": {
+      "en": "See exactly what changed, line by line.",
+      "fa": "دقیقاً ببینید چه چیزی خط‌به‌خط تغییر کرده است."
+    },
+    "estimatedMinutes": 6,
+    "objectives": [
+      {
+        "en": "Compare working directory, staging area, and history.",
+        "fa": "فضای کاری، ناحیه staging و تاریخچه را مقایسه کنید."
+      }
+    ],
+    "explanation": {
+      "en": "git diff shows the line-level differences between two states. Plain git diff compares your working directory to the staging area (unstaged changes). git diff --staged compares the staging area to the last commit (what you are about to record). Lines starting with + are additions, - are removals.",
+      "fa": "git diff تفاوت‌های سطح خط بین دو وضعیت را نشان می‌دهد. git diff ساده، فضای کاری را با ناحیه staging مقایسه می‌کند (تغییرات unstaged). git diff --staged ناحیه staging را با آخرین کامیت مقایسه می‌کند (آنچه می‌خواهید ثبت کنید). خطوطی که با + شروع می‌شوند افزوده‌اند، - حذف‌شده‌ها."
+    },
+    "whenToUse": {
+      "en": "Before committing — review exactly what you are about to save.",
+      "fa": "قبل از کامیت — دقیقاً بررسی کنید چه چیزی را می‌خواهید ذخیره کنید."
+    },
+    "syntax": "git diff · git diff --staged",
+    "examples": [
+      {
+        "command": "git diff",
+        "explanation": {
+          "en": "Unstaged changes only.",
+          "fa": "فقط تغییرات unstaged."
+        },
+        "expectedOutput": {
+          "en": "diff --git a/notes.md b/notes.md … +added line",
+          "fa": "diff --git a/notes.md b/notes.md … +added line"
+        }
+      },
+      {
+        "command": "git diff --staged",
+        "explanation": {
+          "en": "Everything staged for the next commit.",
+          "fa": "همه‌چیزی که برای کامیت بعدی staged شده."
+        },
+        "expectedOutput": {
+          "en": "The diff you are about to commit.",
+          "fa": "diff که می‌خواهید کامیت کنید."
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Review before staging",
+          "fa": "قبل از staging بررسی کنید"
+        },
+        "body": {
+          "en": "Change a file and run git diff to see only those edits.",
+          "fa": "فایلی را تغییر دهید و git diff را اجرا کنید تا فقط همان ویرایش‌ها را ببینید."
+        },
+        "commandSuggestions": ["git diff"],
+        "expectedOutcome": {
+          "en": "Added lines with +, removed with -.",
+          "fa": "خط‌های افزوده با +، حذف‌شده با -."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Review the staging area",
+          "fa": "ناحیه staging را بررسی کنید"
+        },
+        "body": {
+          "en": "After git add, only git diff --staged shows what will be committed.",
+          "fa": "بعد از git add، فقط git diff --staged نشان می‌دهد چه چیزی کامیت خواهد شد."
+        },
+        "commandSuggestions": ["git add .", "git diff --staged"],
+        "expectedOutcome": {
+          "en": "The staged diff — the next commit's content.",
+          "fa": "diff مربوط به staged — محتوای کامیت بعدی."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Leave at least one unstaged modification visible in git diff.",
+          "fa": "دست‌کم یک تغییر unstaged بگذارید که در git diff دیده شود."
+        },
+        "hints": [
+          {
+            "en": "Edit a file and do NOT run git add.",
+            "fa": "فایلی را ویرایش کنید و git add اجرا نکنید."
+          },
+          {
+            "en": "The check looks for modified or untracked files.",
+            "fa": "بررسی به دنبال فایل تغییریافته یا جدید می‌گردد."
+          }
+        ],
+        "criteria": {
+          "en": "The repository has modified or untracked files.",
+          "fa": "مخزن فایل تغییریافته یا جدید دارد."
+        },
+        "validation": [
+          {
+            "type": "file-modified"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-status", "git-add", "git-log"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "git diff showing nothing while files changed",
+          "fa": "خالی‌بودن git diff با وجود تغییر فایل‌ها"
+        },
+        "correction": {
+          "en": "Changes are staged then — try git diff --staged.",
+          "fa": "تغییرات staged شده‌اند — git diff --staged را امتحان کنید."
+        }
+      }
+    ]
+  }
+]

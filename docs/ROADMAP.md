@@ -13,8 +13,8 @@ begins**. Source of scope: [EZgit_Project_Handoff.md](../EZgit_Project_Handoff.m
 | 0     | Product Foundation                                               | ✅ **Complete** (2026-11-30) — report below |
 | 1     | UI & Design System                                               | ✅ **Complete** (2026-11-30)                |
 | 2     | Authentication & GitHub                                          | ✅ **Complete** (2026-11-30) — report below |
-| 3     | Git Execution Engine                                             | Not started                                 |
-| 4     | Git Learning System                                              | Not started                                 |
+| 3     | Git Execution Engine                                             | ✅ **Complete** (2026-11-30) — report below |
+| 4     | Git Learning System                                              | ✅ **Complete** (2026-11-30) — report below |
 | 5     | Stabilization & MVP Release                                      | Not started                                 |
 | —     | Post-MVP (AI, gamification, multi-workspace, advanced exercises) | Backlog                                     |
 
@@ -102,11 +102,39 @@ worker (real git) + 72 API + 77 web. **Note:** Docker itself is not available
 in the agent sandbox — `DockerSandbox` needs validation on a Docker-enabled
 host (GIT-ENGINE.md §11.2).
 
-## Phase 4 — Git Learning System
+## Phase 4 — Git Learning System — ✅ implemented
 
 Command catalog + documentation; learning paths by level; lesson content and
 steps; lesson↔terminal connection; exercise validation; progress persistence;
-visualizations; guided + free-play (Playground).
+visualizations. (Playground remains a Phase-5 polish item; AI features and the
+full gamification system are explicitly out of scope.)
+
+Implemented per LEARNING-SYSTEM.md:
+
+- **Content is data** (§2): 32 bilingual lessons (beginner 10 / intermediate 11
+  / advanced 11) + 24 command docs in `packages/learning-engine/content/catalog/`;
+  `catalog.ts` loads + validates structure and referential integrity.
+- **Lesson model** (§4): title, intro, objectives, explanation, when-to-use,
+  syntax, examples (runnable), guided steps, exercises with validation
+  criteria, related commands, common mistakes — rendered in the Learn tab of
+  the approved workspace.
+- **Level onboarding** (§2): `learning_profiles` + level modal; recommendation
+  only — never restricts access (task §2).
+- **Command reference** (§3): search, 8 categories, details with copy + **run
+  through the real engine**, common errors, risk warnings, related-command
+  navigation and related lessons.
+- **Exercise validation** (§6): real repository-state checks
+  (`ValidationCheck` union evaluated server-side against a live
+  `RepoStateSnapshot`) — pass/fail per check, persisted in `lesson_progress`.
+- **Visualizations** (§7): commit timeline, branches, staging area, working
+  directory, untracked files, files, remotes/stash/tags, HEAD — from real
+  engine output only.
+- **Progress** (§6): per (user, lesson, project), resumable, independent of
+  terminal sessions; `ProgressEventBus` is the gamification extension point.
+
+Tests: learning-engine content/validation/parsing suites (20) + API learning
+service suite (10) + web store/component suites; `pnpm check` green (240
+tests across 7 packages).
 
 ## Phase 5 — Stabilization & MVP Release
 

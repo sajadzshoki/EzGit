@@ -12,12 +12,21 @@
   "common": {
     "cancel": "Cancel",
     "close": "Close",
-    "dismiss": "Dismiss"
+    "dismiss": "Dismiss",
+    "refresh": "Refresh"
   },
   "level": {
     "beginner": "Beginner",
     "intermediate": "Intermediate",
-    "advanced": "Advanced"
+    "advanced": "Advanced",
+    "title": "What is your Git experience?",
+    "subtitle": "This picks a recommended learning path. You can change it anytime.",
+    "beginnerDesc": "New to Git — start from the basics.",
+    "intermediateDesc": "You know the basics — branches, remotes, and teamwork.",
+    "advancedDesc": "Deep internals — rebase, recovery, and history surgery.",
+    "note": "Your choice only recommends a path. Every lesson and doc stays open to you.",
+    "start": "Start learning",
+    "change": "Change level"
   },
   "github": {
     "connected": "Connected with GitHub",
@@ -110,7 +119,19 @@
     "headDesc": "HEAD points at the latest commit:",
     "branch": "Branch",
     "branchDesc": "Your work is recorded on:",
-    "note": "This visualization reads the mock sandbox state directly — it never invents history. Real repository state arrives with the execution engine in Phase 3."
+    "note": "This visualization reads the mock sandbox state directly — it never invents history. Real repository state arrives with the execution engine in Phase 3.",
+    "detached": "Detached HEAD",
+    "branches": "Branches",
+    "staged": "Staging area",
+    "unstaged": "Working directory",
+    "untracked": "Untracked files",
+    "empty": "Empty",
+    "fileTree": "Repository files",
+    "sync": "Remotes, stash & tags",
+    "remotes": "Remotes",
+    "stash": "Stashed changes",
+    "tags": "Tags",
+    "noProject": "Connect a repository to visualize its real state."
   },
   "docs": {
     "tabCommands": "Git Commands",
@@ -137,7 +158,12 @@
     "lessons": "lessons",
     "progressNote": "Progress is stored locally in this build; server-side progress arrives in Phase 4.",
     "hidePanel": "Hide documentation panel",
-    "showPanel": "Show documentation panel"
+    "showPanel": "Show documentation panel",
+    "examples": "Examples",
+    "copyExample": "Copy command",
+    "runExample": "Run in terminal",
+    "commonErrors": "Common errors",
+    "relatedLessons": "Related lessons"
   },
   "terminal": {
     "title": "Terminal",
@@ -177,5 +203,28 @@
     "NOT_FOUND": "Not found.",
     "VALIDATION_FAILED": "Invalid input.",
     "INTERNAL_ERROR": "Something went wrong. Try again."
+  },
+  "learn": {
+    "progress": "Path progress",
+    "objectives": "Learning objectives",
+    "explanation": "Explanation",
+    "whenToUse": "When to use",
+    "syntax": "Command syntax",
+    "examples": "Practical examples",
+    "expected": "Expected",
+    "currentStep": "Current step",
+    "exercises": "Exercises",
+    "mistakes": "Common mistakes",
+    "correction": "Fix",
+    "markStepDone": "Mark step done"
+  },
+  "exercises": {
+    "criteria": "Validation criteria",
+    "hints": "Show hints",
+    "check": "Check my work",
+    "passed": "Passed — your repository matches the goal!",
+    "failed": "Not yet — review the checks above and try again.",
+    "done": "Completed",
+    "noProject": "Connect a repository to validate exercises."
   }
 }

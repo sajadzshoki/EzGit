@@ -25,6 +25,8 @@ import { ProjectsController } from './projects/projects.controller.js';
 import { EXECUTION_SERVICE, ExecutionService } from './execution/execution.service.js';
 import { ExecutionController } from './execution/execution.controller.js';
 import { WORKER_CLIENT, HttpWorkerClient, type WorkerClient } from './execution/worker.client.js';
+import { LEARNING_SERVICE, LearningController } from './learning/learning.controller.js';
+import { LearningService } from './learning/learning.service.js';
 import { HealthController } from './health.controller.js';
 
 export const env = loadEnv();
@@ -37,6 +39,7 @@ export const env = loadEnv();
     ProjectsController,
     UsersController,
     ExecutionController,
+    LearningController,
   ],
   providers: [
     { provide: ENV, useValue: env },
@@ -95,6 +98,12 @@ export const env = loadEnv();
       useFactory: (db: Database, vault: TokenVault, worker: WorkerClient): ExecutionService =>
         new ExecutionService(db, vault, worker),
       inject: [DATABASE, TokenVault, WORKER_CLIENT],
+    },
+    {
+      provide: LEARNING_SERVICE,
+      useFactory: (db: Database, execution: ExecutionService): LearningService =>
+        new LearningService(db, execution),
+      inject: [DATABASE, EXECUTION_SERVICE],
     },
     { provide: APP_INTERCEPTOR, useClass: EnvelopeInterceptor },
     { provide: APP_FILTER, useClass: AllExceptionsFilter },

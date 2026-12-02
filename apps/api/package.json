@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@ezgit/git-core": "workspace:*",
+    "@ezgit/learning-engine": "workspace:*",
     "@ezgit/shared-types": "workspace:*",
     "@nestjs/common": "^11.2.12",
     "@nestjs/core": "^11.2.12",

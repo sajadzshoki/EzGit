@@ -1,0 +1,1270 @@
+[
+  {
+    "id": "git-internals",
+    "slug": "git-internals",
+    "level": "advanced",
+    "pathId": "advanced-path",
+    "order": 1,
+    "title": {
+      "en": "Git internals",
+      "fa": "مبانی داخلی Git"
+    },
+    "summary": {
+      "en": "Commits, trees, blobs, and refs — the four objects behind every command.",
+      "fa": "کامیت‌ها، treeها، blobها و refها — چهار شیء پشت هر دستور."
+    },
+    "estimatedMinutes": 9,
+    "objectives": [
+      {
+        "en": "Name Git's object types and what each stores.",
+        "fa": "انواع اشیاء Git و آنچه هر کدام ذخیره می‌کنند را نام ببرید."
+      },
+      {
+        "en": "Read refs as pointers.",
+        "fa": "refها را به‌عنوان اشاره‌گر بخوانید."
+      }
+    ],
+    "explanation": {
+      "en": "Git is a content-addressed database: every object is stored by the SHA-1 hash of its content. Blobs hold file contents, trees hold directory listings (names → hashes), commits hold a tree + parents + message + author, and refs are named pointers to commits (branches, tags). Everything else — merge, rebase, reflog — is moving these four kinds of objects and pointers.",
+      "fa": "Git یک پایگاه‌داده محتوا-نشانی‌شده است: هر شیء با هش SHA-1 محتوایش ذخیره می‌شود. blobها محتوای فایل را دارند، treeها فهرست پوشه (نام‌ها → هش‌ها)، کامیت‌ها یک tree + والدها + پیام + نویسنده، و refها اشاره‌گرهای نام‌دار به کامیت‌ها (شاخه‌ها، tagها) هستند. هر چیز دیگری — merge، rebase، reflog — جابه‌جایی همین چهار نوع شیء و اشاره‌گر است."
+    },
+    "whenToUse": {
+      "en": "When commands behave \"like magic\" and you need the real model.",
+      "fa": "وقتی دستورها «جادویی» رفتار می‌کنند و به مدل واقعی نیاز دارید."
+    },
+    "syntax": "git cat-file · git rev-parse",
+    "examples": [
+      {
+        "command": "git rev-parse HEAD",
+        "explanation": {
+          "en": "Print the commit hash HEAD points to.",
+          "fa": "هش کامیتی که HEAD به آن اشاره می‌کند را چاپ کنید."
+        },
+        "expectedOutput": {
+          "en": "a1b2c3d4e5f6… (40 hex chars)",
+          "fa": "a1b2c3d4e5f6… (۴۰ نویسه hex)"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "See the pointer",
+          "fa": "اشاره‌گر را ببینید"
+        },
+        "body": {
+          "en": "git rev-parse HEAD prints the exact commit you are on — HEAD is just a pointer to it.",
+          "fa": "git rev-parse HEAD کامیت دقیقی که رویش هستید را چاپ می‌کند — HEAD فقط یک اشاره‌گر به آن است."
+        },
+        "commandSuggestions": ["git rev-parse HEAD", "git rev-parse main"],
+        "expectedOutcome": {
+          "en": "Both print hashes; equal right after committing on main.",
+          "fa": "هر دو هش چاپ می‌کنند؛ بلافاصله بعد از کامیت روی main برابرند."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Objects live forever (mostly)",
+          "fa": "اشیاء (تقریباً) همیشه زنده‌اند"
+        },
+        "body": {
+          "en": "Even \"lost\" commits remain in the object database until garbage collection — the reflog lesson uses this.",
+          "fa": "حتی کامیت‌های «گم‌شده» تا قبل از garbage collection در پایگاه‌داده اشیاء می‌مانند — درس reflog از همین استفاده می‌کند."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Resolve HEAD to a concrete commit hash.",
+          "fa": "HEAD را به یک هش کامیت مشخص برسانید."
+        },
+        "hints": [
+          {
+            "en": "git rev-parse HEAD",
+            "fa": "git rev-parse HEAD"
+          }
+        ],
+        "criteria": {
+          "en": "History contains commits to resolve.",
+          "fa": "تاریخچه برای resolve کردن کامیت دارد."
+        },
+        "validation": [
+          {
+            "type": "commit-exists"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-log", "git-reflog"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Treating hashes as random garbage",
+          "fa": "برخورد با هش‌ها به‌عنوان آشغال تصادفی"
+        },
+        "correction": {
+          "en": "A hash IS the content's identity — that is why Git can verify everything.",
+          "fa": "هش همان هویت محتواست — به همین دلیل Git می‌تواند همه‌چیز را راستی‌آزمایی کند."
+        }
+      }
+    ]
+  },
+  {
+    "id": "head",
+    "slug": "head",
+    "level": "advanced",
+    "pathId": "advanced-path",
+    "order": 2,
+    "title": {
+      "en": "HEAD",
+      "fa": "HEAD"
+    },
+    "summary": {
+      "en": "The pointer that answers \"where am I?\".",
+      "fa": "اشاره‌گری که به «کجا هستم؟» پاسخ می‌دهد."
+    },
+    "estimatedMinutes": 6,
+    "objectives": [
+      {
+        "en": "Explain HEAD as a pointer to the current branch or commit.",
+        "fa": "HEAD را به‌عنوان اشاره‌گری به شاخه یا کامیت فعلی توضیح دهید."
+      }
+    ],
+    "explanation": {
+      "en": "HEAD is a special pointer: usually it points to the current branch (and the branch points to the commit). Commands like commit move the branch — and HEAD moves with it. When HEAD points directly at a commit (detached), new commits do not belong to any branch. Reading error messages through the HEAD model makes them obvious.",
+      "fa": "HEAD یک اشاره‌گر خاص است: معمولاً به شاخه فعلی اشاره می‌کند (و شاخه به کامیت). دستورهایی مثل commit شاخه را جابه‌جا می‌کنند — و HEAD همراهش می‌رود. وقتی HEAD مستقیماً به یک کامیت اشاره می‌کند (جداشده)، کامیت‌های جدید به هیچ شاخه‌ای تعلق ندارند. خواندن پیام‌های خطا با مدل HEAD، آن‌ها را واضح می‌کند."
+    },
+    "whenToUse": {
+      "en": "Whenever Git messages mention HEAD and you are unsure what moved.",
+      "fa": "هر وقت پیام‌های Git به HEAD اشاره می‌کنند و مطمئن نیستید چه چیزی جابه‌جا شده."
+    },
+    "syntax": "git rev-parse HEAD · git status",
+    "examples": [
+      {
+        "command": "git status",
+        "explanation": {
+          "en": "Its first line names where HEAD is.",
+          "fa": "اولین خطش جای HEAD را نام می‌برد."
+        },
+        "expectedOutput": {
+          "en": "On branch main / HEAD detached at a1b2c3d",
+          "fa": "On branch main / HEAD detached at a1b2c3d"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Locate HEAD",
+          "fa": "HEAD را پیدا کنید"
+        },
+        "body": {
+          "en": "git status tells you immediately: \"On branch X\" or \"HEAD detached\".",
+          "fa": "git status فوراً می‌گوید: «On branch X» یا «HEAD detached»."
+        },
+        "commandSuggestions": ["git status"],
+        "expectedOutcome": {
+          "en": "You can say where HEAD points.",
+          "fa": "می‌توانید بگویید HEAD به کجا اشاره می‌کند."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Keep HEAD on a named branch.",
+          "fa": "HEAD را روی یک شاخه نام‌دار نگه دارید."
+        },
+        "hints": [
+          {
+            "en": "git switch main attaches HEAD to main.",
+            "fa": "git switch main را به main وصل می‌کند."
+          }
+        ],
+        "criteria": {
+          "en": "HEAD is on a branch.",
+          "fa": "HEAD روی یک شاخه است."
+        },
+        "validation": [
+          {
+            "type": "head-on-branch",
+            "name": "main"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-checkout", "git-reflog", "git-switch"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Reading \"HEAD detached\" as a fatal error",
+          "fa": "خواندن «HEAD detached» به‌عنوان خطای مرگبار"
+        },
+        "correction": {
+          "en": "It is a state, not an error — commit or switch to a branch to move on.",
+          "fa": "یک وضعیت است، نه خطا — کامیت کنید یا به شاخه‌ای بروید تا ادامه دهید."
+        }
+      }
+    ]
+  },
+  {
+    "id": "detached-head",
+    "slug": "detached-head",
+    "level": "advanced",
+    "pathId": "advanced-path",
+    "order": 3,
+    "title": {
+      "en": "Detached HEAD",
+      "fa": "HEAD جداشده"
+    },
+    "summary": {
+      "en": "What it means, why it happens, and how to keep the work.",
+      "fa": "یعنی چه، چرا رخ می‌دهد و چگونه کار را نگه دارید."
+    },
+    "estimatedMinutes": 8,
+    "objectives": [
+      {
+        "en": "Recognise a detached HEAD state.",
+        "fa": "وضعیت HEAD جداشده را تشخیص دهید."
+      },
+      {
+        "en": "Preserve work made in that state.",
+        "fa": "کار انجام‌شده در آن وضعیت را حفظ کنید."
+      }
+    ],
+    "explanation": {
+      "en": "Checking out a commit (not a branch) detaches HEAD: you stand on a commit with no branch name attached. Commits you make here are real — but nothing points to them, so they are easy to \"lose\" (the reflog finds them). To keep work: create a branch before leaving (git switch -c rescue).",
+      "fa": "برداشتن یک کامیت (نه شاخه) HEAD را جدا می‌کند: روی کامیتی می‌ایستید که هیچ نام شاخه‌ای به آن وصل نیست. کامیت‌هایی که اینجا می‌سازید واقعی‌اند — اما هیچ‌چیزی به آن‌ها اشاره نمی‌کند، بنابراین راحت «گم» می‌شوند (reflog پیدایشان می‌کند). برای نگه‌داشتن کار: قبل از رفتن شاخه بسازید (git switch -c rescue)."
+    },
+    "whenToUse": {
+      "en": "When you check out an old commit to test something and end up making changes.",
+      "fa": "وقتی برای آزمایش یک کامیت قدیمی را برمی‌دارید و آخرش تغییر می‌دهید."
+    },
+    "syntax": "git switch -c <branch>",
+    "examples": [
+      {
+        "command": "git switch -c rescue",
+        "explanation": {
+          "en": "Save the detached work on a new branch.",
+          "fa": "کار جداشده را روی شاخه جدید ذخیره کنید."
+        },
+        "expectedOutput": {
+          "en": "Switched to a new branch 'rescue'",
+          "fa": "Switched to a new branch 'rescue'"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Recognise the state",
+          "fa": "وضعیت را تشخیص دهید"
+        },
+        "body": {
+          "en": "git status says \"HEAD detached at …\" — that is your cue.",
+          "fa": "git status می‌گوید «HEAD detached at …» — این نشانه شماست."
+        },
+        "commandSuggestions": ["git status"],
+        "expectedOutcome": {
+          "en": "You can tell attached from detached.",
+          "fa": "می‌توانید متصل را از جدا تشخیص دهید."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Rescue the work",
+          "fa": "کار را نجات دهید"
+        },
+        "body": {
+          "en": "git switch -c rescue turns \"nothing points here\" into a named branch instantly.",
+          "fa": "git switch -c rescue «هیچ‌چیز اینجا اشاره نمی‌کند» را فوراً به شاخه‌ای نام‌دار تبدیل می‌کند."
+        },
+        "commandSuggestions": ["git switch -c rescue"],
+        "expectedOutcome": {
+          "en": "HEAD is attached again.",
+          "fa": "HEAD دوباره متصل است."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Return HEAD to an attached state on main.",
+          "fa": "HEAD را به وضعیت متصل روی main برگردانید."
+        },
+        "hints": [
+          {
+            "en": "git switch main",
+            "fa": "git switch main"
+          }
+        ],
+        "criteria": {
+          "en": "HEAD is on main.",
+          "fa": "HEAD روی main است."
+        },
+        "validation": [
+          {
+            "type": "head-on-branch",
+            "name": "main"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-log", "git-switch", "git-reflog", "git-checkout"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Committing on a detached HEAD and switching away silently",
+          "fa": "کامیت روی HEAD جداشده و بی‌صدا رفتن"
+        },
+        "correction": {
+          "en": "git switch -c name BEFORE leaving — or recover the hash later via reflog.",
+          "fa": "قبل از رفتن git switch -c name کنید — یا بعداً هش را با reflog بازیابی کنید."
+        }
+      }
+    ]
+  },
+  {
+    "id": "git-rebase",
+    "slug": "git-rebase",
+    "level": "advanced",
+    "pathId": "advanced-path",
+    "order": 4,
+    "title": {
+      "en": "git rebase",
+      "fa": "git rebase"
+    },
+    "summary": {
+      "en": "Replay your work on a new base for a clean history.",
+      "fa": "کارتان را روی پایه جدید بازپخش کنید برای تاریخچه تمیز."
+    },
+    "estimatedMinutes": 10,
+    "objectives": [
+      {
+        "en": "Rebase a feature branch onto an updated main.",
+        "fa": "شاخه قابلیت را روی main به‌روزشده بازپخش کنید."
+      },
+      {
+        "en": "Know the golden rule of rebasing.",
+        "fa": "قانون طلایی rebase را بدانید."
+      }
+    ],
+    "explanation": {
+      "en": "git rebase takes your commits and replays them on top of another commit, producing a straight line instead of merge bubbles. It rewrites commit hashes — which is why the golden rule says: never rebase commits that others have based work on. Rebase your own feature branch before merging; merge shared history.",
+      "fa": "git rebase کامیت‌های شما را می‌گیرد و بالای کامیت دیگری بازپخش می‌کند و به‌جای حباب‌های ادغام یک خط صاف می‌سازد. هش کامیت‌ها را بازنویسی می‌کند — به همین دلیل قانون طلایی می‌گوید: هرگز کامیت‌هایی که دیگران رویشان کار کرده‌اند را rebase نکنید. شاخه قابلیت خودتان را قبل از ادغام rebase کنید؛ تاریخچه مشترک را merge کنید."
+    },
+    "whenToUse": {
+      "en": "Before merging your own feature branch, to keep history linear.",
+      "fa": "قبل از ادغام شاخه قابلیت خودتان، برای خطی‌نگه‌داشتن تاریخچه."
+    },
+    "syntax": "git rebase <base>",
+    "examples": [
+      {
+        "command": "git rebase main",
+        "explanation": {
+          "en": "Replay current branch commits onto main.",
+          "fa": "کامیت‌های شاخه فعلی را روی main بازپخش کنید."
+        },
+        "expectedOutput": {
+          "en": "Successfully rebased and updated refs/heads/feature.",
+          "fa": "Successfully rebased and updated refs/heads/feature."
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Rebase your branch",
+          "fa": "شاخه‌تان را rebase کنید"
+        },
+        "body": {
+          "en": "On your feature branch with main ahead: git rebase main re-plays your commits.",
+          "fa": "روی شاخه قابلیت وقتی main جلوتر است: git rebase main کامیت‌های شما را بازپخش می‌کند."
+        },
+        "commandSuggestions": ["git rebase main"],
+        "expectedOutcome": {
+          "en": "A linear history; new hashes for your commits.",
+          "fa": "تاریخچه خطی؛ هش‌های جدید برای کامیت‌های شما."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Interrupted rebase",
+          "fa": "rebase ناتمام"
+        },
+        "body": {
+          "en": "Conflicts pause the rebase: resolve, git add, git rebase --continue — or git rebase --abort to back out entirely.",
+          "fa": "Conflictها rebase را متوقف می‌کنند: حل کنید، git add و git rebase --continue — یا git rebase --abort برای خروج کامل."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Finish with a clean tree and HEAD on main.",
+          "fa": "با درخت تمیز و HEAD روی main تمام کنید."
+        },
+        "hints": [
+          {
+            "en": "git switch main when done experimenting.",
+            "fa": "وقتی آزمایش تمام شد git switch main کنید."
+          }
+        ],
+        "criteria": {
+          "en": "HEAD is on main and the tree is clean.",
+          "fa": "HEAD روی main است و درخت تمیز است."
+        },
+        "validation": [
+          {
+            "type": "head-on-branch",
+            "name": "main"
+          },
+          {
+            "type": "working-tree-clean"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-merge", "git-reflog", "git-reset"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Rebasing a branch teammates already pulled",
+          "fa": "rebase کردن شاخه‌ای که هم‌تیمی‌ها قبلاً pull کرده‌اند"
+        },
+        "correction": {
+          "en": "Rewritten hashes break their history — merge instead.",
+          "fa": "هش‌های بازنویسی‌شده تاریخچه آن‌ها را می‌شکند — در عوض merge کنید."
+        }
+      }
+    ]
+  },
+  {
+    "id": "git-cherry-pick",
+    "slug": "git-cherry-pick",
+    "level": "advanced",
+    "pathId": "advanced-path",
+    "order": 5,
+    "title": {
+      "en": "git cherry-pick",
+      "fa": "git cherry-pick"
+    },
+    "summary": {
+      "en": "Copy a single commit from one branch to another.",
+      "fa": "یک کامیت را از شاخه‌ای به شاخه دیگر کپی کنید."
+    },
+    "estimatedMinutes": 9,
+    "objectives": [
+      {
+        "en": "Apply one specific commit onto the current branch.",
+        "fa": "یک کامیت مشخص را روی شاخه فعلی اعمال کنید."
+      }
+    ],
+    "explanation": {
+      "en": "git cherry-pick <hash> takes one commit and applies its change as a NEW commit on the current branch. The original stays where it was — this is a copy, not a move. It is perfect for \"this bug fix also belongs on the release branch\" and dangerous as a substitute for merging whole features (duplicated commits multiply).",
+      "fa": "git cherry-pick <hash> یک کامیت را می‌گیرد و تغییرش را به‌عنوان کامیتی جدید روی شاخه فعلی اعمال می‌کند. اصلی سر جایش می‌ماند — این کپی است، نه جابه‌جایی. برای «این رفع باگ در شاخه release هم باید باشد» عالی است و به‌عنوان جایگزین ادغام قابلیت‌های کامل خطرناک (کامیت‌های تکراری زیاد می‌شوند)."
+    },
+    "whenToUse": {
+      "en": "When one specific commit must land on another branch.",
+      "fa": "وقتی یک کامیت مشخص باید روی شاخه دیگری بنشیند."
+    },
+    "syntax": "git cherry-pick <commit>",
+    "examples": [
+      {
+        "command": "git cherry-pick a1b2c3d",
+        "explanation": {
+          "en": "Copy commit a1b2c3d here.",
+          "fa": "کامیت a1b2c3d را اینجا کپی کنید."
+        },
+        "expectedOutput": {
+          "en": "[main e4f5a6b] Fix typo in README (1 file changed)",
+          "fa": "[main e4f5a6b] Fix typo in README (1 file changed)"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Pick one commit",
+          "fa": "یک کامیت را بردارید"
+        },
+        "body": {
+          "en": "Find a fix commit's hash in git log, switch branches, and cherry-pick it.",
+          "fa": "هش کامیت رفع را در git log پیدا کنید، شاخه عوض کنید و cherry-pick کنید."
+        },
+        "commandSuggestions": ["git log --oneline", "git cherry-pick <hash>"],
+        "expectedOutcome": {
+          "en": "A new commit with the same change appears here.",
+          "fa": "کامیت جدیدی با همان تغییر اینجا ظاهر می‌شود."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Keep main healthy (clean tree) while practicing copies.",
+          "fa": "main را سالم نگه دارید (درخت تمیز) در حین تمرین کپی."
+        },
+        "hints": [
+          {
+            "en": "Switch back to main when done.",
+            "fa": "وقتی تمام شد به main برگردید."
+          }
+        ],
+        "criteria": {
+          "en": "HEAD is on main and the tree is clean.",
+          "fa": "HEAD روی main است و درخت تمیز است."
+        },
+        "validation": [
+          {
+            "type": "head-on-branch",
+            "name": "main"
+          },
+          {
+            "type": "working-tree-clean"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-rebase", "git-log", "git-merge"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Cherry-picking instead of merging, then losing track of duplicates",
+          "fa": "cherry-pick به‌جای merge و گم‌کردن رد نسخه‌های تکراری"
+        },
+        "correction": {
+          "en": "Cherry-pick for single fixes across branches; merge for whole lines of work.",
+          "fa": "cherry-pick برای رفع‌های تکی بین شاخه‌ها؛ merge برای خطوط کاری کامل."
+        }
+      }
+    ]
+  },
+  {
+    "id": "git-reset",
+    "slug": "git-reset",
+    "level": "advanced",
+    "pathId": "advanced-path",
+    "order": 6,
+    "title": {
+      "en": "git reset",
+      "fa": "git reset"
+    },
+    "summary": {
+      "en": "Undo commits or unstage changes — with three safety gears.",
+      "fa": "کامیت‌ها را برگردانید یا تغییرات را unstaged کنید — با سه دنده ایمنی."
+    },
+    "estimatedMinutes": 10,
+    "objectives": [
+      {
+        "en": "Use --soft, --mixed, and --hard deliberately.",
+        "fa": "از --soft، --mixed و --hard آگاهانه استفاده کنید."
+      },
+      {
+        "en": "Know which mode destroys work.",
+        "fa": "بدانید کدام حالت کار را نابود می‌کند."
+      }
+    ],
+    "explanation": {
+      "en": "git reset moves the current branch pointer — and depending on the mode, your staging area and working files too. --soft keeps all changes staged (great for re-shaping commits). --mixed (default) unstages but keeps your file edits. --hard discards EVERYTHING back to the commit — unrecoverable without the reflog. Reset is local history surgery; EZgit blocks rewriting pushed history remotely.",
+      "fa": "git reset اشاره‌گر شاخه فعلی را جابه‌جا می‌کند — و بسته به حالت، ناحیه staging و فایل‌های کاری‌تان را هم. --soft همه تغییرات را staged نگه می‌دارد (عالی برای شکل‌دهی مجدد کامیت‌ها). --mixed (پیش‌فرض) unstaged می‌کند اما ویرایش فایل‌ها را نگه می‌دارد. --hard همه‌چیز را تا آن کامیت دور می‌ریزد — بدون reflog غیرقابل‌بازیابی. reset جراحی تاریخچه محلی است؛ EZgit بازنویسی تاریخچه push‌شده در remote را مسدود می‌کند."
+    },
+    "whenToUse": {
+      "en": "Unstaging a file, reshaping the last commits, or recovering to a known state.",
+      "fa": "unstaged کردن فایل، شکل‌دهی مجدد کامیت‌های آخر، یا بازیابی به وضعیت شناخته‌شده."
+    },
+    "syntax": "git reset [--soft|--mixed|--hard] <commit>",
+    "examples": [
+      {
+        "command": "git reset --soft HEAD~1",
+        "explanation": {
+          "en": "Undo the last commit but keep its changes staged.",
+          "fa": "آخرین کامیت را برگردانید اما تغییراتش را staged نگه دارید."
+        },
+        "expectedOutput": {
+          "en": "Silent; the commit disappears from the branch, changes stay staged.",
+          "fa": "بی‌صدا؛ کامیت از شاخه ناپدید می‌شود، تغییرات staged می‌مانند."
+        }
+      },
+      {
+        "command": "git reset --hard HEAD",
+        "explanation": {
+          "en": "Discard every uncommitted change. Destructive!",
+          "fa": "همه تغییرات کامیت‌نشده را دور بریزید. مخرب!"
+        },
+        "expectedOutput": {
+          "en": "HEAD is now at a1b2c3d / files match the commit exactly.",
+          "fa": "HEAD is now at a1b2c3d / فایل‌ها دقیقاً با کامیت یکسان می‌شوند."
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Unstage safely",
+          "fa": "unstaged امن"
+        },
+        "body": {
+          "en": "git reset (mixed) unstages everything but keeps your edits — the safest gear.",
+          "fa": "git reset (mixed) همه را unstaged می‌کند اما ویرایش‌ها را نگه می‌دارد — امن‌ترین دنده."
+        },
+        "commandSuggestions": ["git reset"],
+        "expectedOutcome": {
+          "en": "Changes move from staged to unstaged.",
+          "fa": "تغییرات از staged به unstaged می‌روند."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Reshape the last commit",
+          "fa": "شکل‌دهی مجدد آخرین کامیت"
+        },
+        "body": {
+          "en": "git reset --soft HEAD~1 takes the commit apart so you can recommit better.",
+          "fa": "git reset --soft HEAD~1 کامیت را باز می‌کند تا بهتر کامیت کنید."
+        },
+        "commandSuggestions": ["git reset --soft HEAD~1"],
+        "expectedOutcome": {
+          "en": "The commit is gone from the branch; changes are staged.",
+          "fa": "کامیت از شاخه حذف می‌شود؛ تغییرات staged هستند."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Practice without destroying anything: end with a clean tree on main.",
+          "fa": "بدون نابودی چیزی تمرین کنید: با درخت تمیز روی main تمام کنید."
+        },
+        "hints": [
+          {
+            "en": "git status to check yourself constantly.",
+            "fa": "برای بررسی مداوم git status کنید."
+          },
+          {
+            "en": "The reset practice can be done with --soft (non-destructive).",
+            "fa": "تمرین reset با --soft (غیرمخرب) قابل انجام است."
+          }
+        ],
+        "criteria": {
+          "en": "HEAD is on main and the tree is clean.",
+          "fa": "HEAD روی main است و درخت تمیز است."
+        },
+        "validation": [
+          {
+            "type": "head-on-branch",
+            "name": "main"
+          },
+          {
+            "type": "working-tree-clean"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-reflog", "git-revert", "git-checkout", "git-add"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "git reset --hard to \"clean up\" uncommitted work",
+          "fa": "استفاده از git reset --hard برای «تمیزکاری» کار کامیت‌نشده"
+        },
+        "correction": {
+          "en": "--hard destroys edits permanently. Stash instead if you might want them.",
+          "fa": "--hard ویرایش‌ها را برای همیشه نابود می‌کند. اگر ممکن است لازمشان شود stash کنید."
+        }
+      }
+    ],
+    "visualization": {
+      "kind": "commit-graph",
+      "commandIds": ["git-reset", "git-revert"]
+    }
+  },
+  {
+    "id": "git-revert",
+    "slug": "git-revert",
+    "level": "advanced",
+    "pathId": "advanced-path",
+    "order": 7,
+    "title": {
+      "en": "git revert",
+      "fa": "git revert"
+    },
+    "summary": {
+      "en": "Undo a commit by making a new, honest commit.",
+      "fa": "یک کامیت را با ساختن کامیتی جدید و صادق برگردانید."
+    },
+    "estimatedMinutes": 8,
+    "objectives": [
+      {
+        "en": "Reverse a change without rewriting history.",
+        "fa": "بدون بازنویسی تاریخچه، تغییری را معکوس کنید."
+      }
+    ],
+    "explanation": {
+      "en": "git revert <commit> creates a NEW commit that applies the inverse of the target commit. History keeps its truth: the mistake and its undoing are both visible. This is the safe undo for anything shared or pushed — the counterpart of reset for public history.",
+      "fa": "git revert <commit> کامیت جدیدی می‌سازد که وارونه کامیت هدف را اعمال می‌کند. تاریخچه صادق می‌ماند: اشتباه و برگرداندنش هر دو دیده می‌شوند. این بازگشت امن برای هر چیز مشترک یا push‌شده است — همتای reset برای تاریخچه عمومی."
+    },
+    "whenToUse": {
+      "en": "When a pushed commit must be undone.",
+      "fa": "وقتی کامیت push‌شده‌ای باید برگردد."
+    },
+    "syntax": "git revert <commit>",
+    "examples": [
+      {
+        "command": "git revert a1b2c3d",
+        "explanation": {
+          "en": "Create a commit that undoes a1b2c3d.",
+          "fa": "کامیتی بسازید که a1b2c3d را برگرداند."
+        },
+        "expectedOutput": {
+          "en": "[main f7e8d9c] Revert \"Add broken parser\" (1 file changed)",
+          "fa": "[main f7e8d9c] Revert \"Add broken parser\" (1 file changed)"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Revert a bad commit",
+          "fa": "کامیت بد را برگردانید"
+        },
+        "body": {
+          "en": "Pick a commit from the log and revert it — the change is undone, the history is complete.",
+          "fa": "کامیتی را از log انتخاب و revert کنید — تغییر برگردانده می‌شود، تاریخچه کامل است."
+        },
+        "commandSuggestions": ["git log --oneline", "git revert <hash>"],
+        "expectedOutcome": {
+          "en": "A new \"Revert …\" commit appears.",
+          "fa": "کامیت جدید «Revert …» ظاهر می‌شود."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "End with a clean tree on main after practicing reverts.",
+          "fa": "بعد از تمرین revertها با درخت تمیز روی main تمام کنید."
+        },
+        "hints": [
+          {
+            "en": "Revert is non-destructive — commits only grow.",
+            "fa": "revert غیرمخرب است — کامیت‌ها فقط زیاد می‌شوند."
+          }
+        ],
+        "criteria": {
+          "en": "HEAD is on main and the tree is clean.",
+          "fa": "HEAD روی main است و درخت تمیز است."
+        },
+        "validation": [
+          {
+            "type": "head-on-branch",
+            "name": "main"
+          },
+          {
+            "type": "working-tree-clean"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-reset", "git-log", "git-cherry-pick"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Resetting a pushed commit instead of reverting it",
+          "fa": "reset کردن کامیت push‌شده به‌جای revert"
+        },
+        "correction": {
+          "en": "Reset rewrites others' history; revert is the polite, safe undo.",
+          "fa": "reset تاریخچه دیگران را بازنویسی می‌کند؛ revert بازگشت مؤدبانه و امن است."
+        }
+      }
+    ]
+  },
+  {
+    "id": "git-reflog",
+    "slug": "git-reflog",
+    "level": "advanced",
+    "pathId": "advanced-path",
+    "order": 8,
+    "title": {
+      "en": "git reflog",
+      "fa": "git reflog"
+    },
+    "summary": {
+      "en": "Your safety net: every move HEAD has made.",
+      "fa": "تور ایمنی شما: هر جابه‌جایی که HEAD کرده است."
+    },
+    "estimatedMinutes": 7,
+    "objectives": [
+      {
+        "en": "Find \"lost\" commits and branches.",
+        "fa": "کامیت‌ها و شاخه‌های «گم‌شده» را پیدا کنید."
+      }
+    ],
+    "explanation": {
+      "en": "The reflog records every update to HEAD and local refs — commits, resets, switches, rebases. Even after a botched reset --hard, the \"lost\" commits are listed here with their hashes. git reflog shows the timeline; git reset --hard <hash> (or git switch -c rescue <hash>) brings work back. The reflog is local and expires after ~90 days.",
+      "fa": "reflog هر به‌روزرسانی HEAD و refهای محلی را ثبت می‌کند — کامیت‌ها، resetها، جابه‌جایی‌ها، rebaseها. حتی بعد از یک reset --hard خراب، کامیت‌های «گم‌شده» اینجا با هش‌هایشان فهرست شده‌اند. git reflog خط زمانی را نشان می‌دهد؛ git reset --hard <hash> (یا git switch -c rescue <hash>) کار را برمی‌گرداند. reflog محلی است و بعد از ~۹۰ روز منقضی می‌شود."
+    },
+    "whenToUse": {
+      "en": "After any operation that \"lost\" work — reset, rebase, deleted branch.",
+      "fa": "بعد از هر عملیاتی که کار را «گم» کرده — reset، rebase، شاخه حذف‌شده."
+    },
+    "syntax": "git reflog",
+    "examples": [
+      {
+        "command": "git reflog",
+        "explanation": {
+          "en": "List recent HEAD movements.",
+          "fa": "جابه‌جایی‌های اخیر HEAD را فهرست کنید."
+        },
+        "expectedOutput": {
+          "en": "a1b2c3d HEAD@{0}: reset: moving to HEAD~1 / d4e5f6a HEAD@{1}: commit: …",
+          "fa": "a1b2c3d HEAD@{0}: reset: moving to HEAD~1 / d4e5f6a HEAD@{1}: commit: …"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Read the timeline",
+          "fa": "خط زمانی را بخوانید"
+        },
+        "body": {
+          "en": "Every operation you performed this session appears in git reflog.",
+          "fa": "هر عملیاتی که در این جلسه انجام دادید در git reflog ظاهر می‌شود."
+        },
+        "commandSuggestions": ["git reflog"],
+        "expectedOutcome": {
+          "en": "A numbered list of states with hashes.",
+          "fa": "فهرست شماره‌گذاری‌شده از وضعیت‌ها با هش."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Rescue a lost commit",
+          "fa": "کامیت گم‌شده را نجات دهید"
+        },
+        "body": {
+          "en": "Find the hash you \"lost\", then git switch -c rescue <hash> names it again.",
+          "fa": "هشی که «گم» کردید را پیدا کنید، بعد git switch -c rescue <hash> دوباره نامش می‌زند."
+        },
+        "commandSuggestions": ["git switch -c rescue <hash>"],
+        "expectedOutcome": {
+          "en": "The work is on a branch again.",
+          "fa": "کار دوباره روی شاخه است."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Verify the reflog has memory of your recent work (commits recorded).",
+          "fa": "تأیید کنید reflog حافظه کار اخیر شما را دارد (کامیت‌ها ثبت شده‌اند)."
+        },
+        "hints": [
+          {
+            "en": "Any commit updates the reflog.",
+            "fa": "هر کامیتی reflog را به‌روز می‌کند."
+          }
+        ],
+        "criteria": {
+          "en": "History contains commits (reflog entries follow).",
+          "fa": "تاریخچه کامیت دارد (ورودی‌های reflog در پی‌اند)."
+        },
+        "validation": [
+          {
+            "type": "commit-exists"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-reset", "git-checkout", "git-reflog"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Believing reset --hard means gone forever",
+          "fa": "باور اینکه reset --hard یعنی برای همیشه رفته"
+        },
+        "correction": {
+          "en": "Almost never true — find the hash in git reflog first.",
+          "fa": "تقریباً هیچ‌وقت درست نیست — اول هش را در git reflog پیدا کنید."
+        }
+      }
+    ]
+  },
+  {
+    "id": "git-bisect",
+    "slug": "git-bisect",
+    "level": "advanced",
+    "pathId": "advanced-path",
+    "order": 9,
+    "title": {
+      "en": "git bisect",
+      "fa": "git bisect"
+    },
+    "summary": {
+      "en": "Find the commit that broke things — by binary search.",
+      "fa": "کامیتی که خراب کرده را با جست‌وجوی دودویی پیدا کنید."
+    },
+    "estimatedMinutes": 8,
+    "objectives": [
+      {
+        "en": "Run a bisect session to isolate a regression.",
+        "fa": "یک جلسه bisect برای جداکردن regression اجرا کنید."
+      }
+    ],
+    "explanation": {
+      "en": "git bisect binary-searches history: mark the current (bad) state and an old (good) commit, and Git checks out the midpoint for you to test. After a few rounds — logarithmic in the number of commits — it names the exact culprit. git bisect reset ends the session.",
+      "fa": "git bisect تاریخچه را جست‌وجوی دودویی می‌کند: وضعیت فعلی (bad) و یک کامیت قدیمی (good) را علامت بزنید و Git نقطه میانی را برای آزمایش شما بررسی می‌کند. بعد از چند دور — لگاریتمی نسبت به تعداد کامیت‌ها — مقصر دقیق را نام می‌برد. git bisect reset جلسه را تمام می‌کند."
+    },
+    "whenToUse": {
+      "en": "When something used to work and now it doesn't — and you don't know when it broke.",
+      "fa": "وقتی چیزی قبلاً کار می‌کرده و حالا نه — و نمی‌دانید کی خراب شده."
+    },
+    "syntax": "git bisect start · git bisect bad · git bisect good <commit>",
+    "examples": [
+      {
+        "command": "git bisect good a1b2c3d",
+        "explanation": {
+          "en": "Mark a known-good commit.",
+          "fa": "یک کامیت خوب شناخته‌شده را علامت بزنید."
+        },
+        "expectedOutput": {
+          "en": "Bisecting: 3 revisions left to test after this.",
+          "fa": "Bisecting: 3 revisions left to test after this."
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "The rhythm of bisect",
+          "fa": "ریتم bisect"
+        },
+        "body": {
+          "en": "start → bad (now) → good (old hash) → test → good/bad → … → culprit → reset.",
+          "fa": "شروع → bad (الان) → good (هش قدیمی) → آزمایش → good/bad → … → مقصر → reset."
+        },
+        "commandSuggestions": ["git bisect start", "git bisect bad", "git bisect good <old-hash>"],
+        "expectedOutcome": {
+          "en": "Git jumps to a midpoint commit.",
+          "fa": "Git به کامیت نقطه میانی می‌پرد."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Finish the session",
+          "fa": "جلسه را تمام کنید"
+        },
+        "body": {
+          "en": "Always end with git bisect reset so HEAD returns to your branch.",
+          "fa": "همیشه با git bisect reset تمام کنید تا HEAD به شاخه‌تان برگردد."
+        },
+        "commandSuggestions": ["git bisect reset"],
+        "expectedOutcome": {
+          "en": "Back on your original branch.",
+          "fa": "برگشت به شاخه اصلی."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Finish any bisect practice back on main with a clean tree.",
+          "fa": "تمرین bisect را روی main با درخت تمیز تمام کنید."
+        },
+        "hints": [
+          {
+            "en": "git bisect reset exits a session at any point.",
+            "fa": "git bisect reset در هر لحظه از جلسه خارج می‌شود."
+          }
+        ],
+        "criteria": {
+          "en": "HEAD is on main and the tree is clean.",
+          "fa": "HEAD روی main است و درخت تمیز است."
+        },
+        "validation": [
+          {
+            "type": "head-on-branch",
+            "name": "main"
+          },
+          {
+            "type": "working-tree-clean"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-log", "git-reflog"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Forgetting git bisect reset and staying on random commits",
+          "fa": "فراموش‌کردن git bisect reset و ماندن روی کامیت‌های تصادفی"
+        },
+        "correction": {
+          "en": "Reset is part of the workflow — end every session with it.",
+          "fa": "reset بخشی از گردش کار است — هر جلسه را با آن تمام کنید."
+        }
+      }
+    ]
+  },
+  {
+    "id": "git-tag",
+    "slug": "git-tag",
+    "level": "advanced",
+    "pathId": "advanced-path",
+    "order": 10,
+    "title": {
+      "en": "git tag",
+      "fa": "git tag"
+    },
+    "summary": {
+      "en": "Name important commits — releases, milestones.",
+      "fa": "کامیت‌های مهم را نام‌گذاری کنید — انتشارها، نقاط عطف."
+    },
+    "estimatedMinutes": 7,
+    "objectives": [
+      {
+        "en": "Create and list tags for releases.",
+        "fa": "برای انتشارها tag بسازید و فهرست کنید."
+      }
+    ],
+    "explanation": {
+      "en": "A tag is a permanent, named pointer to a commit — unlike branches, it never moves. Lightweight tags (git tag v1.0) are simple pointers; annotated tags (git tag -a v1.0 -m \"…\") store author, date, and message, and are what releases should use. Tags travel to the remote with git push origin <tag>.",
+      "fa": "tag یک اشاره‌گر دائمی و نام‌دار به کامیت است — برخلاف شاخه‌ها هرگز جابه‌جا نمی‌شود. tagهای سبک (git tag v1.0) اشاره‌گرهای ساده‌اند؛ tagهای توضیح‌دار (git tag -a v1.0 -m «…») نویسنده، تاریخ و پیام ذخیره می‌کنند و چیزی هستند که انتشارها باید استفاده کنند. tagها با git push origin <tag> به remote می‌روند."
+    },
+    "whenToUse": {
+      "en": "Marking releases and milestones you need to find forever.",
+      "fa": "علامت‌زدن انتشارها و نقاط عطفی که باید برای همیشه پیدایشان کنید."
+    },
+    "syntax": "git tag <name> · git tag -a <name> -m \"message\"",
+    "examples": [
+      {
+        "command": "git tag -a v1.0 -m \"First stable release\"",
+        "explanation": {
+          "en": "Create an annotated tag.",
+          "fa": "یک tag توضیح‌دار بسازید."
+        },
+        "expectedOutput": {
+          "en": "Silent; git tag lists v1.0.",
+          "fa": "بی‌صدا؛ git tag مربوط به v1.0 را فهرست می‌کند."
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Tag a release",
+          "fa": "روی انتشار tag بزنید"
+        },
+        "body": {
+          "en": "On a commit worth remembering: git tag -a v0.1 -m \"practice release\".",
+          "fa": "روی کامیتی که ارزش یادآوری دارد: git tag -a v0.1 -m «practice release»."
+        },
+        "commandSuggestions": ["git tag -a v0.1 -m \"practice release\"", "git tag"],
+        "expectedOutcome": {
+          "en": "v0.1 appears in the tag list.",
+          "fa": "v0.1 در فهرست tagها ظاهر می‌شود."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Inspect a tag",
+          "fa": "یک tag را بررسی کنید"
+        },
+        "body": {
+          "en": "git show v0.1 displays the tagged commit and the tag message.",
+          "fa": "git show v0.1 کامیت taggedشده و پیام tag را نشان می‌دهد."
+        },
+        "commandSuggestions": ["git show v0.1"],
+        "expectedOutcome": {
+          "en": "Tag metadata + commit details.",
+          "fa": "فراداده tag + جزئیات کامیت."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Create a tag named v1-practice in the repository.",
+          "fa": "tagی به نام v1-practice در مخزن بسازید."
+        },
+        "hints": [
+          {
+            "en": "git tag v1-practice (or -a for annotated).",
+            "fa": "git tag v1-practice (یا -a برای توضیح‌دار)."
+          }
+        ],
+        "criteria": {
+          "en": "A tag named v1-practice exists.",
+          "fa": "tagی به نام v1-practice وجود دارد."
+        },
+        "validation": [
+          {
+            "type": "tag-exists",
+            "name": "v1-practice"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-log", "git-branch", "git-push"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Moving a published tag",
+          "fa": "جابه‌جا کردن tag منتشرشده"
+        },
+        "correction": {
+          "en": "Tags promise permanence — delete and recreate only with team agreement.",
+          "fa": "tagها وعده دائمی‌بودن می‌دهند — فقط با توافق تیم حذف و بازسازی کنید."
+        }
+      }
+    ]
+  },
+  {
+    "id": "git-worktree",
+    "slug": "git-worktree",
+    "level": "advanced",
+    "pathId": "advanced-path",
+    "order": 11,
+    "title": {
+      "en": "git worktree",
+      "fa": "git worktree"
+    },
+    "summary": {
+      "en": "Check out two branches at once, in separate folders.",
+      "fa": "دو شاخه را هم‌زمان، در پوشه‌های جدا بردارید."
+    },
+    "estimatedMinutes": 7,
+    "objectives": [
+      {
+        "en": "Add a linked working directory for another branch.",
+        "fa": "برای شاخه دیگری فضای کاری پیوندشده اضافه کنید."
+      }
+    ],
+    "explanation": {
+      "en": "git worktree add <path> <branch> creates a second working directory attached to the same repository — different branch, different folder, shared history. No stashing to switch tasks; no disturbing your main checkout. git worktree list shows them; git worktree remove <path> cleans up.",
+      "fa": "git worktree add <path> <branch> فضای کاری دومی می‌سازد که به همان مخزن وصل است — شاخه متفاوت، پوشه متفاوت، تاریخچه مشترک. بدون stash برای عوض‌کردن کار؛ بدون مزاحمت برای checkout اصلی. git worktree list آن‌ها را نشان می‌دهد؛ git worktree remove <path> تمیز می‌کند."
+    },
+    "whenToUse": {
+      "en": "Reviewing a PR while working on something else, or testing two branches side by side.",
+      "fa": "بررسی یک PR هنگام کار روی چیز دیگر، یا آزمایش دو شاخه در کنار هم."
+    },
+    "syntax": "git worktree add <path> <branch>",
+    "examples": [
+      {
+        "command": "git worktree add ../tutorial-1-review review-branch",
+        "explanation": {
+          "en": "Check out review-branch in a sibling folder.",
+          "fa": "شاخه review-branch را در پوشه‌ای خواهر بردارید."
+        },
+        "expectedOutput": {
+          "en": "Preparing worktree / HEAD is now at a1b2c3d",
+          "fa": "Preparing worktree / HEAD is now at a1b2c3d"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Understand the trade-off",
+          "fa": "مبادله را بفهمید"
+        },
+        "body": {
+          "en": "A worktree trades disk space for zero context-switching cost. Shared: objects and refs. Separate: files and HEAD.",
+          "fa": "worktree فضای دیسک را با هزینه صفر جابه‌جایی زمینه مبادله می‌کند. مشترک: اشیاء و refها. جدا: فایل‌ها و HEAD."
+        },
+        "expectedOutcome": {
+          "en": "You can explain what is shared and what is not.",
+          "fa": "می‌توانید توضیح دهید چه چیزی مشترک است و چه چیزی نه."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Return to safety",
+          "fa": "به ایمنی برگردید"
+        },
+        "body": {
+          "en": "However you experiment, finish on main with a clean tree.",
+          "fa": "هر طور آزمایش می‌کنید، روی main با درخت تمیز تمام کنید."
+        },
+        "commandSuggestions": ["git switch main", "git status"],
+        "expectedOutcome": {
+          "en": "Clean status on main.",
+          "fa": "وضعیت تمیز روی main."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Conclude the advanced path: main, clean, everything committed.",
+          "fa": "مسیر پیشرفته را جمع کنید: main، تمیز، همه‌چیز کامیت‌شده."
+        },
+        "hints": [
+          {
+            "en": "git status is your checklist.",
+            "fa": "git status چک‌لیست شماست."
+          }
+        ],
+        "criteria": {
+          "en": "HEAD is on main and the tree is clean.",
+          "fa": "HEAD روی main است و درخت تمیز است."
+        },
+        "validation": [
+          {
+            "type": "head-on-branch",
+            "name": "main"
+          },
+          {
+            "type": "working-tree-clean"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-switch", "git-stash", "git-branch"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Deleting a worktree folder without git worktree remove",
+          "fa": "حذف پوشه worktree بدون git worktree remove"
+        },
+        "correction": {
+          "en": "The repo keeps bookkeeping — use git worktree remove (or prune).",
+          "fa": "مخزن دفترداری نگه می‌دارد — از git worktree remove (یا prune) استفاده کنید."
+        }
+      }
+    ]
+  }
+]

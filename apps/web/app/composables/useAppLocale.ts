@@ -66,7 +66,8 @@ export function useAppLocale() {
     locale: i18n.locale,
     t: i18n.t,
     /** Content strings use LocalizedText with en fallback. */
-    pick: (text: LocalizedText): string => pickLocalized(text, i18n.locale.value as Locale),
+    pick: (text: string | LocalizedText): string =>
+      typeof text === 'string' ? text : pickLocalized(text, i18n.locale.value as Locale),
     setLocale,
   };
 }

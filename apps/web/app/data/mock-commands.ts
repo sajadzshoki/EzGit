@@ -37,6 +37,7 @@ function cmd(
     expectedEffect,
     relatedCommandIds,
     relatedLessonIds,
+    commonErrors: [],
     ...(riskNotes ? { riskNotes } : {}),
   };
 }

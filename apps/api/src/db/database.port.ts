@@ -88,6 +88,32 @@ export interface CreateProjectInput {
 
 export type UpdatePreferencesInput = Partial<Omit<UserPreferencesRecord, 'userId'>>;
 
+/** Database-level lesson progress status (DB enum `LessonProgressStatus`). */
+export type LessonProgressRowStatus = 'not-started' | 'in-progress' | 'completed';
+
+/** Database-level user level (DB enum `UserLevel`). */
+export type UserLevelRow = 'beginner' | 'intermediate' | 'advanced';
+
+export interface LessonProgressRecord {
+  id: string;
+  userId: string;
+  projectId: string;
+  lessonId: string;
+  status: LessonProgressRowStatus;
+  completedStepIds: string[];
+  completedExerciseIds: string[];
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface LearningProfileRecord {
+  id: string;
+  userId: string;
+  level: UserLevelRow;
+  currentLessonId: string | null;
+  updatedAt: Date;
+}
+
 export interface Database {
   // Users
   findUserById(id: string): Promise<UserRecord | null>;
@@ -121,6 +147,30 @@ export interface Database {
   // Workspace
   getWorkspaceByUserId(userId: string): Promise<WorkspaceRecord | null>;
   createWorkspace(userId: string, name?: string): Promise<WorkspaceRecord>;
+
+  // Learning progress (Phase 4 — docs/DATABASE.md §6)
+  /** Idempotent upsert keyed (userId, lessonId, projectId). */
+  upsertLessonProgress(input: {
+    userId: string;
+    projectId: string;
+    lessonId: string;
+    status: LessonProgressRowStatus;
+    completedStepIds: string[];
+    completedExerciseIds: string[];
+  }): Promise<LessonProgressRecord>;
+  getLessonProgress(
+    userId: string,
+    projectId: string,
+    lessonId: string,
+  ): Promise<LessonProgressRecord | null>;
+  listLessonProgress(userId: string, projectId?: string): Promise<LessonProgressRecord[]>;
+
+  // Learning profile (level onboarding + resume)
+  getLearningProfile(userId: string): Promise<LearningProfileRecord | null>;
+  upsertLearningProfile(
+    userId: string,
+    input: { level: UserLevelRow; currentLessonId?: string | null },
+  ): Promise<LearningProfileRecord>;
 
   // Projects
   listProjects(workspaceId: string, opts?: { includeDeleted?: boolean }): Promise<ProjectRecord[]>;

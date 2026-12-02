@@ -18,11 +18,11 @@ unblocks users/sessions modeling).
 - All ids: UUID v4 (`@db.Uuid`). All timestamps: `timestamptz`, UTC, written by
   the API.
 
-## 2. Entities (Phase 2 final — `apps/api/prisma/schema.prisma`)
+## 2. Entities (Phase 4 — `apps/api/prisma/schema.prisma`)
 
-The authoritative schema lives in `apps/api/prisma/schema.prisma`; the initial
-migration is `apps/api/prisma/migrations/0_init/migration.sql`. Six tables —
-no more (task: no unnecessary tables):
+The authoritative schema lives in `apps/api/prisma/schema.prisma`; migrations
+are hand-authored (`0_init`, `1_learning_progress`). Eight tables — no more
+(task: no unnecessary tables):
 
 | Table                | Purpose                                             | Key columns / constraints                                                                                                                                             |
 | -------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -32,22 +32,28 @@ no more (task: no unnecessary tables):
 | `user_preferences`   | UI preferences (task: separate table)               | `userId` unique, `preferredLocale`, `themePreference`, `sidebarCollapsed`, `docsPanelOpen`, `level`, `activeProjectId` (soft ref)                                     |
 | `workspaces`         | Learning workspace (1 per user in MVP; N later)     | `userId` unique                                                                                                                                                       |
 | `projects`           | LearningProject = `tutorial-N` repository           | `(workspaceId, name)` unique, `sequenceNo`, `status` (`active/deleted/error`), `repoFullName`, `repoUrl`                                                              |
+| `lesson_progress`    | Per-user lesson/exercise/step progress              | `(userId, lessonId, projectId)` unique, `status` (`not_started/in_progress/completed`), `completedStepIds[]`, `completedExerciseIds[]`                                |
+| `learning_profiles`  | Onboarding level + resume position                  | `userId` unique, `level`, `currentLessonId` (catalog id)                                                                                                              |
 
 Relationships: `users 1—1 auth_sessions *`, `users 1—0..1 github_connections`,
 `users 1—0..1 user_preferences`, `users 1—0..1 workspaces`,
-`workspaces 1—* projects`. All FKs cascade from `users`/`workspaces`.
+`workspaces 1—* projects`, `users 1—* lesson_progress`,
+`projects 1—* lesson_progress`, `users 1—0..1 learning_profiles`. All FKs
+cascade from `users`/`workspaces`/`projects`.
 `user_preferences.activeProjectId` is a soft reference (validated in the API;
 no FK — keeps the dependency graph acyclic; projects are soft-deleted anyway).
 
 Extensibility (documented, deliberately NOT modeled yet — task: no unnecessary
-tables): learning progress (Phase 4 — `LessonProgress` per DATABASE.md §6
-draft), achievements, multiple workspaces per user (schema already supports),
-execution sessions (Phase 3 — ephemeral, Redis-first per ARCHITECTURE).
+tables): gamification (points/achievements/badges — extension points only,
+LEARNING-SYSTEM.md §6), multiple workspaces per user (schema already
+supports), execution sessions (Phase 3 — ephemeral, Redis-first per
+ARCHITECTURE).
 
 Enum values (SQL enums, PascalCase per Prisma convention): `UserLevel`
 (beginner/intermediate/advanced), `Locale` (en/fa), `ThemePreference`
 (light/dark/system), `GitHubConnectionStatus` (active/revoked/error),
-`ProjectStatus` (active/deleted/error).
+`ProjectStatus` (active/deleted/error), `LessonProgressStatus`
+(not_started/in_progress/completed).
 
 ## 3. Ownership and access rules
 
@@ -56,6 +62,7 @@ Enum values (SQL enums, PascalCase per Prisma convention): `UserLevel`
 | User, GitHubConnection | api (auth module)     | api; web via API DTOs only |
 | Workspace, Project     | api (projects module) | api; web via API DTOs      |
 | LessonProgress         | api (learning module) | api; web via API DTOs      |
+| LearningProfile        | api (learning module) | api; web via API DTOs      |
 
 - DTOs exposed to the web are defined in `@ezgit/shared-types`; database
   shapes never leak directly (no `password`/token fields exist at all here).
@@ -94,12 +101,13 @@ Enum values (SQL enums, PascalCase per Prisma convention): `UserLevel`
 
 ## 6. Indexing draft
 
-| Table          | Index                                  | Purpose                     |
-| -------------- | -------------------------------------- | --------------------------- |
-| Project        | `(workspaceId, status)`                | Sidebar project list        |
-| Project        | `(workspaceId, name)` unique           | Name allocation & lookup    |
-| LessonProgress | `(userId, status)`                     | Progress aggregates         |
-| LessonProgress | `(userId, lessonId, projectId)` unique | Idempotent progress upserts |
+| Table           | Index                                  | Purpose                     |
+| --------------- | -------------------------------------- | --------------------------- |
+| Project         | `(workspaceId, status)`                | Sidebar project list        |
+| Project         | `(workspaceId, name)` unique           | Name allocation & lookup    |
+| LessonProgress  | `(userId, status)`                     | Progress aggregates         |
+| LessonProgress  | `(userId, lessonId, projectId)` unique | Idempotent progress upserts |
+| LearningProfile | `(userId)` unique                      | Onboarding level + resume   |
 
 ## 7. Resolved and deferred decisions
 

@@ -1,0 +1,1274 @@
+[
+  {
+    "id": "branch-concepts",
+    "slug": "branch-concepts",
+    "level": "intermediate",
+    "pathId": "intermediate-path",
+    "order": 1,
+    "title": {
+      "en": "Branch concepts",
+      "fa": "مفاهیم شاخه (Branch)"
+    },
+    "summary": {
+      "en": "Why branches are Git's superpower — and what a branch really is.",
+      "fa": "چرا شاخه‌ها ابرقدرت Git هستند — و شاخه واقعاً چیست."
+    },
+    "estimatedMinutes": 6,
+    "objectives": [
+      {
+        "en": "Explain a branch as a movable pointer to a commit.",
+        "fa": "شاخه را به‌عنوان یک اشاره‌گر متحرک به کامیت توضیح دهید."
+      },
+      {
+        "en": "Describe why branching is cheap in Git.",
+        "fa": "توضیح دهید چرا ایجاد شاخه در Git ارزان است."
+      }
+    ],
+    "explanation": {
+      "en": "A branch is just a named pointer to a commit — creating one costs almost nothing. Each commit records its parent, so following parents backward reconstructs history; the branch pointer moves forward as you commit. Multiple branches mean multiple parallel lines of development that can later be merged.",
+      "fa": "شاخه فقط یک اشاره‌گر نام‌دار به یک کامیت است — ساختن آن تقریباً هزینه‌ای ندارد. هر کامیت والد خود را ثبت می‌کند، بنابراین دنبال‌کردن والدها به عقب، تاریخچه را بازسازی می‌کند؛ اشاره‌گر شاخه با هر کامیت جلو می‌رود. شاخه‌های متعدد یعنی چند خط موازی توسعه که بعداً می‌توانند ادغام شوند."
+    },
+    "whenToUse": {
+      "en": "Whenever you want to experiment without risking the working version.",
+      "fa": "هر وقت می‌خواهید بدون ریسک‌کردن نسخه کاری آزمایش کنید."
+    },
+    "syntax": "git branch · git switch · git merge",
+    "examples": [
+      {
+        "command": "git branch",
+        "explanation": {
+          "en": "List branches; the current one is starred.",
+          "fa": "شاخه‌ها را فهرست کنید؛ شاخه فعلی ستاره دارد."
+        },
+        "expectedOutput": {
+          "en": "* main\n  feature",
+          "fa": "* main\n  feature"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Pointers, not copies",
+          "fa": "اشاره‌گرها، نه کپی‌ها"
+        },
+        "body": {
+          "en": "Because a branch is only a pointer, creating one is instant even on huge projects. The next lessons give you the commands to create, switch, and merge them.",
+          "fa": "چون شاخه فقط یک اشاره‌گر است، ساختنش حتی در پروژه‌های بزرگ آنی است. درس‌های بعدی دستورهای ساخت، جابه‌جایی و ادغام آن‌ها را یاد می‌دهند."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "See your branches",
+          "fa": "شاخه‌هایتان را ببینید"
+        },
+        "body": {
+          "en": "Run git branch to see where you are.",
+          "fa": "برای اینکه ببینید کجا هستید git branch را اجرا کنید."
+        },
+        "commandSuggestions": ["git branch"],
+        "expectedOutcome": {
+          "en": "The active branch is marked with *.",
+          "fa": "شاخه فعال با * علامت خورده است."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Confirm the repository has at least the main branch.",
+          "fa": "تأیید کنید مخزن دست‌کم شاخه main را دارد."
+        },
+        "hints": [
+          {
+            "en": "git branch lists them.",
+            "fa": "git branch آن‌ها را فهرست می‌کند."
+          }
+        ],
+        "criteria": {
+          "en": "A branch named main exists.",
+          "fa": "شاخه‌ای به نام main وجود دارد."
+        },
+        "validation": [
+          {
+            "type": "branch-exists",
+            "name": "main"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-branch", "git-switch", "git-merge"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Thinking a branch copies the whole project",
+          "fa": "فکر کردن اینکه شاخه کل پروژه را کپی می‌کند"
+        },
+        "correction": {
+          "en": "Git stores snapshots and pointers — branches share almost all objects.",
+          "fa": "Git عکس‌ها و اشاره‌گرها را ذخیره می‌کند — شاخه‌ها تقریباً همه اشیاء را مشترک دارند."
+        }
+      }
+    ],
+    "visualization": {
+      "kind": "branch-timeline",
+      "commandIds": ["git-branch", "git-merge"]
+    }
+  },
+  {
+    "id": "git-branch",
+    "slug": "git-branch",
+    "level": "intermediate",
+    "pathId": "intermediate-path",
+    "order": 2,
+    "title": {
+      "en": "git branch",
+      "fa": "git branch"
+    },
+    "summary": {
+      "en": "Create, list, and delete branches.",
+      "fa": "ساخت، فهرست و حذف شاخه‌ها."
+    },
+    "estimatedMinutes": 7,
+    "objectives": [
+      {
+        "en": "Create a new branch and list existing ones.",
+        "fa": "شاخه جدید بسازید و شاخه‌های موجود را فهرست کنید."
+      },
+      {
+        "en": "Delete a branch safely after merging.",
+        "fa": "بعد از ادغام، شاخه را امن حذف کنید."
+      }
+    ],
+    "explanation": {
+      "en": "git branch with no arguments lists branches. git branch <name> creates one (pointing at the current commit — you stay where you are). git branch -d <name> deletes a merged branch. Creating is not switching: use git switch to move between branches.",
+      "fa": "git branch بدون آرگومان شاخه‌ها را فهرست می‌کند. git branch <name> یکی می‌سازد (اشاره‌کننده به کامیت فعلی — شما همان‌جا می‌مانید). git branch -d <name> یک شاخه ادغام‌شده را حذف می‌کند. ساختن جابه‌جایی نیست: برای حرکت بین شاخه‌ها از git switch استفاده کنید."
+    },
+    "whenToUse": {
+      "en": "Starting a line of work (feature, fix, experiment).",
+      "fa": "شروع یک خط کاری (قابلیت، رفع، آزمایش)."
+    },
+    "syntax": "git branch <name> · git branch · git branch -d <name>",
+    "examples": [
+      {
+        "command": "git branch feature-ui",
+        "explanation": {
+          "en": "Create a branch at the current commit.",
+          "fa": "شاخه‌ای در کامیت فعلی بسازید."
+        },
+        "expectedOutput": {
+          "en": "Silent; git branch now lists feature-ui.",
+          "fa": "بی‌صدا؛ git branch اکنون feature-ui را فهرست می‌کند."
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Create a branch",
+          "fa": "شاخه بسازید"
+        },
+        "body": {
+          "en": "Create feature-ui and list the branches — you are still on main.",
+          "fa": "شاخه feature-ui بسازید و شاخه‌ها را فهرست کنید — هنوز روی main هستید."
+        },
+        "commandSuggestions": ["git branch feature-ui", "git branch"],
+        "expectedOutcome": {
+          "en": "feature-ui appears; main is still starred.",
+          "fa": "feature-ui ظاهر می‌شود؛ main هنوز ستاره دارد."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Delete a branch",
+          "fa": "شاخه‌ای را حذف کنید"
+        },
+        "body": {
+          "en": "git branch -d refuses to delete unmerged work — that guard exists for a reason.",
+          "fa": "git branch -d از حذف کار ادغام‌نشده خودداری می‌کند — این محافظ بی‌دلیل نیست."
+        },
+        "commandSuggestions": ["git branch -d feature-ui"],
+        "expectedOutcome": {
+          "en": "Deleted (if merged) or a warning (if not).",
+          "fa": "حذف می‌شود (اگر ادغام شده) یا هشدار (اگر نه)."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Create a branch named practice.",
+          "fa": "شاخه‌ای به نام practice بسازید."
+        },
+        "hints": [
+          {
+            "en": "git branch practice",
+            "fa": "git branch practice"
+          }
+        ],
+        "criteria": {
+          "en": "A branch named practice exists.",
+          "fa": "شاخه‌ای به نام practice وجود دارد."
+        },
+        "validation": [
+          {
+            "type": "branch-exists",
+            "name": "practice"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-switch", "git-merge", "git-checkout"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Using -D and losing unmerged work",
+          "fa": "استفاده از -D و از‌دست‌دادن کار ادغام‌نشده"
+        },
+        "correction": {
+          "en": "-d is the safe delete; -D forces. Prefer -d and merge or stash first.",
+          "fa": "-d حذف امن است؛ -D اجباری است. -d را ترجیح دهید و اول ادغام یا stash کنید."
+        }
+      }
+    ]
+  },
+  {
+    "id": "git-switch",
+    "slug": "git-switch",
+    "level": "intermediate",
+    "pathId": "intermediate-path",
+    "order": 3,
+    "title": {
+      "en": "git switch",
+      "fa": "git switch"
+    },
+    "summary": {
+      "en": "Move between branches with intent.",
+      "fa": "با نیت مشخص بین شاخه‌ها جابه‌جا شوید."
+    },
+    "estimatedMinutes": 7,
+    "objectives": [
+      {
+        "en": "Switch to an existing branch or create-and-switch.",
+        "fa": "به شاخه موجود بروید یا بسازید و بروید."
+      }
+    ],
+    "explanation": {
+      "en": "git switch <branch> moves HEAD to that branch and updates your files to match. git switch -c <name> creates a new branch and switches in one step. Modern Git split this job out of the older git checkout to make the command's meaning unambiguous.",
+      "fa": "git switch <branch> را به آن شاخه منتقل می‌کند و فایل‌هایتان را مطابق آن به‌روزرسانی می‌کند. git switch -c <name> در یک قدم شاخه جدید می‌سازد و به آن می‌رود. Git مدرن این کار را از دستور قدیمی‌تر git checkout جدا کرد تا معنای دستور شفاف شود."
+    },
+    "whenToUse": {
+      "en": "Whenever you change what you are working on.",
+      "fa": "هر وقت آنچه رویش کار می‌کنید عوض می‌شود."
+    },
+    "syntax": "git switch <branch> · git switch -c <new-branch>",
+    "examples": [
+      {
+        "command": "git switch -c fix-login",
+        "explanation": {
+          "en": "Create fix-login and switch to it.",
+          "fa": "شاخه fix-login را بسازید و به آن بروید."
+        },
+        "expectedOutput": {
+          "en": "Switched to a new branch 'fix-login'",
+          "fa": "Switched to a new branch 'fix-login'"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Create-and-switch",
+          "fa": "ساختن و رفتن"
+        },
+        "body": {
+          "en": "git switch -c is the everyday command for starting new work.",
+          "fa": "git switch -c دستور روزمره برای شروع کار جدید است."
+        },
+        "commandSuggestions": ["git switch -c fix-login"],
+        "expectedOutcome": {
+          "en": "HEAD moves to the new branch.",
+          "fa": "HEAD به شاخه جدید می‌رود."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Switch back",
+          "fa": "برگشتن"
+        },
+        "body": {
+          "en": "git switch main returns to the main line.",
+          "fa": "git switch main شما را به خط اصلی برمی‌گرداند."
+        },
+        "commandSuggestions": ["git switch main"],
+        "expectedOutcome": {
+          "en": "Files match main again.",
+          "fa": "فایل‌ها دوباره با main یکسان می‌شوند."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Create and land on a branch named explore.",
+          "fa": "شاخه‌ای به نام explore بسازید و روی آن قرار بگیرید."
+        },
+        "hints": [
+          {
+            "en": "git switch -c explore does both steps.",
+            "fa": "git switch -c explore هر دو قدم را انجام می‌دهد."
+          }
+        ],
+        "criteria": {
+          "en": "HEAD is on branch explore.",
+          "fa": "HEAD روی شاخه explore است."
+        },
+        "validation": [
+          {
+            "type": "head-on-branch",
+            "name": "explore"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-branch", "git-checkout", "git-stash"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Switching with uncommitted changes and losing track of them",
+          "fa": "جابه‌جایی با تغییرات کامیت‌نشده و گم‌کردن ردشان"
+        },
+        "correction": {
+          "en": "Commit or stash first; switch warns you when changes would be overwritten.",
+          "fa": "اول کامیت یا stash کنید؛ switch وقتی تغییرات بازنویسی شوند هشدار می‌دهد."
+        }
+      }
+    ]
+  },
+  {
+    "id": "git-checkout",
+    "slug": "git-checkout",
+    "level": "intermediate",
+    "pathId": "intermediate-path",
+    "order": 4,
+    "title": {
+      "en": "git checkout",
+      "fa": "git checkout"
+    },
+    "summary": {
+      "en": "The classic multi-tool — switch branches and restore files.",
+      "fa": "ابزار چندکاره کلاسیک — جابه‌جایی شاخه‌ها و بازگردانی فایل‌ها."
+    },
+    "estimatedMinutes": 8,
+    "objectives": [
+      {
+        "en": "Use checkout for branch movement and file restoration.",
+        "fa": "از checkout برای حرکت شاخه و بازگردانی فایل استفاده کنید."
+      },
+      {
+        "en": "Know when git switch and git restore are the clearer choices.",
+        "fa": "بدانید کی git switch و git restore انتخاب‌های شفاف‌تری هستند."
+      }
+    ],
+    "explanation": {
+      "en": "git checkout predates the switch/restore split. git checkout <branch> switches branches; git checkout <commit> detaches HEAD (see the Advanced path); git checkout -- <file> discards working-directory changes to that file. Modern Git prefers git switch for branches and git restore for files — but checkout appears in old guides everywhere, so you must recognize it.",
+      "fa": "git checkout قدیمی‌تر از جداسازی switch/restore است. git checkout <branch> شاخه را عوض می‌کند؛ git checkout <commit> را جدا می‌کند (مسیر پیشرفته را ببینید)؛ git checkout -- <file> تغییرات فایل در فضای کاری را دور می‌ریزد. Git مدرن برای شاخه git switch و برای فایل git restore را ترجیح می‌دهد — اما checkout همه‌جای راهنماهای قدیمی هست، پس باید بشناسیدش."
+    },
+    "whenToUse": {
+      "en": "Reading older documentation, or when you deliberately want its file-restore behavior.",
+      "fa": "خواندن مستندات قدیمی، یا وقتی عمداً رفتار بازگردانی فایلش را می‌خواهید."
+    },
+    "syntax": "git checkout <branch> · git checkout -- <file>",
+    "examples": [
+      {
+        "command": "git checkout main",
+        "explanation": {
+          "en": "Switch to main (classic form).",
+          "fa": "به main بروید (فرم کلاسیک)."
+        },
+        "expectedOutput": {
+          "en": "Switched to branch 'main'",
+          "fa": "Switched to branch 'main'"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Recognize it in the wild",
+          "fa": "آن را در طبیعت بشناسید"
+        },
+        "body": {
+          "en": "Run git checkout main and watch it behave like git switch main.",
+          "fa": "git checkout main را اجرا کنید و ببینید مثل git switch main رفتار می‌کند."
+        },
+        "commandSuggestions": ["git checkout main"],
+        "expectedOutcome": {
+          "en": "Same result as switch.",
+          "fa": "نتیجه مشابه switch."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Discarding file changes (careful!)",
+          "fa": "دورریختن تغییرات فایل (مراقب!)"
+        },
+        "body": {
+          "en": "git checkout -- file.txt throws away uncommitted edits to that file. There is no undo for this.",
+          "fa": "git checkout -- file.txt ویرایش‌های کامیت‌نشده آن فایل را دور می‌ریزد. برای این کار بازگشتی وجود ندارد."
+        },
+        "expectedOutcome": {
+          "en": "The file returns to its committed state.",
+          "fa": "فایل به وضعیت کامیت‌شده‌اش برمی‌گردد."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Make sure HEAD is attached to a named branch (not detached).",
+          "fa": "مطمئن شوید HEAD به یک شاخه نام‌دار متصل است (جدا نیست)."
+        },
+        "hints": [
+          {
+            "en": "git switch main if unsure.",
+            "fa": "در صورت شک git switch main کنید."
+          }
+        ],
+        "criteria": {
+          "en": "HEAD sits on a branch.",
+          "fa": "HEAD روی یک شاخه نشسته است."
+        },
+        "validation": [
+          {
+            "type": "branch-exists",
+            "name": "main"
+          },
+          {
+            "type": "head-on-branch",
+            "name": "main"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-switch", "git-reset", "git-reflog"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "git checkout -- file to \"save\" a file (it discards!)",
+          "fa": "استفاده از git checkout -- file برای «ذخیره» فایل (دور می‌ریزد!)"
+        },
+        "correction": {
+          "en": "checkout -- discards uncommitted changes. To save: commit or stash.",
+          "fa": "checkout -- تغییرات کامیت‌نشده را دور می‌ریزد. برای ذخیره: کامیت یا stash کنید."
+        }
+      }
+    ]
+  },
+  {
+    "id": "git-merge",
+    "slug": "git-merge",
+    "level": "intermediate",
+    "pathId": "intermediate-path",
+    "order": 5,
+    "title": {
+      "en": "git merge",
+      "fa": "git merge"
+    },
+    "summary": {
+      "en": "Bring two lines of work together.",
+      "fa": "دو خط کاری را کنار هم بیاورید."
+    },
+    "estimatedMinutes": 9,
+    "objectives": [
+      {
+        "en": "Merge a branch into the current branch.",
+        "fa": "شاخه‌ای را در شاخه فعلی ادغام کنید."
+      },
+      {
+        "en": "Recognise fast-forward vs. true merge commits.",
+        "fa": "ادغام fast-forward و کامیت ادغام واقعی را تشخیص دهید."
+      }
+    ],
+    "explanation": {
+      "en": "git merge joins history: it takes the commits from another branch and integrates them into the current one. When the current branch has no new commits, Git just moves the pointer (fast-forward). When both sides changed, Git creates a merge commit — and may need your help with conflicts.",
+      "fa": "git merge تاریخچه را به‌هم می‌پیوندد: کامیت‌های شاخه دیگر را می‌گیرد و در شاخه فعلی ادغام می‌کند. وقتی شاخه فعلی کامیت جدیدی ندارد، Git فقط اشاره‌گر را جابه‌جا می‌کند (fast-forward). وقتی هر دو طرف تغییر کرده‌اند، Git یک کامیت ادغام می‌سازد — و ممکن است برای conflictها به کمک شما نیاز داشته باشد."
+    },
+    "whenToUse": {
+      "en": "When a feature or fix is finished and should join the main line.",
+      "fa": "وقتی یک قابلیت یا رفع تمام شده و باید به خط اصلی بپیوندد."
+    },
+    "syntax": "git merge <branch>",
+    "examples": [
+      {
+        "command": "git merge feature-ui",
+        "explanation": {
+          "en": "Merge feature-ui into the current branch.",
+          "fa": "شاخه feature-ui را در شاخه فعلی ادغام کنید."
+        },
+        "expectedOutput": {
+          "en": "Fast-forward / Merge made by the 'ort' strategy.",
+          "fa": "Fast-forward / Merge made by the 'ort' strategy."
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Merge your work",
+          "fa": "کارتان را ادغام کنید"
+        },
+        "body": {
+          "en": "Switch to main, then merge the branch you built earlier.",
+          "fa": "به main بروید، بعد شاخه‌ای که قبلاً ساختید را ادغام کنید."
+        },
+        "commandSuggestions": ["git switch main", "git merge explore"],
+        "expectedOutcome": {
+          "en": "The branch's commits now appear in main's log.",
+          "fa": "کامیت‌های شاخه اکنون در log مربوط به main دیده می‌شوند."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Read the merge result",
+          "fa": "نتیجه ادغام را بخوانید"
+        },
+        "body": {
+          "en": "git log --oneline --graph shows the structure of what happened.",
+          "fa": "git log --oneline --graph ساختار اتفاقی که افتاد را نشان می‌دهد."
+        },
+        "commandSuggestions": ["git log --oneline --graph"],
+        "expectedOutcome": {
+          "en": "A graph with the merge point visible.",
+          "fa": "گرافی با نقطه ادغام قابل‌مشاهده."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Merge a non-main branch into main.",
+          "fa": "شاخه‌ای غیر از main را در main ادغام کنید."
+        },
+        "hints": [
+          {
+            "en": "Create + commit on a branch first, then git switch main && git merge <branch>.",
+            "fa": "اول روی شاخه‌ای کامیت کنید، بعد git switch main && git merge <branch>."
+          },
+          {
+            "en": "A fast-forward merge counts.",
+            "fa": "ادغام fast-forward هم قبول است."
+          }
+        ],
+        "criteria": {
+          "en": "main's history includes the work of at least two branches and the tree is clean.",
+          "fa": "تاریخچه main شامل کار دست‌کم دو شاخه است و درخت تمیز است."
+        },
+        "validation": [
+          {
+            "type": "working-tree-clean"
+          },
+          {
+            "type": "commit-count-at-least",
+            "count": 3
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-branch", "git-switch", "git-merge", "git-log"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Merging while on the wrong branch",
+          "fa": "ادغام در حالی که روی شاخه اشتباه هستید"
+        },
+        "correction": {
+          "en": "git merge always merges INTO the current branch — check git branch first.",
+          "fa": "git merge همیشه در شاخه فعلی ادغام می‌کند — اول git branch را بررسی کنید."
+        }
+      }
+    ],
+    "visualization": {
+      "kind": "commit-graph",
+      "commandIds": ["git-merge", "git-branch"]
+    }
+  },
+  {
+    "id": "merge-conflicts",
+    "slug": "merge-conflicts",
+    "level": "intermediate",
+    "pathId": "intermediate-path",
+    "order": 6,
+    "title": {
+      "en": "Merge conflicts",
+      "fa": "Conflictهای ادغام"
+    },
+    "summary": {
+      "en": "Resolve disagreements between branches calmly.",
+      "fa": "اختلاف بین شاخه‌ها را آرام حل کنید."
+    },
+    "estimatedMinutes": 10,
+    "objectives": [
+      {
+        "en": "Understand why conflicts happen.",
+        "fa": "بفهمید چرا conflict رخ می‌دهد."
+      },
+      {
+        "en": "Resolve a conflict and complete the merge.",
+        "fa": "یک conflict را حل کنید و ادغام را کامل کنید."
+      }
+    ],
+    "explanation": {
+      "en": "When both branches changed the same lines, Git cannot decide — it marks the file with conflict markers (<<<<<<< / ======= / >>>>>>>) and waits for you. Resolve by editing the file to the content you want (keeping, combining, or discarding each side), stage it, then commit to finish the merge. Nothing is lost: both versions are in history.",
+      "fa": "وقتی هر دو شاخه خطوط یکسانی را تغییر داده‌اند، Git نمی‌تواند تصمیم بگیرد — فایل را با نشانگرهای conflict (<<<<<<< / ======= / >>>>>>>) علامت می‌زند و منتظر شما می‌ماند. با ویرایش فایل به محتوای دلخواه (نگه‌داشتن، ترکیب یا دورریختن هر طرف) حلش کنید، بعد staged کنید و برای تمام‌کردن ادغام کامیت کنید. چیزی از دست نمی‌رود: هر دو نسخه در تاریخچه هستند."
+    },
+    "whenToUse": {
+      "en": "When a merge reports CONFLICT and status lists unmerged paths.",
+      "fa": "وقتی ادغام CONFLICT گزارش می‌دهد و وضعیت مسیرهای حل‌نشده را فهرست می‌کند."
+    },
+    "syntax": "edit file → git add <file> → git commit",
+    "examples": [
+      {
+        "command": "git status",
+        "explanation": {
+          "en": "Lists the unmerged files.",
+          "fa": "فایل‌های حل‌نشده را فهرست می‌کند."
+        },
+        "expectedOutput": {
+          "en": "Unmerged paths: both modified: notes.md",
+          "fa": "Unmerged paths: both modified: notes.md"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Spot the markers",
+          "fa": "نشانگرها را پیدا کنید"
+        },
+        "body": {
+          "en": "In a conflicted file, <<<<<<< starts your side, ======= splits, >>>>>>> ends the incoming side.",
+          "fa": "در فایل دارای conflict، <<<<<<< طرف شما را شروع می‌کند، ======= جدا می‌کند و >>>>>>> طرف ورودی را تمام می‌کند."
+        },
+        "expectedOutcome": {
+          "en": "You can name both sides of a conflict.",
+          "fa": "می‌توانید هر دو طرف یک conflict را نام ببرید."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Resolve and finish",
+          "fa": "حل کنید و تمام کنید"
+        },
+        "body": {
+          "en": "Edit to the content you want — with ALL markers removed — then git add the file and commit.",
+          "fa": "به محتوای دلخواه ویرایش کنید — با حذف همه نشانگرها — بعد فایل را git add و کامیت کنید."
+        },
+        "commandSuggestions": ["git add notes.md", "git commit -m \"Merge with resolved notes\""],
+        "expectedOutcome": {
+          "en": "The merge completes; status is clean.",
+          "fa": "ادغام کامل می‌شود؛ وضعیت تمیز است."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Leave the repository with no unresolved merge conflicts.",
+          "fa": "مخزن را بدون conflict حل‌نشده رها کنید."
+        },
+        "hints": [
+          {
+            "en": "git status shows 'Unmerged paths' while a conflict is open.",
+            "fa": "git status تا وقتی conflict باز است «Unmerged paths» نشان می‌دهد."
+          },
+          {
+            "en": "If you are stuck mid-merge: finish resolving, or git merge --abort to back out.",
+            "fa": "اگر وسط ادغام گیر کرده‌اید: حل را تمام کنید، یا git merge --abort برای خروج."
+          }
+        ],
+        "criteria": {
+          "en": "No files are in a conflicted state.",
+          "fa": "هیچ فایلی در وضعیت conflict نیست."
+        },
+        "validation": [
+          {
+            "type": "working-tree-clean"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-merge", "git-status", "git-add"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Committing while conflict markers are still in the file",
+          "fa": "کامیت در حالی که نشانگرهای conflict در فایل هستند"
+        },
+        "correction": {
+          "en": "Markers must be removed before git add — search the file for <<<<<<<.",
+          "fa": "نشانگرها باید قبل از git add حذف شوند — در فایل دنبال <<<<<<< بگردید."
+        }
+      }
+    ]
+  },
+  {
+    "id": "git-remote",
+    "slug": "git-remote",
+    "level": "intermediate",
+    "pathId": "intermediate-path",
+    "order": 7,
+    "title": {
+      "en": "git remote",
+      "fa": "git remote"
+    },
+    "summary": {
+      "en": "Connect your local repository to GitHub.",
+      "fa": "مخزن محلی‌تان را به GitHub وصل کنید."
+    },
+    "estimatedMinutes": 6,
+    "objectives": [
+      {
+        "en": "Understand what a remote is.",
+        "fa": "بفهمید remote چیست."
+      },
+      {
+        "en": "List and inspect configured remotes.",
+        "fa": "remoteهای پیکربندی‌شده را فهرست و بررسی کنید."
+      }
+    ],
+    "explanation": {
+      "en": "A remote is a named URL of another copy of the repository — usually on GitHub. The conventional name is origin. git remote lists them; git remote -v shows the fetch/push URLs; git remote get-url origin prints one. EZgit configures origin for your tutorial repository automatically, so you focus on the sync commands.",
+      "fa": "remote یک URL نام‌دار از نسخه دیگر مخزن است — معمولاً روی GitHub. نام قراردادی origin است. git remote آن‌ها را فهرست می‌کند؛ git remote -v URLهای fetch/push را نشان می‌دهد؛ git remote get-url origin یکی را چاپ می‌کند. EZgit برای مخزن آموزشی‌تان origin را خودکار پیکربندی می‌کند تا روی دستورهای همگام‌سازی تمرکز کنید."
+    },
+    "whenToUse": {
+      "en": "Before fetching, pulling, or pushing — and when a sync fails with a URL problem.",
+      "fa": "قبل از fetch، pull یا push — و وقتی همگام‌سازی به مشکل URL می‌خورد."
+    },
+    "syntax": "git remote · git remote -v",
+    "examples": [
+      {
+        "command": "git remote -v",
+        "explanation": {
+          "en": "Show remote names and URLs.",
+          "fa": "نام‌ها و URLهای remote را نشان دهید."
+        },
+        "expectedOutput": {
+          "en": "origin  https://github.com/you/tutorial-1.git (fetch/push)",
+          "fa": "origin  https://github.com/you/tutorial-1.git (fetch/push)"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Meet your origin",
+          "fa": "با origin خود آشنا شوید"
+        },
+        "body": {
+          "en": "Run git remote -v in your tutorial project — origin points at your GitHub repository.",
+          "fa": "در پروژه آموزشی git remote -v را اجرا کنید — origin به مخزن GitHub شما اشاره دارد."
+        },
+        "commandSuggestions": ["git remote -v"],
+        "expectedOutcome": {
+          "en": "origin with a github.com URL.",
+          "fa": "origin با یک URL مربوط به github.com."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Ensure a remote named origin is configured.",
+          "fa": "مطمئن شوید remote‌ای به نام origin پیکربندی شده است."
+        },
+        "hints": [
+          {
+            "en": "EZgit sets this up when the project is created.",
+            "fa": "EZgit این را هنگام ساخت پروژه تنظیم می‌کند."
+          }
+        ],
+        "criteria": {
+          "en": "The repository has an origin remote.",
+          "fa": "مخزن remote‌ای به نام origin دارد."
+        },
+        "validation": [
+          {
+            "type": "remote-exists",
+            "name": "origin"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-fetch", "git-pull", "git-push"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Confusing remote name and URL",
+          "fa": "اشتباه‌گرفتن نام remote و URL"
+        },
+        "correction": {
+          "en": "origin is just a nickname for a URL; commands take the name.",
+          "fa": "origin فقط یک لقب برای یک URL است؛ دستورها نام را می‌گیرند."
+        }
+      }
+    ]
+  },
+  {
+    "id": "git-fetch",
+    "slug": "git-fetch",
+    "level": "intermediate",
+    "pathId": "intermediate-path",
+    "order": 8,
+    "title": {
+      "en": "git fetch",
+      "fa": "git fetch"
+    },
+    "summary": {
+      "en": "Download the remote's new history without touching your work.",
+      "fa": "تاریخچه جدید remote را بدون دست‌زدن به کارتان دانلود کنید."
+    },
+    "estimatedMinutes": 6,
+    "objectives": [
+      {
+        "en": "Fetch new commits from a remote safely.",
+        "fa": "کامیت‌های جدید remote را امن بیاورید."
+      }
+    ],
+    "explanation": {
+      "en": "git fetch contacts the remote and downloads any new commits and branches into your local remote-tracking refs (like origin/main). Your working files and current branch do NOT change — fetching is always safe. Review what arrived with git log HEAD..origin/main, then integrate deliberately.",
+      "fa": "git fetch با remote تماس می‌گیرد و هر کامیت و شاخه جدیدی را در refهای پیگیری‌کننده remote (مثل origin/main) دانلود می‌کند. فایل‌ها و شاخه فعلی شما تغییری نمی‌کنند — fetch همیشه امن است. آنچه رسیده را با git log HEAD..origin/main بررسی کنید، بعد هدفمند ادغام کنید."
+    },
+    "whenToUse": {
+      "en": "When you want to see what changed remotely before integrating anything.",
+      "fa": "وقتی می‌خواهید ببینید از راه دور چه تغییری کرده قبل از اینکه چیزی را ادغام کنید."
+    },
+    "syntax": "git fetch [remote]",
+    "examples": [
+      {
+        "command": "git fetch origin",
+        "explanation": {
+          "en": "Download new remote history.",
+          "fa": "تاریخچه جدید remote را دانلود کنید."
+        },
+        "expectedOutput": {
+          "en": "From github.com/…/tutorial-1 / abc123..def456 main -> origin/main",
+          "fa": "From github.com/…/tutorial-1 / abc123..def456 main -> origin/main"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Fetch safely",
+          "fa": "fetch امن"
+        },
+        "body": {
+          "en": "Run git fetch and then git status — nothing of yours changed.",
+          "fa": "git fetch را اجرا کنید و بعد git status — هیچ‌چیز از شما تغییر نکرده است."
+        },
+        "commandSuggestions": ["git fetch", "git status"],
+        "expectedOutcome": {
+          "en": "Your branch state is the same as before fetch.",
+          "fa": "وضعیت شاخه شما مثل قبل از fetch است."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "A fetch from origin completes successfully.",
+          "fa": "یک fetch از origin با موفقیت کامل شود."
+        },
+        "hints": [
+          {
+            "en": "git fetch origin",
+            "fa": "git fetch origin"
+          }
+        ],
+        "criteria": {
+          "en": "The remote connection works.",
+          "fa": "اتصال remote کار می‌کند."
+        },
+        "validation": [
+          {
+            "type": "remote-exists",
+            "name": "origin"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-pull", "git-push", "git-remote"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Expecting fetch to update your files",
+          "fa": "انتظار اینکه fetch فایل‌هایتان را به‌روز کند"
+        },
+        "correction": {
+          "en": "Fetch only downloads; git pull (or merge) integrates.",
+          "fa": "فقط دانلود می‌کند؛ git pull (یا merge) ادغام می‌کند."
+        }
+      }
+    ]
+  },
+  {
+    "id": "git-pull",
+    "slug": "git-pull",
+    "level": "intermediate",
+    "pathId": "intermediate-path",
+    "order": 9,
+    "title": {
+      "en": "git pull",
+      "fa": "git pull"
+    },
+    "summary": {
+      "en": "Fetch and integrate in one step.",
+      "fa": "در یک قدم دانلود و ادغام کنید."
+    },
+    "estimatedMinutes": 7,
+    "objectives": [
+      {
+        "en": "Bring remote changes into your current branch.",
+        "fa": "تغییرات remote را در شاخه فعلی‌تان بیاورید."
+      }
+    ],
+    "explanation": {
+      "en": "git pull = git fetch + git merge (by default). It downloads new commits and integrates them into your current branch. When both sides moved, a merge — or conflicts — can result. Some teams prefer pull --rebase to keep history linear; both are legitimate.",
+      "fa": "git pull = git fetch + git merge (به‌صورت پیش‌فرض). کامیت‌های جدید را دانلود و در شاخه فعلی‌تان ادغام می‌کند. وقتی هر دو طرف جلو رفته‌اند، نتیجه می‌تواند ادغام — یا conflict — باشد. بعضی تیم‌ها pull --rebase را برای خطی‌نگه‌داشتن تاریخچه ترجیح می‌دهند؛ هر دو درست‌اند."
+    },
+    "whenToUse": {
+      "en": "At the start of a work session, to catch up with the team.",
+      "fa": "در شروع یک جلسه کاری، برای همراه‌شدن با تیم."
+    },
+    "syntax": "git pull [remote] [branch]",
+    "examples": [
+      {
+        "command": "git pull",
+        "explanation": {
+          "en": "Fetch and merge the tracking branch.",
+          "fa": "شاخه پیگیری‌کننده را دانلود و ادغام کنید."
+        },
+        "expectedOutput": {
+          "en": "Updating abc123..def456 / Fast-forward",
+          "fa": "Updating abc123..def456 / Fast-forward"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Catch up",
+          "fa": "همراه شوید"
+        },
+        "body": {
+          "en": "Run git pull at the start of a session; if it says already up to date, you are current.",
+          "fa": "در شروع جلسه git pull را اجرا کنید؛ اگر گفت already up to date یعنی به‌روز هستید."
+        },
+        "commandSuggestions": ["git pull"],
+        "expectedOutcome": {
+          "en": "Either new commits arrive or it reports up to date.",
+          "fa": "یا کامیت جدید می‌رسد یا گزارش به‌روزبودن می‌دهد."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "The repository stays in sync with its origin (pull succeeds).",
+          "fa": "مخزن با origin خود همگام می‌ماند (pull موفق است)."
+        },
+        "hints": [
+          {
+            "en": "git pull needs the origin remote configured.",
+            "fa": "git pull به remote پیکربندی‌شده origin نیاز دارد."
+          }
+        ],
+        "criteria": {
+          "en": "The origin remote exists and is reachable.",
+          "fa": "remote مربوط به origin وجود دارد و در دسترس است."
+        },
+        "validation": [
+          {
+            "type": "remote-exists",
+            "name": "origin"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-fetch", "git-push", "git-merge"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Pulling with uncommitted work and getting a merge mess",
+          "fa": "pull کردن با کار کامیت‌نشده و درگیر شدن با ادغام کثیف"
+        },
+        "correction": {
+          "en": "Commit or stash first — clean trees merge calmly.",
+          "fa": "اول کامیت یا stash کنید — درخت تمیز آرام ادغام می‌شود."
+        }
+      }
+    ]
+  },
+  {
+    "id": "git-push",
+    "slug": "git-push",
+    "level": "intermediate",
+    "pathId": "intermediate-path",
+    "order": 10,
+    "title": {
+      "en": "git push",
+      "fa": "git push"
+    },
+    "summary": {
+      "en": "Publish your commits to GitHub.",
+      "fa": "کامیت‌هایتان را در GitHub منتشر کنید."
+    },
+    "estimatedMinutes": 8,
+    "objectives": [
+      {
+        "en": "Upload local commits to the remote repository.",
+        "fa": "کامیت‌های محلی را به مخزن remote بفرستید."
+      }
+    ],
+    "explanation": {
+      "en": "git push sends your local commits to the remote and updates the matching branch there. It only succeeds when your push is a fast-forward from the remote's point of view — if others pushed first, you must pull (or rebase) before pushing. Force-push rewrites remote history and is blocked in EZgit's learning sandbox for safety.",
+      "fa": "git push کامیت‌های محلی شما را به remote می‌فرستد و شاخه متناظر را آنجا به‌روز می‌کند. فقط وقتی موفق است که push شما از دید remote یک fast-forward باشد — اگر دیگران قبلاً push کرده‌اند، باید قبل از push بکشید (pull یا rebase). Force-push تاریخچه remote را بازنویسی می‌کند و برای امنیت در محیط آموزشی EZgit مسدود است."
+    },
+    "whenToUse": {
+      "en": "When your commits are ready to share or back up.",
+      "fa": "وقتی کامیت‌هایتان آماده اشتراک‌گذاری یا پشتیبان‌گیری است."
+    },
+    "syntax": "git push [remote] [branch]",
+    "examples": [
+      {
+        "command": "git push origin main",
+        "explanation": {
+          "en": "Publish main to origin.",
+          "fa": "شاخه main را در origin منتشر کنید."
+        },
+        "expectedOutput": {
+          "en": "main -> main (up to date / fast-forward)",
+          "fa": "main -> main (up to date / fast-forward)"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Publish your work",
+          "fa": "کارتان را منتشر کنید"
+        },
+        "body": {
+          "en": "After committing, git push to back your work up to GitHub.",
+          "fa": "بعد از کامیت، git push کنید تا کارتان در GitHub پشتیبان‌گیری شود."
+        },
+        "commandSuggestions": ["git push"],
+        "expectedOutcome": {
+          "en": "The remote branch advances to your commit.",
+          "fa": "شاخه remote به کامیت شما می‌رسد."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Handle rejection",
+          "fa": "ردشدن را مدیریت کنید"
+        },
+        "body": {
+          "en": "If push is rejected (non-fast-forward), git pull first, resolve anything, then push again.",
+          "fa": "اگر push رد شد (non-fast-forward)، اول git pull کنید، موارد را حل کنید و دوباره push کنید."
+        },
+        "expectedOutcome": {
+          "en": "The second push succeeds after integrating.",
+          "fa": "push دوم بعد از ادغام موفق می‌شود."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "Publish at least one local commit to the remote.",
+          "fa": "دست‌کم یک کامیت محلی را به remote منتشر کنید."
+        },
+        "hints": [
+          {
+            "en": "Commit something first, then git push.",
+            "fa": "اول چیزی کامیت کنید، بعد git push."
+          }
+        ],
+        "criteria": {
+          "en": "The repository's remote is configured and push is possible (credentials handled by EZgit).",
+          "fa": "remote مخزن پیکربندی شده و push ممکن است (اعتبارنامه‌ها را EZgit مدیریت می‌کند)."
+        },
+        "validation": [
+          {
+            "type": "remote-exists",
+            "name": "origin"
+          },
+          {
+            "type": "commit-exists"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-pull", "git-fetch", "git-remote", "git-log"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Force-pushing to \"fix\" a rejected push",
+          "fa": "استفاده از force-push برای «رفع» push ردشده"
+        },
+        "correction": {
+          "en": "Never force-push shared branches — pull, resolve, push normally. EZgit blocks it for safety.",
+          "fa": "هرگز شاخه‌های مشترک را force-push نکنید — pull کنید، حل کنید، عادی push کنید. EZgit برای امنیت آن را مسدود می‌کند."
+        }
+      }
+    ]
+  },
+  {
+    "id": "git-stash",
+    "slug": "git-stash",
+    "level": "intermediate",
+    "pathId": "intermediate-path",
+    "order": 11,
+    "title": {
+      "en": "git stash",
+      "fa": "git stash"
+    },
+    "summary": {
+      "en": "Pocket your unfinished work temporarily.",
+      "fa": "کار ناتممتان را موقتاً جیب بگذارید."
+    },
+    "estimatedMinutes": 7,
+    "objectives": [
+      {
+        "en": "Set aside uncommitted changes and restore them later.",
+        "fa": "تغییرات کامیت‌نشده را کنار بگذارید و بعداً بازگردانید."
+      }
+    ],
+    "explanation": {
+      "en": "git stash saves your uncommitted changes (staged and unstaged) onto a stack of temporary shelves and cleans your working directory. git stash pop restores the newest entry and removes it from the stack; git stash apply restores but keeps it. Perfect for \"switch tasks for ten minutes\" moments.",
+      "fa": "git stash تغییرات کامیت‌نشده شما (staged و unstaged) را روی پشته‌ای از قفسه‌های موقت ذخیره می‌کند و فضای کاری‌تان را تمیز می‌کند. git stash pop جدیدترین مورد را بازمی‌گرداند و از پشته حذف می‌کند؛ git stash apply بازمی‌گرداند اما نگه می‌دارد. عالی برای لحظه‌های «ده دقیقه کار دیگر انجام بدهم»."
+    },
+    "whenToUse": {
+      "en": "When you must switch branches or pull but have half-finished changes.",
+      "fa": "وقتی باید شاخه عوض کنید یا pull کنید اما تغییرات نیمه‌کاره دارید."
+    },
+    "syntax": "git stash · git stash pop · git stash list",
+    "examples": [
+      {
+        "command": "git stash",
+        "explanation": {
+          "en": "Shelve uncommitted changes.",
+          "fa": "تغییرات کامیت‌نشده را کنار بگذارید."
+        },
+        "expectedOutput": {
+          "en": "Saved working directory and index state WIP on main: …",
+          "fa": "Saved working directory and index state WIP on main: …"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": {
+          "en": "Stash and switch",
+          "fa": "stash و جابه‌جایی"
+        },
+        "body": {
+          "en": "With unfinished changes, git stash then switch branches — the tree is clean.",
+          "fa": "با تغییرات ناتمام، git stash کنید و بعد شاخه عوض کنید — درخت تمیز است."
+        },
+        "commandSuggestions": ["git stash", "git status"],
+        "expectedOutcome": {
+          "en": "status is clean; the stash holds your work.",
+          "fa": "وضعیت تمیز است؛ stash کارتان را نگه داشته."
+        }
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Restore your work",
+          "fa": "کارتان را بازگردانید"
+        },
+        "body": {
+          "en": "git stash pop brings the changes back.",
+          "fa": "git stash pop تغییرات را برمی‌گرداند."
+        },
+        "commandSuggestions": ["git stash pop"],
+        "expectedOutcome": {
+          "en": "Your edits reappear as unstaged changes.",
+          "fa": "ویرایش‌های شما دوباره به‌صورت unstaged ظاهر می‌شوند."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "task": {
+          "en": "The stash stack is empty (you restored what you shelved).",
+          "fa": "پشته stash خالی است (آنچه کنار گذاشته بودید را بازگرداندید)."
+        },
+        "hints": [
+          {
+            "en": "git stash pop removes the entry after restoring.",
+            "fa": "git stash pop مورد را بعد از بازگرداندن حذف می‌کند."
+          },
+          {
+            "en": "git stash list shows what is on the stack.",
+            "fa": "git stash list نشان می‌دهد چه چیزی روی پشته است."
+          }
+        ],
+        "criteria": {
+          "en": "git stash list is empty.",
+          "fa": "فهرست مربوط به git stash خالی است."
+        },
+        "validation": [
+          {
+            "type": "stash-empty"
+          }
+        ]
+      }
+    ],
+    "commandIds": ["git-switch", "git-status", "git-pull"],
+    "commonMistakes": [
+      {
+        "mistake": {
+          "en": "Using stash as long-term storage",
+          "fa": "استفاده از stash به‌عنوان فضای ذخیره‌سازی بلندمدت"
+        },
+        "correction": {
+          "en": "Stash is temporary — commit to a branch for anything you want to keep.",
+          "fa": "stash موقتی است — برای هر چیزی که می‌خواهید بماند به شاخه کامیت کنید."
+        }
+      }
+    ]
+  }
+]

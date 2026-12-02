@@ -70,7 +70,17 @@ export interface CommandDefinition {
   relatedCommandIds: string[];
   /** Required for destructive commands (reset, rebase -f, push --force, …). */
   riskNotes?: LocalizedText[];
+  /** Frequent errors with causes and fixes (task §5 "common errors"). */
+  commonErrors: CommandCommonError[];
   relatedLessonIds: string[];
+}
+
+/** One common error entry in a command doc. */
+export interface CommandCommonError {
+  /** The error message exactly as git prints it (verbatim, untranslated). */
+  error: string;
+  /** Localized explanation of the fix. */
+  fix: LocalizedText;
 }
 
 /** One guided step inside a lesson. */
@@ -80,17 +90,61 @@ export interface LessonStep {
   body: LocalizedText;
   /** Suggested command(s) the learner can run from this step (argv examples). */
   commandSuggestions?: string[];
-  expectedOutcome?: LocalizedText;
+  expectedOutcome?: string | LocalizedText;
+}
+
+/** A practical example inside a lesson (task: "practical examples"). */
+export interface LessonExample {
+  /** Command line exactly as typed (LTR, untranslated). */
+  command: string;
+  explanation: LocalizedText;
+  /** Expected terminal output or repository state change (verbatim output is untranslated). */
+  expectedOutput: string | LocalizedText;
+}
+
+/** A frequent learner mistake and its correction (task: "common mistakes"). */
+export interface CommonMistake {
+  mistake: LocalizedText;
+  correction: LocalizedText;
 }
 
 /**
- * Lesson-level concept content shown in the Learn tab (e.g. "What is a
- * Commit?" + "When to use it?") — see the learning-workspace UI reference.
+ * One repository-state validation check (docs/LEARNING-SYSTEM.md §6).
+ * Exercises are validated against REAL repository state inspected through the
+ * execution engine — never against "did the user type command X".
  */
-export interface LessonConcept {
-  question: LocalizedText;
-  answer: LocalizedText;
-  whenToUse?: LocalizedText;
+export type ValidationCheck =
+  | { type: 'commit-exists'; message?: string }
+  | { type: 'commit-count-at-least'; count: number }
+  | { type: 'branch-exists'; name: string }
+  | { type: 'branch-not-exists'; name: string }
+  | { type: 'head-on-branch'; name: string }
+  | { type: 'head-detached' }
+  | { type: 'file-exists'; path: string }
+  | { type: 'file-contains'; path: string; contains: string }
+  | { type: 'file-staged'; path?: string }
+  | { type: 'file-modified'; path?: string }
+  | { type: 'working-tree-clean' }
+  | { type: 'has-untracked' }
+  | { type: 'no-untracked' }
+  | { type: 'stash-count-at-least'; count: number }
+  | { type: 'stash-empty' }
+  | { type: 'remote-exists'; name: string }
+  | { type: 'tag-exists'; name: string }
+  | { type: 'has-merge-conflict' };
+
+/**
+ * One exercise with an explicit task, optional hints, and validation rules
+ * evaluated against actual repository state (task §7).
+ */
+export interface LessonExercise {
+  id: string;
+  task: LocalizedText;
+  hints: LocalizedText[];
+  /** Human-readable completion criteria (shown before validation). */
+  criteria: LocalizedText;
+  /** ALL checks must pass against real repository state. */
+  validation: ValidationCheck[];
 }
 
 export type VisualizationKind = 'commit-graph' | 'branch-timeline' | 'working-tree' | 'remote-sync';
@@ -115,11 +169,25 @@ export interface LessonDefinition {
   /** Position within the path (1-based). */
   order: number;
   title: LocalizedText;
+  /** Short introduction. */
   summary: LocalizedText;
   estimatedMinutes: number;
-  concept?: LessonConcept;
+  /** Learning objectives. */
+  objectives: LocalizedText[];
+  /** Full explanation of the concept/commands. */
+  explanation: LocalizedText;
+  whenToUse: LocalizedText;
+  /** Command syntax template(s), LTR. */
+  syntax: string;
+  /** Practical examples with expected output. */
+  examples: LessonExample[];
+  /** Guided steps. */
   steps: LessonStep[];
+  /** Practical exercises validated against real repository state. */
+  exercises: LessonExercise[];
+  /** Related command ids (command documentation cross-links). */
   commandIds: string[];
+  commonMistakes: CommonMistake[];
   visualization?: VisualizationSpec;
 }
 

@@ -1,19 +1,28 @@
-import { describe, expect, it } from 'vitest';
+/**
+ * LessonStepsCard tests — content rendering and step selection against the
+ * development fixtures (task §3, §5).
+ */
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import LessonStepsCard from './LessonStepsCard.vue';
 import { mountWithPlugins } from '~/test-utils';
 import { MockLearningRepository } from '~/repositories/learning.repository';
-import { useLearningStore } from '~/stores/learning.store';
+import { MockProgressRepository } from '~/repositories/progress.repository';
+import { resetLearningStoreForTests, useLearningStore } from '~/stores/learning.store';
 
 describe('LessonStepsCard', () => {
   const lesson = new MockLearningRepository().lessonById('first-commit')!;
 
-  it('renders the reference lesson content', async () => {
+  beforeEach(() => {
+    resetLearningStoreForTests(new MockLearningRepository(), new MockProgressRepository());
+  });
+
+  it('renders the lesson content', async () => {
     const wrapper = await mountWithPlugins(LessonStepsCard, { props: { lesson } });
     const text = wrapper.text();
     expect(text).toContain('Your First Commit');
     expect(text).toContain('Beginner');
-    expect(text).toContain('1 / 4');
+    expect(text).toContain('0 / 4');
     expect(text).toContain('Check the status');
     expect(text).toContain('git status');
     expect(text).toContain('git commit -m "Initial commit"');
@@ -28,11 +37,12 @@ describe('LessonStepsCard', () => {
     expect(learning.state.currentStepId).toBe('step-2');
   });
 
-  it('marks step 1 as complete (seeded progress)', async () => {
+  it('reflects persisted step completion (no seeded state)', async () => {
     const wrapper = await mountWithPlugins(LessonStepsCard, { props: { lesson } });
-    // First step has a completed state (check icon inside number circle):
-    expect(wrapper.findAll('svg').length).toBeGreaterThan(0);
+    expect(wrapper.text()).toContain('Your First Commit');
     const learning = useLearningStore();
+    await learning.markCurrentStepComplete('proj-1');
+    await learning.loadProgress();
     expect(learning.isStepComplete('first-commit', 'step-1')).toBe(true);
     expect(learning.isStepComplete('first-commit', 'step-2')).toBe(false);
   });

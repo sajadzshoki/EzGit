@@ -64,6 +64,14 @@ export interface ExecutionResult {
   commandId: string;
   exitCode: number;
   durationMs: number;
+  /**
+   * Captured output (server-side consumers: exercise validation and
+   * visualizations). Capped by the worker; absent on streamed-only runs.
+   */
+  output?: {
+    stdout: string;
+    stderr: string;
+  };
 }
 
 /** Resource limits applied to a session (docs/GIT-ENGINE.md §Limits). */
