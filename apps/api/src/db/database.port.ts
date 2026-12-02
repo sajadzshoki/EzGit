@@ -115,6 +115,11 @@ export interface LearningProfileRecord {
 }
 
 export interface Database {
+  /** Graceful shutdown hook — release connections. */
+  disconnect(): Promise<void>;
+  /** Housekeeping: delete expired auth sessions; returns rows removed. */
+  pruneExpiredSessions(): Promise<number>;
+
   // Users
   findUserById(id: string): Promise<UserRecord | null>;
   createUser(input: CreateUserInput): Promise<UserRecord>;

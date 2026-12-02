@@ -13,7 +13,8 @@
     "cancel": "Cancel",
     "close": "Close",
     "dismiss": "Dismiss",
-    "refresh": "Refresh"
+    "refresh": "Refresh",
+    "skipToContent": "Skip to content"
   },
   "level": {
     "beginner": "Beginner",
@@ -156,7 +157,7 @@
     "related": "Related commands",
     "steps": "steps",
     "lessons": "lessons",
-    "progressNote": "Progress is stored locally in this build; server-side progress arrives in Phase 4.",
+    "progressNote": "Progress is saved to your account and follows you across sessions.",
     "hidePanel": "Hide documentation panel",
     "showPanel": "Show documentation panel",
     "examples": "Examples",

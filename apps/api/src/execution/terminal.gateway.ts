@@ -95,6 +95,13 @@ async function handleConnection(
     for (const frame of outbox.splice(0)) ws.send(frame);
   });
 
+  // Command-dispatch throttle per connection (docs/SECURITY.md §7): a
+  // learner cannot flood the worker through the socket. 60 runs/minute.
+  let runWindowStart = Date.now();
+  let runCount = 0;
+  const RUN_LIMIT = 60;
+  const RUN_WINDOW_MS = 60_000;
+
   let detach: (() => void) | null = null;
   try {
     detach = await deps.execution.openEvents(user.id, projectId, (event) => send(event));
@@ -117,6 +124,16 @@ async function handleConnection(
       case 'run': {
         if (!Array.isArray(message.args) || message.args.length === 0) {
           send(errorEvent(projectId, new Error('args required')));
+          return;
+        }
+        const now = Date.now();
+        if (now - runWindowStart > RUN_WINDOW_MS) {
+          runWindowStart = now;
+          runCount = 0;
+        }
+        runCount += 1;
+        if (runCount > RUN_LIMIT) {
+          send(errorEvent(projectId, new Error('rate limit: too many commands — wait a moment')));
           return;
         }
         void deps.execution.runCommand(user.id, projectId, message.args).catch((error: unknown) => {

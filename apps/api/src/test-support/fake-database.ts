@@ -22,6 +22,21 @@ import type {
 } from '../db/database.port.js';
 
 export class FakeDatabase implements Database {
+  async disconnect(): Promise<void> {
+    /* no-op */
+  }
+
+  async pruneExpiredSessions(): Promise<number> {
+    let removed = 0;
+    for (const [id, session] of this.sessions) {
+      if (session.expiresAt.getTime() <= Date.now()) {
+        this.sessions.delete(id);
+        removed += 1;
+      }
+    }
+    return removed;
+  }
+
   lessonProgress = new Map<string, LessonProgressRecord>();
   learningProfiles = new Map<string, LearningProfileRecord>();
   users = new Map<string, UserRecord>();
@@ -266,7 +281,7 @@ export class FakeDatabase implements Database {
 
   async findProjectForUser(userId: string, projectId: string): Promise<ProjectRecord | null> {
     const project = this.projects.get(projectId);
-    if (project === undefined) return null;
+    if (project === undefined || project.status === 'deleted') return null;
     const workspace = this.workspaces.get(project.workspaceId);
     return workspace?.userId === userId ? project : null;
   }

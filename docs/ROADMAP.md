@@ -15,7 +15,7 @@ begins**. Source of scope: [EZgit_Project_Handoff.md](../EZgit_Project_Handoff.m
 | 2     | Authentication & GitHub                                          | ✅ **Complete** (2026-11-30) — report below |
 | 3     | Git Execution Engine                                             | ✅ **Complete** (2026-11-30) — report below |
 | 4     | Git Learning System                                              | ✅ **Complete** (2026-11-30) — report below |
-| 5     | Stabilization & MVP Release                                      | Not started                                 |
+| 5     | Stabilization & MVP Release                                      | ✅ **Complete** (2026-11-30) — report below |
 | —     | Post-MVP (AI, gamification, multi-workspace, advanced exercises) | Backlog                                     |
 
 ---
@@ -136,11 +136,59 @@ Tests: learning-engine content/validation/parsing suites (20) + API learning
 service suite (10) + web store/component suites; `pnpm check` green (240
 tests across 7 packages).
 
-## Phase 5 — Stabilization & MVP Release
+## Phase 5 — Stabilization & MVP Release — ✅ implemented
 
 E2E/integration tests; execution security testing; multi-user/session tests;
 GitHub rate-limit handling; reset/delete validation; logging/monitoring;
 deployment docs; UX/accessibility review; production readiness review.
+
+**Audit:** docs/PHASE5-AUDIT.md (full findings + dispositions). Highlights:
+
+- **Security hardening (H-1..H-3, M-1, M-5):** per-IP/per-route rate
+  limiting + WS command throttle; security response headers (CSP/HSTS/
+  nosniff/frame-deny/referrer); production config guard (dev worker token
+  refused); object-level authorization on learning writes; secret-pattern
+  blocklist on file previews. Expired sessions pruned (M-2).
+- **Bug found & fixed by journey tests:** soft-deleted projects were still
+  readable via `findProjectForUser` — now filtered (`status != deleted`).
+- **E2E journeys (API level):** onboarding → level → tutorial-1; learning →
+  exercise validated against repository state → persisted progress; project
+  sequencing/soft-delete/no-reuse; **multi-user IDOR matrix**; WS auth matrix
+  (cookie/origin/project); rate-limit behavior; security headers.
+- **Deployment (M-6):** Dockerfiles for web/api/worker, production compose
+  overlay (`infrastructure/docker-compose.prod.yml`), `.env.production
+.example`, docs/DEPLOYMENT.md + docs/TROUBLESHOOTING.md.
+- **CI (M-7):** `.github/workflows/ci.yml` — format, lint, typecheck, build,
+  tests (`pnpm check` gate) + dependency audit + secret scanning (gitleaks).
+- **Reliability (M-4):** graceful API shutdown; structured pino logging with
+  redaction (pre-existing) + request-id correlation.
+- **UX/A11y (L-2):** skip-to-content link, progressbar ARIA, icon-button
+  label audit (clean), focus-visible styles, modal keyboard handling.
+- Docs: README rewritten; MASTER/ARCHITECTURE/SECURITY updated.
+
+**MVP acceptance (task §10):** all 12 criteria verified via journey tests +
+existing suites. **Not claimed fully production-ready** — see known
+limitations below (documented, non-blocking for MVP).
+
+### Known limitations (MVP)
+
+1. **Single-node rate limiting** — in-memory buckets; replace the
+   `RateLimiter` seam with a shared store (Redis) before scaling out.
+2. **Non-interactive git only** — no editors, interactive rebase, or stdin
+   (v1 policy, GIT-ENGINE.md §6).
+3. **Docker host required** — `DockerSandbox` needs a Docker socket; full
+   container-escape validation must run on a Docker-enabled host
+   (GIT-ENGINE.md §11.2). `LocalProcessSandbox` is dev/test only.
+4. **No offline mode** — web needs the API; terminal needs the worker.
+5. **Reset semantics** — `repository` reset restores the pristine snapshot
+   but cannot recover un-pushed local history (by design).
+6. **E2E browser automation** — journeys are covered at API + component
+   level; Playwright browser journeys are a Phase-5+ hardening item.
+7. **Web CSP** uses `unsafe-inline` for the pre-paint theme/locale script and
+   xterm.js inline styles (SECURITY.md §7 review); nonce-based CSP is future
+   work.
+8. **No e2e encryption of DB at rest** — delegated to the deployment
+   platform (DATABASE.md §1).
 
 ---
 

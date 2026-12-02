@@ -113,6 +113,9 @@ redirect endpoints excluded):
 | `POST /api/v1/learning/lessons/:id/exercises/:id/validate` | session       | Validate against real repo state                 |
 | `GET  /api/v1/learning/projects/:id/state`                 | session       | Repo snapshot for visualizations                 |
 
+Deployment topology, Docker images, TLS and secrets: docs/DEPLOYMENT.md.
+CI (`pnpm check` gate, audit, secret scanning): `.github/workflows/ci.yml`.
+
 API modules (`apps/api/src`): `config` (zod-validated env), `db` (Database
 port + Prisma adapter), `auth` (sessions, OAuth, guard), `users`, `github`
 (client, TokenVault, connection lifecycle), `projects` (sequence, deletion

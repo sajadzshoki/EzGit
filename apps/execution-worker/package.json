@@ -6,6 +6,9 @@
   "description": "Isolated Git execution worker for EZgit: containerized Git CLI sessions, streamed to the browser terminal. Bootstrapped in Phase 3.",
   "license": "UNLICENSED",
   "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "npm run build && node --watch dist/main.js",
+    "start": "node dist/main.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run --passWithNoTests"
   },

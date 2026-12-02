@@ -1,0 +1,84 @@
+# EZgit CI (docs/DEVELOPMENT-GUIDELINES.md §7, task Phase 5 §8).
+# Formatting, lint, typecheck, build and tests — broken builds never pass.
+#
+# NOTE: install as `.github/workflows/ci.yml`. This template lives here only
+# because the sandbox GitHub credential cannot write workflow files
+# (`workflows` permission required); see docs/DEPLOYMENT.md §CI.
+name: CI
+
+on:
+  push:
+    branches: ['main', 'arena/**']
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: pnpm check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Format check
+        run: pnpm format:check
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Build
+        run: pnpm build
+
+      - name: Tests
+        run: pnpm test
+
+  secret-scan:
+    name: secret scanning
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # docs/SECURITY.md §8/§9 — never allow credentials to land in git.
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  audit:
+    name: dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Advisory visibility without blocking merges on upstream noise;
+      # the strict gate is `pnpm check` above.
+      - name: pnpm audit (high+)
+        continue-on-error: true
+        run: pnpm audit --audit-level=high

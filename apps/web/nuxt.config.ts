@@ -36,6 +36,21 @@ export default defineNuxtConfig({
     // which makes PluginOption nominally incompatible across them.
     plugins: [tailwindcss() as unknown as never],
   },
+  // Security response headers (docs/SECURITY.md §7). `unsafe-inline` is
+  // limited to script/style for the pre-paint theme/locale script and
+  // xterm.js inline styles (reviewed); `unsafe-eval` is never allowed.
+  routeRules: {
+    '/**': {
+      headers: {
+        'X-Content-Type-Options': 'nosniff',
+        'X-Frame-Options': 'DENY',
+        'Referrer-Policy': 'no-referrer',
+        'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+        'Content-Security-Policy':
+          "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://avatars.githubusercontent.com; font-src 'self' data:; connect-src 'self' ws: wss:; frame-ancestors 'none'",
+      },
+    },
+  },
   app: {
     head: {
       title: 'EZgit — Learn Git by doing',

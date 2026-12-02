@@ -26,6 +26,7 @@ export class SessionService {
   }
 
   async create(userId: string): Promise<{ token: string; session: SessionRecord }> {
+    this.#maybeSweep();
     const token = randomBytes(32).toString('base64url');
     const session = await this.#db.createSession({
       userId,
@@ -37,6 +38,7 @@ export class SessionService {
 
   /** Returns the session for a valid, unexpired token; null otherwise. */
   async validate(token: string): Promise<SessionRecord | null> {
+    this.#maybeSweep();
     if (token.length < 20 || token.length > 128) return null;
     const session = await this.#db.findSessionByTokenHash(hashToken(token));
     if (session === null) return null;
@@ -55,6 +57,16 @@ export class SessionService {
 
   async destroy(sessionId: string): Promise<void> {
     await this.#db.deleteSession(sessionId);
+  }
+
+  #lastSweepAt = 0;
+
+  /** Housekeeping at most every 10 minutes (docs/DEVELOPMENT-GUIDELINES §R). */
+  #maybeSweep(): void {
+    const now = Date.now();
+    if (now - this.#lastSweepAt < 10 * 60_000) return;
+    this.#lastSweepAt = now;
+    void this.#db.pruneExpiredSessions().catch(() => undefined);
   }
 
   cookieOptions(maxAgeMs = this.#ttlMs): {

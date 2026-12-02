@@ -169,3 +169,30 @@ describe('SessionManager', () => {
     });
   });
 });
+
+describe('preview secret blocklist (SECURITY.md §8)', () => {
+  it('blocks env files, keys and credential stores', () => {
+    const blocked = [
+      '.env',
+      '.env.local',
+      'config/.env.production',
+      'server.pem',
+      'ca.key',
+      'bundle.p12',
+      'id_rsa',
+      'id_ed25519.pub',
+      '.npmrc',
+      'credentials',
+    ];
+    for (const path of blocked) {
+      expect(SessionManager.isBlockedPreviewPath(path)).toBe(true);
+    }
+  });
+
+  it('allows ordinary project files', () => {
+    const allowed = ['README.md', 'src/index.ts', '.gitignore', 'notes.txt', 'envy.js'];
+    for (const path of allowed) {
+      expect(SessionManager.isBlockedPreviewPath(path)).toBe(false);
+    }
+  });
+});

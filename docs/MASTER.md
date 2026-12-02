@@ -1,7 +1,7 @@
 # EZgit — Master Document
 
 **Product:** EZgit (Easy Git) — learn Git by doing.
-**Status:** Phase 4 (Git Learning System) implemented — awaiting approval before Phase 5.
+**Status:** Phase 5 (Stabilization & MVP Release) complete — MVP ready per docs/ROADMAP.md known limitations.
 **Audience of this doc:** developers and AI agents working on the codebase.
 
 `MASTER.md` is the entry point of the documentation set. Read it before
@@ -116,13 +116,14 @@ repository content; the execution worker owns only ephemeral sandbox state.**
 
 ## 8. Phase status
 
-| Phase | Name                        | Status                              |
-| ----- | --------------------------- | ----------------------------------- |
-| 0     | Product Foundation          | ✅ Complete                         |
-| 1     | UI & Design System          | ✅ Complete                         |
-| 2     | Authentication & GitHub     | ✅ Complete                         |
-| 3     | Git Execution Engine        | ✅ Complete                         |
-| 4     | Git Learning System         | ✅ Implemented (LEARNING-SYSTEM.md) |
-| 5     | Stabilization & MVP Release | Not started                         |
+| Phase | Name                        | Status                                       |
+| ----- | --------------------------- | -------------------------------------------- |
+| 0     | Product Foundation          | ✅ Complete                                  |
+| 1     | UI & Design System          | ✅ Complete                                  |
+| 2     | Authentication & GitHub     | ✅ Complete                                  |
+| 3     | Git Execution Engine        | ✅ Complete                                  |
+| 4     | Git Learning System         | ✅ Implemented (LEARNING-SYSTEM.md)          |
+| 5     | Stabilization & MVP Release | ✅ Complete (PHASE5-AUDIT.md, DEPLOYMENT.md) |
+| 5     | Stabilization & MVP Release | Not started                                  |
 
 Details and open decisions: [ROADMAP.md](ROADMAP.md).

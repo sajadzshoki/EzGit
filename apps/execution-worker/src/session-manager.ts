@@ -354,6 +354,22 @@ export class SessionManager {
     return session.sandbox.listFiles(subPath);
   }
 
+  /**
+   * Secret-pattern blocklist for file previews (docs/ARCHITECTURE.md §4.2
+   * "secrets blocked"; SECURITY.md §8): private keys, env files and
+   * credential stores are never returned, even if a learner commits one.
+   */
+  static isBlockedPreviewPath(relPath: string): boolean {
+    const name = relPath.split('/').pop() ?? relPath;
+    const lowered = name.toLowerCase();
+    if (lowered === '.env' || lowered.startsWith('.env.')) return true;
+    if (/\.(pem|key|p12|pfx|jks|keystore)$/.test(lowered)) return true;
+    if (/^id_(rsa|dsa|ecdsa|ed25519)/.test(lowered)) return true;
+    if (lowered === 'credentials' || lowered === '.npmrc' || lowered === '.netrc') return true;
+    if (lowered === 'authorized_keys' || lowered === 'known_hosts') return true;
+    return false;
+  }
+
   async readFile(
     sessionId: string,
     userId: string,
@@ -361,6 +377,9 @@ export class SessionManager {
     maxBytes: number,
   ): Promise<FilePreview> {
     const session = this.#requireOwned(sessionId, userId);
+    if (SessionManager.isBlockedPreviewPath(relPath)) {
+      throw new SessionPolicyError('VALIDATION_FAILED', 'file preview is blocked for this path');
+    }
     return session.sandbox.readFile(relPath, maxBytes);
   }
 

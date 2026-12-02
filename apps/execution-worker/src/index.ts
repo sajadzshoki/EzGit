@@ -1,8 +1,10 @@
 /**
- * Placeholder entrypoint for the EZgit execution worker.
- *
- * This file exists only to keep the monorepo validation pipeline uniform.
- * It is REPLACED when the isolated execution service is implemented in
- * Phase 3 — see README.md. Do not add product code here.
+ * Library entry for the EZgit execution worker (the service boots via
+ * `src/main.ts`). Exports the building blocks for tests and embedding.
  */
-export const APP_NAME = '@ezgit/execution-worker';
+export { SessionManager } from './session-manager.js';
+export { LocalProcessSandbox } from './local-sandbox.js';
+export { DockerSandbox } from './docker-sandbox.js';
+export * from './sandbox.port.js';
+export { createWorkerApp, attachWorkerWebSocket } from './server.js';
+export { loadWorkerEnv } from './env.js';

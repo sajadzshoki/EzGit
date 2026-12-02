@@ -6,7 +6,7 @@ import type { MiddlewareConsumer, NestModule } from '@nestjs/common';
 import { Module } from '@nestjs/common';
 import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 
-import { ENV, loadEnv } from './config/env.js';
+import { assertProductionSecrets, ENV, loadEnv } from './config/env.js';
 import { DATABASE, type Database } from './db/database.port.js';
 import { PrismaDatabase } from './db/prisma.database.js';
 import { AllExceptionsFilter, EnvelopeInterceptor } from './common/envelope.js';
@@ -30,6 +30,7 @@ import { LearningService } from './learning/learning.service.js';
 import { HealthController } from './health.controller.js';
 
 export const env = loadEnv();
+assertProductionSecrets(env);
 
 @Module({
   controllers: [

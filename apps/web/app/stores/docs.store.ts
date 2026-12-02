@@ -9,7 +9,7 @@ import type { ComputedRef } from 'vue';
 import type { CommandCategory, CommandDefinition } from '@ezgit/learning-engine';
 
 import type { CommandCategoryGroup, CommandRepository } from '~/repositories/commands.repository';
-import { MockCommandRepository } from '~/repositories/commands.repository';
+import { CatalogCommandRepository } from '~/repositories/commands.repository';
 import { normalizeQuery } from '~/utils/localized';
 
 export interface DocsState {
@@ -52,7 +52,7 @@ export function filterCommandGroups(
 }
 
 export function createDocsStore(
-  repository: CommandRepository = new MockCommandRepository(),
+  repository: CommandRepository = new CatalogCommandRepository(),
 ): DocsStore {
   const allGroups = repository.categories();
 

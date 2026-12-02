@@ -59,12 +59,12 @@ describe('DocsPanel', () => {
     const wrapper = await mountWithPlugins(DocsPanel);
     const course = wrapper.findAll('button').find((b) => b.text() === 'Course');
     await course!.trigger('click');
-    expect(wrapper.text()).toContain('Beginner Path');
-    expect(wrapper.text()).toContain('Your First Commit');
+    expect(wrapper.text()).toContain('Git from zero');
+    expect(wrapper.text()).toContain('git commit');
 
     const progress = wrapper.findAll('button').find((b) => b.text() === 'Progress');
     await progress!.trigger('click');
-    expect(wrapper.text()).toContain('Intermediate Path');
-    expect(wrapper.text()).toContain('stored locally');
+    expect(wrapper.text()).toContain('Branches & collaboration');
+    expect(wrapper.text()).toContain('saved to your account');
   });
 });

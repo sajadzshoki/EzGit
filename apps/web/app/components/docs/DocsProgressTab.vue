@@ -5,11 +5,11 @@ import { computed } from 'vue';
 import ProgressBar from '~/components/ui/ProgressBar.vue';
 import { useAppLocale } from '~/composables/useAppLocale';
 import { useLearningStore } from '~/stores/learning.store';
-import { MockLearningRepository } from '~/repositories/learning.repository';
+import { CatalogLearningRepository } from '~/repositories/learning.repository';
 
 const { t, pick } = useAppLocale();
 const learning = useLearningStore();
-const repository = new MockLearningRepository();
+const repository = new CatalogLearningRepository();
 
 const rows = computed(() =>
   repository.paths().map((path) => {

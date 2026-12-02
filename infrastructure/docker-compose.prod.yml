@@ -1,0 +1,88 @@
+# EZgit production compose overlay (docs/DEPLOYMENT.md).
+#
+# Usage (from the repo root, with .env.production populated from
+# .env.production.example):
+#   docker compose -f infrastructure/docker-compose.prod.yml up -d --build
+#
+# TLS is terminated by the reverse proxy (see docs/DEPLOYMENT.md §TLS) — this
+# file never publishes plaintext service ports beyond the proxy network.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set in .env.production}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env.production}
+      POSTGRES_DB: ${POSTGRES_DB:-ezgit}
+    volumes:
+      - ezgit-pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [ezgit-internal]
+
+  api:
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      worker:
+        condition: service_started
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
+      WEB_ORIGIN: ${WEB_ORIGIN:?set in .env.production}
+      API_PUBLIC_URL: ${API_PUBLIC_URL:?set in .env.production}
+      EZGIT_SESSION_SECRET: ${EZGIT_SESSION_SECRET:?set in .env.production}
+      EZGIT_TOKEN_ENCRYPTION_KEY: ${EZGIT_TOKEN_ENCRYPTION_KEY:?set in .env.production}
+      GITHUB_APP_CLIENT_ID: ${GITHUB_APP_CLIENT_ID:?set in .env.production}
+      GITHUB_APP_CLIENT_SECRET: ${GITHUB_APP_CLIENT_SECRET:?set in .env.production}
+      GITHUB_APP_ID: ${GITHUB_APP_ID:-}
+      GITHUB_APP_PRIVATE_KEY: ${GITHUB_APP_PRIVATE_KEY:-}
+      GITHUB_APP_WEBHOOK_SECRET: ${GITHUB_APP_WEBHOOK_SECRET:-}
+      EZGIT_WORKER_URL: http://worker:4100
+      EZGIT_WORKER_TOKEN: ${EZGIT_WORKER_TOKEN:?set in .env.production}
+    ports:
+      - '127.0.0.1:4000:4000' # proxy-only; do not publish publicly
+    networks: [ezgit-internal, ezgit-edge]
+
+  worker:
+    build:
+      context: ..
+      dockerfile: apps/execution-worker/Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      EZGIT_WORKER_PORT: 4100
+      EZGIT_WORKER_TOKEN: ${EZGIT_WORKER_TOKEN:?set in .env.production}
+      EZGIT_SANDBOX_IMAGE: ${EZGIT_SANDBOX_IMAGE:-ezgit-executor:latest}
+      EZGIT_SANDBOX_NETWORK_MODE: ${EZGIT_SANDBOX_NETWORK_MODE:-none}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks: [ezgit-internal]
+
+  web:
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - '127.0.0.1:3000:3000' # proxy-only
+    networks: [ezgit-internal, ezgit-edge]
+
+volumes:
+  ezgit-pg-data:
+
+networks:
+  ezgit-internal:
+    internal: true
+  ezgit-edge:

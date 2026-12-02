@@ -49,6 +49,26 @@ const envSchema = z.object({
   EZGIT_WORKER_TOKEN: z.string().min(16).default('dev-worker-token-0123456789abcdef'),
 });
 
+export const DEV_WORKER_TOKEN = 'dev-worker-token-0123456789abcdef';
+
+/**
+ * Production misconfiguration guard (docs/SECURITY.md §6): development
+ * defaults must never reach production.
+ */
+export function assertProductionSecrets(env: Env): void {
+  if (env.NODE_ENV !== 'production') return;
+  const problems: string[] = [];
+  if (env.EZGIT_WORKER_TOKEN === DEV_WORKER_TOKEN) {
+    problems.push('EZGIT_WORKER_TOKEN must be set explicitly in production');
+  }
+  if (env.EZGIT_SESSION_SECRET.length < 32) {
+    problems.push('EZGIT_SESSION_SECRET must be at least 32 characters');
+  }
+  if (problems.length > 0) {
+    throw new Error(`Unsafe production configuration:\n  - ${problems.join('\n  - ')}`);
+  }
+}
+
 export type Env = z.infer<typeof envSchema>;
 
 /** DI token for the validated environment. */

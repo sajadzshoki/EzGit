@@ -8,8 +8,11 @@ infrastructure/
 └── compose/   # Non-development compose overlays (staging/prod profiles) — Phase 5
 ```
 
-> **Status: Phase 0.** Nothing here yet beyond planning notes. Local
-> development infrastructure (PostgreSQL) lives in the root `docker-compose.yml`.
+> **Status: Phase 5.** Production compose overlay
+> (`docker-compose.prod.yml`) + service Dockerfiles live in the app
+> directories (`apps/*/Dockerfile`); see docs/DEPLOYMENT.md. Local
+> development infrastructure (PostgreSQL) lives in the root
+> `docker-compose.yml`.
 
 ## Principles (docs/SECURITY.md, docs/ARCHITECTURE.md)
 

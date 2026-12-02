@@ -125,6 +125,7 @@ export class LearningService {
     lessonId: string,
     stepId: string,
   ): Promise<LessonProgress> {
+    await this.#requireProject(userId, projectId);
     const lesson = this.#requireLesson(lessonId);
     if (!lesson.steps.some((step) => step.id === stepId)) {
       throw new LearningError('VALIDATION_FAILED', `unknown step ${stepId}`, 400);
@@ -164,6 +165,7 @@ export class LearningService {
     if (exercise === undefined) {
       throw new LearningError('NOT_FOUND', `unknown exercise ${exerciseId}`, 404);
     }
+    await this.#requireProject(userId, projectId);
 
     const snapshot = await this.captureRepoState(userId, projectId);
     const contents: Record<string, string> = {};
@@ -238,6 +240,14 @@ export class LearningService {
       tags: outputs['tags'] ?? '',
       files: outputs['files'] ?? '',
     });
+  }
+
+  /** Object-level authorization (docs/SECURITY.md §5) on every project write. */
+  async #requireProject(userId: string, projectId: string): Promise<void> {
+    const project = await this.#database.findProjectForUser(userId, projectId);
+    if (project === null) {
+      throw new LearningError('NOT_FOUND', 'Project not found', 404);
+    }
   }
 
   #requireLesson(lessonId: string): LessonDefinition {

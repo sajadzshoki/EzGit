@@ -6,13 +6,13 @@ import BaseBadge from '~/components/ui/BaseBadge.vue';
 import ProgressBar from '~/components/ui/ProgressBar.vue';
 import { useAppLocale } from '~/composables/useAppLocale';
 import { useLearningStore } from '~/stores/learning.store';
-import { MockLearningRepository } from '~/repositories/learning.repository';
+import { CatalogLearningRepository } from '~/repositories/learning.repository';
 
 const emit = defineEmits<{ openLesson: [id: string] }>();
 
 const { t, pick } = useAppLocale();
 const learning = useLearningStore();
-const repository = new MockLearningRepository();
+const repository = new CatalogLearningRepository();
 
 const paths = computed(() =>
   repository.paths().map((path) => ({

@@ -1,8 +1,9 @@
 # EZgit — Security Model
 
-**Status:** Phase 3 enforcement in place (command policy, sandboxed
-execution, credential brokering, WS auth). Nothing in this
-document may be weakened without a recorded decision in ROADMAP.md.
+**Status:** Phase 5 hardening complete (command policy, sandboxed execution,
+credential brokering, WS auth, rate limiting, security headers, secret
+preview blocklist, production config guard). Nothing in this document may be
+weakened without a recorded decision in ROADMAP.md.
 
 ---
 
@@ -79,11 +80,11 @@ Per session container with:
 
 ## 6. Secrets management
 
-| Environment | Mechanism                                                        |
-| ----------- | ---------------------------------------------------------------- |
-| Local dev   | `.env` files (gitignored) copied from `.env.example`             |
-| CI          | Ephemeral secret store; masked outputs                           |
-| Production  | Managed secret store (KMS/Vault/cloud SM) — final choice Phase 5 |
+| Environment | Mechanism                                                                                                                                     |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Local dev   | `.env` files (gitignored) copied from `.env.example`                                                                                          |
+| CI          | GitHub Actions secrets (ephemeral, masked outputs)                                                                                            |
+| Production  | Environment injection via the platform secret store; `.env.production.example` documents every variable and generator (docs/DEPLOYMENT.md §8) |
 
 Rules: never commit `.env`; never echo secrets in logs/errors; rotate on
 leak suspicion; `.env.example` contains placeholders only; secret scanning
@@ -104,7 +105,21 @@ cookie (10-minute TTL) validated on callback; state-changing API routes reject
 requests without a matching `Origin`/`Referer` (`WEB_ORIGIN` allowlist);
 session cookies are httpOnly + SameSite=Lax (+ Secure outside development);
 `GET /auth/session` is a safe public probe; every protected route runs the
-session guard. Rate limiting is still pending (Phase 5 hardening).
+session guard.
+
+**Phase 5 implementation:** per-IP token-bucket rate limiting on every route
+(baseline 300/min; stricter budgets on auth 20/min, project creation 10/min,
+command dispatch 120/min, learning 60/min) plus a per-connection command
+throttle on the terminal WebSocket (`RATE_LIMITED` envelope with
+`Retry-After`). The limiter is per-instance by design (single-node MVP);
+replace the `RateLimiter` seam with a shared store when scaling out. Security
+response headers on every API response: `X-Content-Type-Options`,
+`X-Frame-Options`, `Referrer-Policy`, `Content-Security-Policy`
+(`default-src 'none'`), `Cache-Control: no-store`, COOP/CORP,
+`Permissions-Policy`, and HSTS in production. File previews block secret
+patterns (`.env*`, private keys, credential stores — worker-side, defense in
+depth). `assertProductionSecrets` refuses dev-default worker tokens in
+production. Expired auth sessions are pruned automatically.
 
 ## 8. GitHub repository hygiene (binding)
 
@@ -116,13 +131,15 @@ session guard. Rate limiting is still pending (Phase 5 hardening).
 
 ## 9. Security testing requirements
 
-| Phase | Test                                                                                        |
-| ----- | ------------------------------------------------------------------------------------------- |
-| 3     | Sandbox escape suite (path traversal, symlink, procfs, `--exec-path`, fork bombs, OOM/disk) |
-| 3     | Command policy unit matrix (injection attempts)                                             |
-| 5     | Object-level authz (IDOR) test matrix                                                       |
-| 5     | Dependency + secret scanning in CI                                                          |
-| 5     | Rate-limit and brute-force behavior                                                         |
+| Phase | Test                                                                                        | Status                                   |
+| ----- | ------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| 3     | Sandbox escape suite (path traversal, symlink, procfs, `--exec-path`, fork bombs, OOM/disk) | ✅ command policy + local-sandbox suites |
+| 3     | Command policy unit matrix (injection attempts)                                             | ✅ `command-policy.spec.ts` (28 rules)   |
+| 5     | Object-level authz (IDOR) test matrix                                                       | ✅ `journeys.integration.spec.ts`        |
+| 5     | Dependency + secret scanning in CI                                                          | ✅ `pnpm audit` + gitleaks jobs          |
+| 5     | Rate-limit and brute-force behavior                                                         | ✅ `rate-limit.spec.ts`, WS throttle     |
+| 5     | WS authentication matrix (cookie/origin/project)                                            | ✅ `terminal.gateway.spec.ts`            |
+| 5     | Secret preview blocklist                                                                    | ✅ `session-manager.spec.ts`             |
 
 ## 10. Incident response (baseline)
 

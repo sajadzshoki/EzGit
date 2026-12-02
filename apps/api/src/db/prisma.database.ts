@@ -42,6 +42,17 @@ function toProject(row: {
 }
 
 export class PrismaDatabase implements Database {
+  async disconnect(): Promise<void> {
+    await this.#prisma.$disconnect();
+  }
+
+  async pruneExpiredSessions(): Promise<number> {
+    const result = await this.#prisma.authSession.deleteMany({
+      where: { expiresAt: { lte: new Date() } },
+    });
+    return result.count;
+  }
+
   readonly #prisma: PrismaLike;
 
   constructor(connectionString: string) {
@@ -158,7 +169,7 @@ export class PrismaDatabase implements Database {
 
   async findProjectForUser(userId: string, projectId: string): Promise<ProjectRecord | null> {
     const row = await this.#prisma.project.findFirst({
-      where: { id: projectId, workspace: { userId } },
+      where: { id: projectId, workspace: { userId }, status: { not: 'deleted' } },
     });
     return row === null ? null : toProject(row);
   }

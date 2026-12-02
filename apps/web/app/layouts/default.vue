@@ -8,6 +8,7 @@ import { watch } from 'vue';
 import { useRoute } from 'vue-router';
 
 import DocsPanel from '~/components/docs/DocsPanel.vue';
+import { useAppLocale } from '~/composables/useAppLocale';
 import AppSidebar from '~/components/layout/AppSidebar.vue';
 import AppTopBar from '~/components/layout/AppTopBar.vue';
 import ProjectModals from '~/components/projects/ProjectModals.vue';
@@ -19,6 +20,7 @@ const route = useRoute();
 const sidebar = useSidebar();
 const docsPanel = useDocsPanel();
 const learning = useLearningStore();
+const { t } = useAppLocale();
 const router = useRouter();
 
 // Route defaults for the docs rail: shown on the dashboard, hidden elsewhere
@@ -40,13 +42,19 @@ function openLesson(id: string) {
 
 <template>
   <div class="flex h-screen overflow-hidden bg-background">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-3 focus:py-2 focus:text-sm focus:text-white"
+    >
+      {{ t('common.skipToContent') }}
+    </a>
     <AppSidebar />
 
     <div class="flex min-w-0 flex-1 flex-col">
       <AppTopBar :show-view-on-github="route.path.startsWith('/learn')" />
 
       <div class="flex min-h-0 flex-1 gap-5 px-4">
-        <main class="min-w-0 flex-1 overflow-y-auto scroll-panel pb-4">
+        <main id="main-content" class="min-w-0 flex-1 overflow-y-auto scroll-panel pb-4">
           <slot />
         </main>
 
